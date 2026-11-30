@@ -11,6 +11,23 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-11-30 (9ª entrada) — Portugal: prazos com a Observer Member letter (só banco da Dash)
+
+Pedido da Isabela, com backup `bkp_projetos_2026_11_30_antes_portugal_carta`.
+Nenhum arquivo de código foi alterado.
+
+- Premissa: carta enviada em 01/12/2026, então os 6 meses de Observer Member
+  terminam em 01/06/2027.
+- "Aprovar com Karina envio de Obs Member letter": 01/12. Nova: "Enviar a
+  Observer Member letter" (02/12, Isabela).
+- Novas cobranças da Isabela: 3ª 16/12, 4ª 18/01, 5ª 15/02, 6ª 15/03, 7ª 12/04;
+  cobrança final + "Avisar que não dá pra manter a posição" em 17/05/2027.
+- "Tirar o país do site" e "Reiniciar o processo de contato": 07/12 → 01/06/2027.
+- Datas do pai (Coletar documentos, Portugal, Europa e 50 Federações Membros)
+  cresceram até 01/06/2027. Tarefas canceladas e demais tarefas de Portugal
+  ficaram como estavam.
+
+---
 ## 2026-11-27 (14ª entrada) — 2027: chips de Autoridade no topo; selecionar várias linhas
 
 Pedido e OK da Karina (19:30–19:45). Só no bloco "2027" do `index.html`.

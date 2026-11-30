@@ -372,6 +372,16 @@ reconstruir o raciocínio.
   - *Onde:* Supabase `projetos` (`pj-cl-f14-p21`) e `members2` (Lithuania).
   - *Aberto em:* 2026-11-27
 
+- [ ] **Portugal — Observer Member letter: enviar e acompanhar (30/11)** —
+  prazos montados a partir do envio em 01/12/2026 (fim dos 6 meses: 01/06/2027).
+  Falta: (1) a Isabela adaptar a carta e escolher o destinatário (só
+  info@pokerpt.com conhecido; rascunho no Gmail, sem envio); (2) se o envio
+  não for 01/12, deslocar as datas; (3) a Karina decidir as tarefas de site e
+  "Verificar documentos", que ficaram como estavam.
+  - *Onde:* Supabase `projetos` (`pj-cl-f14-p26-s4`). Backup:
+    `bkp_projetos_2026_11_30_antes_portugal_carta`.
+  - *Aberto em:* 2026-11-30
+
 - [ ] **Social media automática: avisar a Karina do novo cronograma (27/11)** —
   as 21 tarefas abertas foram deslocadas +67 dias (início 15/01/2027, fim
   02/04/2027; antes 25/01/2027). Falta: (1) avisar a Karina; (2) conferir se
