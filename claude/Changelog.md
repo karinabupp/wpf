@@ -11,6 +11,21 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-11-30 (12ª entrada) — Exportação dos Formulários (observer.html): projetos legíveis
+
+Pedido da Isabela. O CSV da página de respostas (`observer.html`) trazia
+"[object Object]" nas respostas de "Tell us about your project" do Comitê
+Feminino. Os dados estavam completos no Supabase; o erro era do código.
+
+- Causa: `textoDe` juntava listas com vírgula, e os projetos são uma lista de
+  objetos (nome, why, how, needs).
+- Correção: listas de objetos saem como "Projeto 1: nome | Why: … | How: … |
+  Needs: …", o mesmo formato da guia Formulários da Dash. Vale para a tabela, o
+  detalhe da resposta e o CSV. Listas simples e anexos seguem iguais.
+- Testado com as respostas reais (Kathy, Lupe) e com os formatos antigos.
+- Onde: `observer.html`. Nenhum dado nem a Dash (`index.html`) foi alterado.
+
+---
 ## 2026-11-30 (11ª entrada) — Portugal: tarefas da Karina ajustadas de novo (só banco da Dash)
 
 Pedido da Isabela (o prazo do Observer Member começa com o envio da carta, em

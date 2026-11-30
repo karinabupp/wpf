@@ -372,6 +372,12 @@ reconstruir o raciocínio.
   - *Onde:* Supabase `projetos` (`pj-cl-f14-p21`) e `members2` (Lithuania).
   - *Aberto em:* 2026-11-27
 
+- [ ] **Formulários: baixar de novo o CSV do Comitê Feminino (30/11)** — depois
+  de publicada a correção do `observer.html`, exportar outra vez para ter os
+  projetos (Kathy: 5, Lupe: 1) em texto. O CSV antigo traz "[object Object]".
+  - *Onde:* `observer.html` (função `textoDe`).
+  - *Aberto em:* 2026-11-30
+
 - [ ] **Portugal — Observer Member letter: enviar e acompanhar (30/11)** —
   prazos montados a partir do envio em 01/12/2026 (fim dos 6 meses: 01/06/2027).
   Falta: (1) a Isabela adaptar a carta e escolher o destinatário (só

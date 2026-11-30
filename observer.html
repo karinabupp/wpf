@@ -303,6 +303,14 @@ function quando(r) { return r.submitted_at ? new Date(r.submitted_at).toLocaleSt
 // Texto simples de uma resposta (arquivo → nome do arquivo; lista → separada por vírgula).
 function textoDe(valor) {
   if (valor == null || valor === "") return "";
+  // Blocos de projeto (lista de objetos): "Projeto 1: nome | Why: … | How: …" (igual à Dash).
+  if (Array.isArray(valor) && valor.some((x) => x && typeof x === "object")) {
+    const rotulos = { name: "Name", why: "Why", how: "How", needs: "Needs" };
+    const ordem = ["name", "why", "how", "needs"];
+    return valor.map((o, i) => "Projeto " + (i + 1) + ": " + ordem.concat(Object.keys(o || {}).filter((k) => !ordem.includes(k)))
+      .filter((k) => o && o[k] != null && o[k] !== "")
+      .map((k) => (k === "name" ? o[k] : (rotulos[k] || k) + ": " + o[k])).join(" | ")).join("\n\n");
+  }
   if (Array.isArray(valor)) return valor.join(", ");
   if (typeof valor === "object") return valor.name ? String(valor.name) : "";
   return String(valor);
