@@ -378,7 +378,7 @@ reconstruir o raciocínio.
   info@pokerpt.com conhecido; rascunho no Gmail, sem envio); (2) se o envio
   não for 01/12, deslocar as datas; (3) avisar a Karina: as tarefas dela em Portugal
   (site, Abrir a federação, Verificar documentos) foram deslocadas para
-  18/01–15/02/2027 (30/11).
+  15/12/2026–15/02/2027 (30/11).
   - *Onde:* Supabase `projetos` (`pj-cl-f14-p26-s4`). Backup:
     `bkp_projetos_2026_11_30_antes_portugal_carta`.
   - *Aberto em:* 2026-11-30
