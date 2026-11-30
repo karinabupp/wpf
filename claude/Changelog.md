@@ -11,6 +11,20 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-11-30 (10ª entrada) — Portugal: tarefas da Karina com os novos prazos (só banco da Dash)
+
+Pedido da Isabela, com backup `bkp_projetos_2026_11_30_antes_portugal_karina`.
+Nenhum arquivo de código foi alterado. Mesma premissa da 9ª entrada (carta
+enviada em 01/12/2026).
+
+- Coletar informações pro site (Links, Fotos, Board): 03/12 → 18/01/2027.
+- Criar página no site: 08/12 → 25/01/2027. Postar página no site: 09/12 → 28/01/2027.
+- Abrir a federação: 23/11 → 29/01/2027 (mesmo prazo das Filipinas).
+- Verificar documentos: 26/11 → 15/02/2027.
+- Status, responsáveis e tarefas finalizadas ou canceladas não mudaram. Cada
+  tarefa alterada recebeu uma entrada no Histórico.
+
+---
 ## 2026-11-30 (9ª entrada) — Portugal: prazos com a Observer Member letter (só banco da Dash)
 
 Pedido da Isabela, com backup `bkp_projetos_2026_11_30_antes_portugal_carta`.
