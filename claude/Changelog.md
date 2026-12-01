@@ -11,6 +11,24 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (22ª entrada) — 2027: 3 objetivos com novas cores, nome mais perto da borda e linhas mais baixas
+
+Pedido e OK da Karina. Só código (`index.html`, bloco 2027). A Karina já tinha
+tirado Autoridade Comunidade dos 4 projetos pela Dash; banco não mexido.
+
+- Objetivo com 3 opções: Autoridade Membros (azul #2f6fd0), Autoridade
+  Stakeholders (azul piscina #17a2c4) e Caminho do Mundial (roxo #7a4ab5).
+  Autoridade Comunidade saiu. Barrinha da linha segue a mesma cor.
+- Começo da linha mais enxuto: recuo de 20px → 8px (12px a menos em cada
+  nível) e setinha e "+" numa casinha só (com algo dentro: setinha; o "+" de
+  nova filha aparece ao passar o mouse, depois do nome). Substitui a regra de
+  13/10 das "duas casinhas fixas".
+- Linhas mais baixas: Tempo que demora virou campo de uma linha (corta com
+  "…"; texto inteiro ao passar o mouse e ao clicar) e as células têm 3px em
+  cima e embaixo.
+- Conferido num print com a folha de estilo da Dash (linhas de exemplo).
+
+---
 ## 2026-12-01 (21ª entrada) — 2027: "Autoridade" vira "Objetivo", cor por objetivo, texto centralizado e primeira camada removida
 
 Pedido e OK da Karina.

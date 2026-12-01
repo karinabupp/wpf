@@ -15,15 +15,16 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
-- [ ] **Dash grava por cima de alteração feita no banco (01/12)**
-  - *Contexto:* em 01/12, com a 2027 aberta e sem recarregar, a Dash da
-    Karina salvou a seção `projetos_2027` inteira com a versão antiga e
-    apagou o que tinha sido gravado por SQL minutos antes (revision voltou de
-    12918 para 12917). Foi regravado (Changelog 01/12). Ideia: antes de
-    salvar, a Dash conferir se a revision do banco é maior que a dela e, se
-    for, recarregar/juntar em vez de sobrescrever. Até lá: ao gravar por SQL,
-    pedir pra recarregar a Dash antes de qualquer edição.
-  - *Onde:* `index.html`, sincronização com a nuvem (`REVISION_KEY`).
+- [ ] **Gravação por SQL com a Dash aberta (01/12)**
+  - *Contexto:* em 01/12 uma gravação por SQL na `projetos_2027` foi
+    sobrescrita pela Dash da Karina 1 minuto depois. Conferido no código: a
+    Dash JÁ confere o carimbo (`updated_at`) antes de salvar e junta as
+    mudanças quando outra pessoa gravou (`enviarAgora` → `lerCarimbos` →
+    `juntarSecao`). O mais provável foi as duas gravações caírem no mesmo
+    instante (ela tinha acabado de apagar uma linha). Não precisa de código
+    novo; regra prática: ao gravar por SQL, pedir pra Karina não editar até
+    o aviso e recarregar depois. Se acontecer de novo sem coincidência de
+    horário, investigar `juntarSecao` (bloco "SINCRONIZACAO COM A NUVEM").
   - *Aberto em:* 01/12/2026
 
 - [ ] **Ladies Weekend 2027 e Newsletter: conferir na Dash e atribuir (01/12)**
