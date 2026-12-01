@@ -22,7 +22,9 @@ reconstruir o raciocínio.
     ver se continua (e se aparece em outro navegador); Custo aceita "5.000"
     e "1.234,56" e mostra "R$ …".
   - *Obs.:* o trabalho tinha ficado no branch `claude/optimistic-hopper-dzicdw`
-    sem ir pro `main`; subiu em 01/12 às 14h e o branch foi apagado.
+    sem ir pro `main`; subiu em 01/12 às 14h. O branch não pôde ser apagado pela sessão
+    (bloqueio da conexão): apagar pelo GitHub (Branches → lixeira); não tem
+    nada nele que não esteja no `main`.
   - *Onde:* `index.html`, bloco JS "2027" (prefixo `p27-`).
   - *Aberto em:* 01/12/2026
 
