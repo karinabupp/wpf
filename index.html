@@ -4922,6 +4922,39 @@
   /* 09/10 (7ª, Karina): 5º e 6º níveis (também Subtarefa) — degrau de 5px e recuo de 12px a mais cada */
   #p27-tabela tr.p27-linha.is-subtarefa2 > td:first-child::before { left: 0; width: 25px; background: #dfe9f5; }
   #p27-tabela tr.p27-linha.is-subtarefa3 > td:first-child::before { left: 0; width: 30px; background: #e9f0f8; }
+  /* 01/12 (Karina): Objetivo da 2027 com cor própria; a barrinha da linha segue o objetivo
+     (Comunidade verde, Membros azul, Stakeholders roxo, Caminho do Mundial laranja dourado, sem objetivo cinza). */
+  #p27-tabela .tasksp-prio-select { text-align: center; text-align-last: center; }
+  #p27-tabela tr.p27-linha.fr-comunidade.is-entrega, #p27-tabela tr.p27-linha.fr-comunidade.is-etapa { --p27-cor-nivel: #3b8a3e; }
+  #p27-tabela tr.p27-linha.fr-comunidade.is-etapa > td:first-child::before { background: #3b8a3e; }
+  #p27-tabela tr.p27-linha.fr-comunidade.is-tarefa { --p27-cor-nivel: #9dc49e; } #p27-tabela tr.p27-linha.fr-comunidade.is-tarefa > td:first-child::before { background: #9dc49e; }
+  #p27-tabela tr.p27-linha.fr-comunidade.is-subtarefa:not(.is-subtarefa2):not(.is-subtarefa3) { --p27-cor-nivel: #c8dec9; } #p27-tabela tr.p27-linha.fr-comunidade.is-subtarefa:not(.is-subtarefa2):not(.is-subtarefa3) > td:first-child::before { background: #c8dec9; }
+  #p27-tabela tr.p27-linha.fr-comunidade.is-subtarefa2 > td:first-child::before { background: #d8e8d8; }
+  #p27-tabela tr.p27-linha.fr-comunidade.is-subtarefa3 > td:first-child::before { background: #e6f0e6; }
+  #p27-tabela tr.p27-linha.fr-membro.is-entrega, #p27-tabela tr.p27-linha.fr-membro.is-etapa { --p27-cor-nivel: #2f6fd0; }
+  #p27-tabela tr.p27-linha.fr-membro.is-etapa > td:first-child::before { background: #2f6fd0; }
+  #p27-tabela tr.p27-linha.fr-membro.is-tarefa { --p27-cor-nivel: #97b7e8; } #p27-tabela tr.p27-linha.fr-membro.is-tarefa > td:first-child::before { background: #97b7e8; }
+  #p27-tabela tr.p27-linha.fr-membro.is-subtarefa:not(.is-subtarefa2):not(.is-subtarefa3) { --p27-cor-nivel: #c5d7f2; } #p27-tabela tr.p27-linha.fr-membro.is-subtarefa:not(.is-subtarefa2):not(.is-subtarefa3) > td:first-child::before { background: #c5d7f2; }
+  #p27-tabela tr.p27-linha.fr-membro.is-subtarefa2 > td:first-child::before { background: #d5e2f6; }
+  #p27-tabela tr.p27-linha.fr-membro.is-subtarefa3 > td:first-child::before { background: #e4ecf9; }
+  #p27-tabela tr.p27-linha.fr-stakeholders.is-entrega, #p27-tabela tr.p27-linha.fr-stakeholders.is-etapa { --p27-cor-nivel: #7a4ab5; }
+  #p27-tabela tr.p27-linha.fr-stakeholders.is-etapa > td:first-child::before { background: #7a4ab5; }
+  #p27-tabela tr.p27-linha.fr-stakeholders.is-tarefa { --p27-cor-nivel: #bca4da; } #p27-tabela tr.p27-linha.fr-stakeholders.is-tarefa > td:first-child::before { background: #bca4da; }
+  #p27-tabela tr.p27-linha.fr-stakeholders.is-subtarefa:not(.is-subtarefa2):not(.is-subtarefa3) { --p27-cor-nivel: #daccea; } #p27-tabela tr.p27-linha.fr-stakeholders.is-subtarefa:not(.is-subtarefa2):not(.is-subtarefa3) > td:first-child::before { background: #daccea; }
+  #p27-tabela tr.p27-linha.fr-stakeholders.is-subtarefa2 > td:first-child::before { background: #e4dbf0; }
+  #p27-tabela tr.p27-linha.fr-stakeholders.is-subtarefa3 > td:first-child::before { background: #eee7f5; }
+  #p27-tabela tr.p27-linha.fr-mundial.is-entrega, #p27-tabela tr.p27-linha.fr-mundial.is-etapa { --p27-cor-nivel: #c98a14; }
+  #p27-tabela tr.p27-linha.fr-mundial.is-etapa > td:first-child::before { background: #c98a14; }
+  #p27-tabela tr.p27-linha.fr-mundial.is-tarefa { --p27-cor-nivel: #e4c48a; } #p27-tabela tr.p27-linha.fr-mundial.is-tarefa > td:first-child::before { background: #e4c48a; }
+  #p27-tabela tr.p27-linha.fr-mundial.is-subtarefa:not(.is-subtarefa2):not(.is-subtarefa3) { --p27-cor-nivel: #f0debd; } #p27-tabela tr.p27-linha.fr-mundial.is-subtarefa:not(.is-subtarefa2):not(.is-subtarefa3) > td:first-child::before { background: #f0debd; }
+  #p27-tabela tr.p27-linha.fr-mundial.is-subtarefa2 > td:first-child::before { background: #f4e8d0; }
+  #p27-tabela tr.p27-linha.fr-mundial.is-subtarefa3 > td:first-child::before { background: #f8f0e0; }
+  #p27-tabela tr.p27-linha.fr-sem.is-entrega, #p27-tabela tr.p27-linha.fr-sem.is-etapa { --p27-cor-nivel: #9b9a97; }
+  #p27-tabela tr.p27-linha.fr-sem.is-etapa > td:first-child::before { background: #9b9a97; }
+  #p27-tabela tr.p27-linha.fr-sem.is-tarefa { --p27-cor-nivel: #cdcccb; } #p27-tabela tr.p27-linha.fr-sem.is-tarefa > td:first-child::before { background: #cdcccb; }
+  #p27-tabela tr.p27-linha.fr-sem.is-subtarefa:not(.is-subtarefa2):not(.is-subtarefa3) { --p27-cor-nivel: #e3e3e2; } #p27-tabela tr.p27-linha.fr-sem.is-subtarefa:not(.is-subtarefa2):not(.is-subtarefa3) > td:first-child::before { background: #e3e3e2; }
+  #p27-tabela tr.p27-linha.fr-sem.is-subtarefa2 > td:first-child::before { background: #ebebea; }
+  #p27-tabela tr.p27-linha.fr-sem.is-subtarefa3 > td:first-child::before { background: #f2f2f1; }
   .p27-linha.is-subtarefa.is-subtarefa2 { --p27-cor-nivel: #dfe9f5; }
   .p27-linha.is-subtarefa.is-subtarefa3 { --p27-cor-nivel: #e9f0f8; }
   #p27-tabela tr.p27-linha.is-subtarefa2 > td:first-child { padding-left: 68px; }
@@ -14152,8 +14185,9 @@ applyRolePermissions();
   const FRENTES_PJ = [{ id: "comunidade", nome: "Autoridade Comunidade" }, { id: "membro", nome: "Autoridade Membros" }, { id: "stakeholders", nome: "Autoridade Stakeholders" }, { id: "mundial", nome: "Caminho do Mundial" }];
   const COR_OBJ = { mundial: "#2f6fd0", gasto: "#7b4fe0" };
   // 27/11 (Karina): Autoridade (ex-Frentes) em tons de cinza, do escuro ao claro (TXT_FR = cor do texto no chip).
-  const COR_FR = { comunidade: "#374151", membro: "#6b7280", stakeholders: "#eceef1", mundial: "#2f6fd0" }; // 01/12: Caminho do Mundial azul
-  const TXT_FR = { stakeholders: "#374151" };
+  // 01/12 (Karina): cada objetivo com uma cor; a barrinha da linha usa a mesma (CSS fr-<id>).
+  const COR_FR = { comunidade: "#3b8a3e", membro: "#2f6fd0", stakeholders: "#7a4ab5", mundial: "#c98a14" };
+  const TXT_FR = {};
   const soIds = (v, L) => (Array.isArray(v) ? v.filter((x, i, arr) => L.some(o => o.id === x) && arr.indexOf(x) === i) : []);
   const SEM_FRENTE = "__sem__";
   const esc = v => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -14633,7 +14667,9 @@ applyRolePermissions();
   }
   function linhaHtml(e, loc, cols) {
     const nivel = NIVEIS[loc.nivel];
-    const fr = (loc.entrega && (loc.entrega.frs || [])[0]) || "sem";
+    // 01/12 (Karina): com mais de um objetivo, vale o 1º na ordem da lista (Comunidade, Membros, Stakeholders, Caminho do Mundial).
+    const frsEnt = (loc.entrega && loc.entrega.frs) || [];
+    const fr = (FRENTES_PJ.find(f => frsEnt.includes(f.id)) || {}).id || "sem";
     // 20/10 (Karina): passar o mouse na cor da barrinha mostra a frente.
     const nomeFr = (FRENTES_PJ.find(f => f.id === fr) || {}).nome || "Sem objetivo";
     const dicaFr = `<span class="p27-barra-dica" title="Objetivo: ${esc(nomeFr)}"></span>`;
