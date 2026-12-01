@@ -11,6 +11,15 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (32ª entrada) — Slovenia: candidato Poker zveza Slovenije, CRM e 1ª tentativa
+
+Pedido e OK da Isabela. Só dados (Supabase) e um e-mail enviado por ela; nenhum arquivo de código mudou. Backups: `bkp_2026_12_01_antes_si_pesquisa` e `bkp_2026_12_01_antes_si_envio`.
+
+- **Slovenia (`pj-cl-f14-p31`):** `-r1`, `-r5` (pesquisa e contatos) → Finalizado em 01/12. E-mail enviado em 01/12 18:56 (Brasília) a info@poker-zveza.si, Karina em cópia, conferido no Gmail: `-r2` e `-r6` → Finalizado; `-r3` 08/12, `-r4` 15/12, `-r7` 22/12.
+- **CRM (`members2`, Slovenia):** empresas Poker zveza Slovenije (Federação, info@poker-zveza.si, poker-zveza.si), HIT Casino Perla e Mond Casino (mond@hit.si), estas duas como reserva; contato Zoran Špindler (representante legal no registro; função na federação não confirmada); interações `int_cl_si01` (pesquisa, ranking e ressalvas) e `int_cl_si02` (1ª tentativa). Campo `torneios` mantido.
+- **Ressalvas:** federação registrada em 2023, só e-mail geral; o e-mail enviado saiu com um erro de digitação ("organizatons"), sem consequência para o registro.
+
+---
 ## 2026-12-01 (31ª entrada) — Netherlands: 1ª tentativa registrada; comitê: 2 tarefas removidas; Serbia: candidato PSS e CRM
 
 Pedido e OK da Isabela. Só dados (Supabase); nenhum arquivo de código mudou. Backups antes: `bkp_2026_12_01_antes_nl_envio` e `bkp_2026_12_01_antes_rs_pesquisa` (projetos e members2).

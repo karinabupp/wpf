@@ -20,6 +20,11 @@ reconstruir o raciocínio.
   - *Onde:* Dash › Projetos › 50 Federações Membros › Netherlands; CRM › Netherlands.
   - *Aberto em:* 01/12/2026
 
+- [ ] **Slovenia: aguardar resposta da Poker zveza Slovenije (enviado 01/12)**
+  - *Contexto:* 1º contato enviado a info@poker-zveza.si (Karina em cópia). 2ª tentativa 08/12, 3ª 15/12; em 22/12, sem avanço, passar para Mond Casino / HIT Casino Perla (reservas no CRM). Se responderem, confirmar quem é o presidente (Zoran Špindler consta só como representante legal no registro).
+  - *Onde:* Dash › Projetos › 50 Federações Membros › Slovenia; CRM › Slovenia.
+  - *Aberto em:* 01/12/2026
+
 - [ ] **Serbia: aguardar resposta da PSS (enviado 01/12)**
   - *Contexto:* 1º contato enviado a np@pokerss.rs (Karina em cópia); e-mail e atividade da PSS não confirmados (site fora do ar), então atenção a devolução. 2ª tentativa 08/12, 3ª 15/12; em 22/12, sem avanço, passar para Poker Tours/Grand Casino Admiral (SOPC), sem contato por e-mail ainda.
   - *Onde:* Dash › Projetos › 50 Federações Membros › Serbia; CRM › Serbia.
