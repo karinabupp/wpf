@@ -11,6 +11,15 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (18ª entrada) — Projetos: Ladies Weekend 2027 estruturado em etapas e tarefas
+
+Pedido e OK da Isabela. Só dados (seção `projetos`, Supabase); nenhum arquivo de código mudou. Backup antes: tabela `bkp_projetos_2026_12_01_antes_lw2027_estrutura`. Revisão 21420 → 21421; nada fora de `pj-lw27` foi alterado (conferido contra o backup), ids únicos, Newsletter intacto.
+
+- **`pj-lw27` agora tem 7 etapas** (substituem as 2 criadas na 15ª entrada, que eram da própria sessão): Definições do evento (decisões sem responsável); Preparar a reunião de 06/01 (inclui garantir o retorno da Luana sobre a data, Karina e Leonardo); Regras e diretrizes (só Karina e Isabela, rascunho em 29/01); Material de apoio para patrocínio (sem responsáveis, datas alinhadas às regras); Comitê: projetos e cargos (fevereiro), com os cargos Global Affairs, Marketing e Head da África e, em cada um, sugestões de nomes com tarefas; Comunicação com o comitê (itens de hoje já finalizados ou em andamento; grupo do WhatsApp, boas-vindas, exclusão do grupo do Slack e aviso à Kathy sobre a cobrança); Projetos fora do comitê (Lupe/USA National Program, Kathy/IFMP, Maureen).
+- Sedes e organizadores ficou de fora por enquanto (depende de 06/01).
+- Datas e responsáveis são sugestões; nomes dos cargos vêm do relatório e estão marcados como não verificados.
+
+---
 ## 2026-12-01 (17ª entrada) — 2027: colunas preenchidas em Caminho do Mundial (só banco da Dash)
 
 Pedido e respostas da Karina, um projeto por vez. Backup antes: tabela
