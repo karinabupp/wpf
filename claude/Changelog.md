@@ -11,6 +11,11 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (29ª entrada) — Respostas à Lupe e à Maureen marcadas como enviadas
+
+Pedido da Isabela (ela enviou os e-mails). Só dados (seção `projetos`). Backup antes: tabela `bkp_projetos_2026_12_01_antes_envios`. As duas tarefas "Enviar a resposta à Lupe" e "à Maureen" (Comunicação com o comitê) passaram a Finalizado, 01/12/2026. Nada mais foi alterado.
+
+---
 ## 2026-12-01 (28ª entrada) — IFMP (Kathy) em "Projetos a desenvolver com federações"
 
 Pedido e OK da Isabela. Só dados (seção `projetos`, Supabase); nenhum arquivo de código mudou. Backup antes: tabela `bkp_projetos_2026_12_01_antes_ifmp`. Gravação com trava de linha; ids únicos conferidos.

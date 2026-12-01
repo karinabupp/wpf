@@ -38,7 +38,7 @@ reconstruir o raciocínio.
   - *Aberto em:* 01/12/2026
 
 - [ ] **Ladies Weekend 2027 e Newsletter: conferir na Dash e atribuir (01/12)**
-  - *Contexto:* Changelog 01/12 (15ª e 18ª). Pendente: etapa "Sedes e organizadores" (entra após 06/01); conferir datas; marcar como concluídas as tarefas de Comunicação (Lupe e Maureen) quando enviadas. Projetos criados com responsáveis e datas sugeridos; ajustar na Dash. Ligar à reunião de 06/01. Tarefas de Lupe e Kathy estão em nome da Karina (elas não usam a Dash).
+  - *Contexto:* Changelog 01/12 (15ª e 18ª). Pendente: etapa "Sedes e organizadores" (entra após 06/01); conferir datas. Projetos criados com responsáveis e datas sugeridos; ajustar na Dash. Ligar à reunião de 06/01. Tarefas de Lupe e Kathy estão em nome da Karina (elas não usam a Dash).
   - *Onde:* Dash › Projetos (`pj-lw27`, `pj-nl27`).
   - *Aberto em:* 01/12/2026
 
