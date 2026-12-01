@@ -14148,11 +14148,12 @@ applyRolePermissions();
   // objetivo/frente ficam sem uso aqui.
   // 27/11 (Karina, 19:23): o objetivo Autoridade saiu; "Frentes" passou a se chamar Autoridade.
   const OBJETIVOS_PJ = [{ id: "mundial", nome: "Caminho do Mundial" }, { id: "gasto", nome: "Gasto" }];
-  const FRENTES_PJ = [{ id: "comunidade", nome: "Comunidade" }, { id: "membro", nome: "Membro" }, { id: "midia", nome: "Mídia" }, { id: "stakeholders", nome: "Stakeholders" }];
+  // 01/12 (Karina): "Autoridade" virou "Objetivo" (mesmo campo frs). Mídia saiu; entrou Caminho do Mundial.
+  const FRENTES_PJ = [{ id: "comunidade", nome: "Autoridade Comunidade" }, { id: "membro", nome: "Autoridade Membros" }, { id: "stakeholders", nome: "Autoridade Stakeholders" }, { id: "mundial", nome: "Caminho do Mundial" }];
   const COR_OBJ = { mundial: "#2f6fd0", gasto: "#7b4fe0" };
   // 27/11 (Karina): Autoridade (ex-Frentes) em tons de cinza, do escuro ao claro (TXT_FR = cor do texto no chip).
-  const COR_FR = { comunidade: "#374151", membro: "#6b7280", midia: "#d1d5db", stakeholders: "#eceef1" };
-  const TXT_FR = { midia: "#1f2937", stakeholders: "#374151" };
+  const COR_FR = { comunidade: "#374151", membro: "#6b7280", stakeholders: "#eceef1", mundial: "#2f6fd0" }; // 01/12: Caminho do Mundial azul
+  const TXT_FR = { stakeholders: "#374151" };
   const soIds = (v, L) => (Array.isArray(v) ? v.filter((x, i, arr) => L.some(o => o.id === x) && arr.indexOf(x) === i) : []);
   const SEM_FRENTE = "__sem__";
   const esc = v => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -14436,7 +14437,7 @@ applyRolePermissions();
     { id: "proximaAcao", titulo: "Próxima ação",          largura: 200 },
     { id: "bloq",        titulo: "Bloqueios",             largura: 100 },
     { id: "historico",   titulo: "Histórico",             largura: 100 },
-    { id: "frente",      titulo: "Autoridade",            largura: 320 }
+    { id: "frente",      titulo: "Objetivo",              largura: 320 } // 01/12: era "Autoridade"
   ];
   const SO_ENTREGA = ["frente", "obj"];
   const LARGURA_LIXO = 50;
@@ -14621,7 +14622,7 @@ applyRolePermissions();
   // Só os escolhidos aparecem; "+" (ou clicar num chip) abre a lista pra marcar/desmarcar.
   function togsHtml(e, campo, L, cores) {
     const sel = e[campo] || [];
-    const titulo = campo === "objs" ? "objetivo" : "autoridade";
+    const titulo = "objetivo"; // 01/12: Autoridade virou Objetivo
     return `<div class="p27-togs">` + L.filter(o => sel.includes(o.id)).map(o =>
       `<button type="button" class="p27-tog is-on" data-tog="${campo}" style="--c:${cores[o.id]};--t:${(campo === "frs" && TXT_FR[o.id]) || "#fff"}" title="Clique pra mudar">${esc(o.nome)}</button>`).join("") +
       `<button type="button" class="p27-tog-add${sel.length ? "" : " is-vazio"}" data-tog="${campo}" title="Escolher ${titulo}" aria-label="Escolher ${titulo}">+</button></div>`;
@@ -14634,8 +14635,8 @@ applyRolePermissions();
     const nivel = NIVEIS[loc.nivel];
     const fr = (loc.entrega && (loc.entrega.frs || [])[0]) || "sem";
     // 20/10 (Karina): passar o mouse na cor da barrinha mostra a frente.
-    const nomeFr = (FRENTES_PJ.find(f => f.id === fr) || {}).nome || "Sem frente";
-    const dicaFr = `<span class="p27-barra-dica" title="Frente: ${esc(nomeFr)}"></span>`;
+    const nomeFr = (FRENTES_PJ.find(f => f.id === fr) || {}).nome || "Sem objetivo";
+    const dicaFr = `<span class="p27-barra-dica" title="Objetivo: ${esc(nomeFr)}"></span>`;
     return `<tr data-id="${e.id}" class="p27-linha is-${nivel}${loc.nivel > 3 ? " is-subtarefa" : ""} fr-${esc(fr)}${selecionadas.has(e.id) ? " p27-selecionada" : ""}">` +
       cols.map((id, i) => `<td data-col="${id}">${i === 0 ? dicaFr : ""}${CELULAS[id](e, loc)}</td>`).join("") +
       `<td data-col="lixo">${lixoHtml(e, loc)}</td></tr>`;
@@ -14666,7 +14667,7 @@ applyRolePermissions();
   function sincronizarFrente() {
     const sel = document.getElementById("p27-frente-sel");
     if (!sel) return;
-    sel.innerHTML = `<option value="">Todas</option>` + FRENTES_PJ.map(f => `<option value="${f.id}">${f.nome}</option>`).join("") + `<option value="${SEM_FRENTE}">Sem frente</option>`;
+    sel.innerHTML = `<option value="">Todas</option>` + FRENTES_PJ.map(f => `<option value="${f.id}">${f.nome}</option>`).join("") + `<option value="${SEM_FRENTE}">Sem objetivo</option>`;
     sel.value = frenteFiltro;
   }
   function porFrente() {
@@ -15247,7 +15248,7 @@ applyRolePermissions();
   const CANAIS = ["Conversa", "WhatsApp", "E-mail", "Telefone", "Reunião", "Slack", "Outro"];
   const ROTULO_CAMPO = { nome: "Nome", criterio: "Descrição", status: "Status", startDate: "Início", endDate: "Fim",
     finalizadoEm: "Finalizado", prioridade: "Prioridade", dificuldade: "Dificuldade", proximaAcao: "Próxima ação",
-    frente: "Frente", objetivo: "Objetivo", frs: "Autoridade", objs: "Objetivo",
+    frente: "Frente", objetivo: "Objetivo", frs: "Objetivo", objs: "Objetivo (antigo)", // 01/12
     nossaMao: "100% na nossa mão?", tempo: "Tempo que demora", custo: "Custo" }; // 01/12
   const novoIdH = () => "h-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const quemSou = () => (typeof currentUser !== "undefined" && currentUser && currentUser.username) || "";
