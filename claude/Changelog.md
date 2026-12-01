@@ -11,6 +11,11 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (39ª entrada) — Slack: item da mensagem à Kathy retirado do Próximos Passos
+
+A Isabela marcou "Enviar mensagem à Kathy…" (`pj-lw27-n74`) como Finalizado na Dash em 01/12 (19:48 Brasília), confirmado por consulta. Só documentação; nenhum dado nem código mudou. Retirado de `Prox-Passos.md` o item "Slack: mandar a mensagem à Kathy", que ficou sem pendência.
+
+---
 ## 2026-12-01 (38ª entrada) — Portugal: "Aprovar com Karina envio de Obs Member letter" passa para 02/12
 
 Pedido da Isabela (finalizar amanhã). Só dados (Supabase); nenhum arquivo de código mudou. Backup antes: `bkp_2026_12_01_antes_pt_data`.
