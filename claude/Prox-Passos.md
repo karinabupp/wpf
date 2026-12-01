@@ -15,6 +15,11 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Ecuador e Panamá: conferir a reorganização na Dash (01/12)**
+  - *Contexto:* Changelog 01/12 (27ª). Conferir status/contadores recalculados, datas em branco na cópia de "Reiniciar o processo" (definir as novas) e a data do background check do Panamá (usei 17/11, a do Ecuador).
+  - *Onde:* Dash › Projetos › Ecuador (`pj-cl-f14-p57`) e Panamá (`pj-cl-f14-p60`).
+  - *Aberto em:* 01/12/2026
+
 - [ ] **Gravação por SQL com a Dash aberta (01/12)**
   - *Contexto:* em 01/12 uma gravação por SQL na `projetos_2027` foi
     sobrescrita pela Dash da Karina 1 minuto depois. Conferido no código: a

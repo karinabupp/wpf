@@ -11,6 +11,16 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (27ª entrada) — Ecuador e Panamá: reorganizados para reiniciar o processo com novo candidato
+
+Pedido e OK da Isabela. Só dados (seção `projetos`, Supabase); nenhum arquivo de código mudou. Backup antes: tabela `bkp_projetos_2026_12_01_antes_ec_pa_reiniciar`. Gravação com trava de linha sobre a versão mais recente (a revisão andou com saves da Dash durante o trabalho, então o backup pode estar um pouco atrás); ids únicos conferidos.
+
+- **Em cada país:** "Abrir a federação", "Coletar documentos" (com as filhas) e "Verificar documentos" passaram para dentro de "Buscar e contatar candidato" (ids, histórico e datas preservados). No Panamá, "Apresentar a WPF" também entrou (já estava assim no Ecuador).
+- **"Reiniciar o processo":** recebeu a cópia de "Buscar e contatar candidato", só com as tarefas principais (Pesquisar, Contatar, Receber a resposta, Recontatar, Apresentar a WPF, Abrir a federação, Coletar documentos com Estatuto e Registro, Verificar documentos), não iniciada e sem datas. Cobranças e background check ficaram só nos originais. No Ecuador a tarefa já existia (Isabela); no Panamá foi criada (Karina, prazo 07/12).
+- **Panamá:** removidas "Tirar o país do site" e "Reiniciar o processo de contato" (o país já não está no site). Criada "Efetuar background check dos candidatos" (Isabela, finalizada, 17/11, como no Ecuador; a data é a do Ecuador, ajustar se for outra).
+- A Dash recalcula status e contadores ao abrir; os pais podem mudar de status (antes finalizados, agora com tarefas bloqueadas ou em andamento dentro).
+
+---
 ## 2026-12-01 (26ª entrada) — 2027: chip "Sem objetivo" e acabamento de Tempo/Custo
 
 Pedido e OK da Karina. Só código (`index.html`, bloco 2027).
