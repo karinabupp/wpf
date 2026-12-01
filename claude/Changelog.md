@@ -11,6 +11,27 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (17ª entrada) — 2027: colunas preenchidas em Caminho do Mundial (só banco da Dash)
+
+Pedido e respostas da Karina, um projeto por vez. Backup antes: tabela
+`bkp_projetos_2027_2026_12_01_antes_caminho` (revision 12916 → 12917).
+Nenhum arquivo de código foi alterado. Ordem: Autoridade · Prioridade ·
+Dificuldade · 100% na nossa mão? · Tempo · Custo.
+
+- Agenda Nacionais: Membro · Média · Baixa · Sim · "umas 2 semanas de trabalho" · R$ 0.
+- Ladies Weekend 2027: Mídia (saiu Comunidade) · Alta · Média · Não · "cerca
+  de 10 meses pra ficar pronto" · R$ 30.000 (Karina: "média 30 mil").
+- Ladies Nations Cup/Continental: Comunidade (saiu Mídia) · Alta · Alta · Não
+  · "10 meses" · R$ 30.000.
+- Nations Cup (além do Asia): Comunidade (saiu Mídia) · Média · Alta · Não ·
+  "uns 8 meses" · R$ 12.000.
+- Ranking: Comunidade (saiu Membro) · Média · Média · Sim · "2 meses" · R$ 0.
+- Online: Comunidade · Média · Média · Sim · "6 meses · custo de 0 a 15 mil" ·
+  R$ 15.000 (teto da faixa; a faixa ficou escrita no Tempo).
+- Responsáveis sem mudança (Ranking e Online seguem sem ninguém). Cada campo
+  gravado entrou no Histórico da linha (autor "Claude (a pedido da Karina)").
+
+---
 ## 2026-12-01 (16ª entrada) — 2027: colunas preenchidas em Estrutura Institucional (só banco da Dash)
 
 Pedido e respostas da Karina, um projeto por vez. Backup antes: tabela
