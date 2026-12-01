@@ -15,6 +15,11 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Slack: mandar a mensagem à Kathy (prazo 09/12)**
+  - *Contexto:* o downgrade do Slack foi feito em 01/12 (`pj-lw27-n73` finalizada). Falta agradecer à Kathy pela contribuição (pagamento do Slack) e avisar que o grupo foi excluído, então não haverá mais cobrança.
+  - *Onde:* Dash › Projetos › `pj-lw27-n74`.
+  - *Aberto em:* 01/12/2026
+
 - [ ] **Netherlands: aguardar resposta do ONK Poker (enviado 01/12)**
   - *Contexto:* 1º contato enviado a info@onkpoker.nl (Karina em cópia). 2ª tentativa 08/12, 3ª 15/12; troca para a PokerBond em 22/12 só se não houver avanço.
   - *Onde:* Dash › Projetos › 50 Federações Membros › Netherlands; CRM › Netherlands.

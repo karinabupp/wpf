@@ -11,6 +11,14 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (37ª entrada) — "Excluir o grupo do Slack" concluída
+
+Pedido da Isabela (ela fez o downgrade do Slack). Só dados (Supabase); nenhum arquivo de código mudou. Backup antes: `bkp_2026_12_01_antes_slack`.
+
+- **Dash (`pj-lw27-n73`):** "Excluir o grupo do Slack" → Finalizado em 01/12.
+- **Não mexido:** `pj-lw27-n74` (mensagem à Kathy sobre o fim da cobrança do Slack) segue Não iniciado, prazo 09/12.
+
+---
 ## 2026-12-01 (36ª entrada) — Aba "Women's Committee" removida da Dash
 
 Pedido e OK da Isabela (a compilação das respostas não é mais necessária). Desfaz a 13ª entrada no código.
