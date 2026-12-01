@@ -11,6 +11,17 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (35ª entrada) — Slovakia: candidato Banco Casino Bratislava e 1ª tentativa registrada
+
+Pedido e OK da Isabela. Só dados (Supabase) e documentação; nenhum arquivo de código mudou. Backups antes: `bkp_2026_12_01_antes_sk_pesquisa` e `bkp_2026_12_01_antes_sk_envio`.
+
+- **Pesquisa:** não há federação nacional ativa com contato verificável (a "Slovak Poker Federation" de Dag Palovič só aparece em fontes antigas; a SPA, IČO 42133441, só tem entrada de registro). Escolhido o Banco Casino Bratislava, maior sala de poker do país (aprovado pela Isabela). Legal: Lei 30/2019, regulador ÚRHH; poker só com licença.
+- **Envio:** e-mail enviado em 01/12 19:19 (Brasília) a info@bancocasino.sk, Karina em cópia, conferido no Gmail (assunto "Banco Casino Bratislava and the World Poker Federation"). A Isabela editou o rascunho: o texto enviado pergunta só quem é a pessoa certa no Banco Casino (sem a pergunta sobre federação).
+- **Dash (`pj-cl-f14-p30`):** `-r1`, `-r2`, `-r5`, `-r6` → Finalizado em 01/12; `-r3` 08/12, `-r4` 15/12, `-r7` 22/12.
+- **CRM (`members2`, Slovakia):** empresas `emp_sk_banco` (info@bancocasino.sk) e `emp_sk_spa` (só registro); interações `int_cl_sk01` e `int_cl_sk02`.
+- **Docs:** em `Prox-Passos.md`, removidas 2 cópias repetidas do item da Slovenia e os 2 itens da Serbia já resolvidos (PSS e "próxima opção"); incluído o item da Slovakia.
+
+---
 ## 2026-12-01 (34ª entrada) — Serbia: 1ª tentativa ao Grand Casino Admiral registrada
 
 Pedido e OK da Isabela. Só dados (Supabase); nenhum arquivo de código mudou. Backup antes: `bkp_2026_12_01_antes_rs_envio2`.
