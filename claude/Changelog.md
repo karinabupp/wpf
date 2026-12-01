@@ -11,6 +11,16 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (33ª entrada) — Serbia: e-mail à PSS devolvido; próxima opção (Grand Casino Admiral / Poker Tours)
+
+Pedido e OK da Isabela. Só dados (Supabase); nenhum arquivo de código mudou. Backup antes: `bkp_2026_12_01_antes_rs_bounce` (projetos e members2).
+
+- **Motivo:** o e-mail à PSS (np@pokerss.rs) voltou no Gmail: domínio pokerss.rs inexistente (NXDOMAIN). Sem atividade da PSS desde 2014 e sem redes sociais próprias encontradas.
+- **Dash (`pj-cl-f14-p29`):** `-r2` e `-r6` voltaram a Não iniciado (02/12); `-r5` voltou a Em andamento; `-r3` 09/12, `-r4` 16/12, `-r7` 23/12. `-r1` segue Finalizado. Histórico registrado em cada tarefa.
+- **CRM (`members2`, Serbia):** PSS marcada como "e-mail devolvido, provavelmente inativa"; Grand Casino Admiral com info@gcb.rs, +381 11 22 02 800 e en.grandcasinobeograd.rs (fonte: página de 2019 da Kongres Magazine, e-mail não verificado); interação `int_cl_rs03`.
+- **Ressalva:** a Poker Tours (+45 70 2000 80, pokertours.dk, facebook.com/pokertours) não tem e-mail público; ambas as opções são operadores comerciais, não federação.
+
+---
 ## 2026-12-01 (32ª entrada) — Slovenia: candidato Poker zveza Slovenije, CRM e 1ª tentativa
 
 Pedido e OK da Isabela. Só dados (Supabase) e um e-mail enviado por ela; nenhum arquivo de código mudou. Backups: `bkp_2026_12_01_antes_si_pesquisa` e `bkp_2026_12_01_antes_si_envio`.
