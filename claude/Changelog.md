@@ -11,6 +11,17 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (23ª entrada) — 2027: cabeçalho sem ícones e responsável com uma letra só
+
+Pedido e OK da Karina. Só código (`index.html`, bloco 2027); Projetos não mudou.
+
+- Nomes das colunas sem o ícone na frente (Aa, @, ⚑, ▲, ◑, $…): `tituloCol`
+  devolve só o título.
+- Responsável calculado (linha com algo dentro) estava maior e cinza; agora
+  tem a mesma letra (12,5px), cor e recuo dos outros. Continua sem abrir a
+  lista ao clicar (é calculado; a dica ao passar o mouse diz isso).
+
+---
 ## 2026-12-01 (22ª entrada) — 2027: 3 objetivos com novas cores, nome mais perto da borda e linhas mais baixas
 
 Pedido e OK da Karina. Só código (`index.html`, bloco 2027). A Karina já tinha
