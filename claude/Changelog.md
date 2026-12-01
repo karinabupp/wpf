@@ -11,6 +11,18 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (31ª entrada) — Netherlands: 1ª tentativa registrada; comitê: 2 tarefas removidas; Serbia: candidato PSS e CRM
+
+Pedido e OK da Isabela. Só dados (Supabase); nenhum arquivo de código mudou. Backups antes: `bkp_2026_12_01_antes_nl_envio` e `bkp_2026_12_01_antes_rs_pesquisa` (projetos e members2).
+
+- **Netherlands:** e-mail enviado ao ONK Poker em 01/12 (conferido no Gmail; Karina em cópia). `-r2`, `-r5`, `-r6` → Finalizado; `-r3` 08/12, `-r4` 15/12, `-r7` 22/12. Interação `int_cl_nl02` no CRM.
+- **Comitê:** removidas as tarefas "Incluir as integrantes do comitê no grupo do WhatsApp" e "Enviar a mensagem de boas-vindas ao grupo".
+- **Serbia (`pj-cl-f14-p29`):** `-r1` (Pesquisar candidato) → Finalizado, candidato Poker Savez Srbije; `-r5` (Coletar os contatos) → Em andamento. Demais tarefas e datas inalteradas.
+- **CRM (`members2`, Serbia):** empresas PSS (Federação, np@pokerss.rs, pokerss.rs), Grand Casino Admiral Belgrade e Poker Tours (organizador do Scandinavian Open Poker Championship, tel. +45 70 2000 80), como opção reserva; interação `int_cl_rs01` com ranking, legal e ressalvas. Campo `torneios` mantido. Sem contato com nome: nenhum publicado.
+- **Serbia, envio (mesma entrada):** e-mail enviado em 01/12 18:50 (Brasília) a np@pokerss.rs, Karina em cópia, conferido no Gmail (assunto "Poker Savez Srbije and the World Poker Federation"). `-r2`, `-r5`, `-r6` → Finalizado; `-r3` 08/12, `-r4` 15/12, `-r7` 22/12. Interação `int_cl_rs02` no CRM. Backup: `bkp_2026_12_01_antes_rs_envio`.
+- **Ressalvas:** PSS sem atividade confirmada (página do IFMP de 2019) e pokerss.rs não abriu em 01/12; o e-mail np@pokerss.rs vem só do IFMP.
+
+---
 ## 2026-12-01 (30ª entrada) — Netherlands: candidato escolhido (ONK Poker), CRM e rascunho do e-mail
 
 Pedido e OK da Isabela. Só dados (Supabase) e um rascunho no Gmail dela (não enviado); nenhum arquivo de código mudou. Backup antes: tabela `bkp_2026_12_01_antes_nl_pesquisa` (projetos e members2).
