@@ -15,6 +15,15 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Ladies Weekend 2027 e Newsletter: conferir na Dash e atribuir (01/12)**
+  - *Contexto:* Changelog 01/12 (15ª). Projetos criados com responsáveis e datas sugeridos; ajustar na Dash. Ligar à reunião de 06/01. Tarefas de Lupe e Kathy estão em nome da Karina (elas não usam a Dash).
+  - *Onde:* Dash › Projetos (`pj-lw27`, `pj-nl27`).
+  - *Aberto em:* 01/12/2026
+
+- [ ] **Relatório do comitê: limpar a coluna "Em poucas palavras" (01/12)**
+  - *Contexto:* ainda traz respostas já decididas na reunião (data, cargos, embaixadoras) nas tabelas da Lupe, Kathy, Regina e Maureen.
+  - *Aberto em:* 01/12/2026
+
 - [ ] **2027: conferir as 6 colunas no login real (01/12)**
   - *Contexto:* Changelog 01/12 (14ª entrada). Conferir: Responsável,
     Prioridade, Dificuldade, "100% na nossa mão?", "Tempo que demora" e

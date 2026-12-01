@@ -11,6 +11,19 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (15ª entrada) — Projetos: Ladies Weekend 2027 e Newsletter de final de ano; relatório do comitê atualizado
+
+Pedido e OK da Isabela. Só dados (seção `projetos` no Supabase); nenhum arquivo de código mudou.
+
+- **Novo projeto "Realizar Ladies Weekend 2027"** (`pj-lw27`, frente Comitê, prioridade e dificuldade altas), com dois blocos:
+  - *Perguntas em aberto* (6, até 06/01/2027): data; simultâneo ou não; seguir com o continental; continental simultâneo; como encaixar o online; pacote padrão, ranking e título.
+  - *Preparar a reunião de 06/01* (6): proposta de data e cenários (Karina), opções e números (Leonardo), organizadores (Lupe), online (Isabela), Ásia (Kathy), projetos do comitê.
+- **Novo subprojeto "Newsletter de final de ano"** (`pj-nl27`) dentro de "Comunicação com Membros": coletar o que fizemos com as federações, escrever, revisar, aprovar, enviar e avisar todos (dez/2026).
+- **Backup:** tabela `bkp_projetos_2026_12_01_antes_lw2027_newsletter`. Gravação com trava de linha; revisão 21419 → 21420; só acréscimos (itens existentes idênticos, ids únicos).
+- **Relatório do comitê (aba Women's Committee):** conteúdo atualizado no banco (`wpf_wc_relatorio`): decisões pendentes (3), projetos (incl. USA National Program da Lupe e sugestões da Maureen), e-mails mais curtos. Backups `old:*` na mesma tabela.
+- **Por quê:** preparar a reunião de 06/01 e registrar o newsletter pedido.
+
+---
 ## 2026-12-01 (14ª entrada) — 2027: colunas de prioridade, nossa mão, tempo, dificuldade, custo e responsável
 
 Pedido e OK da Karina. Só no bloco "2027" do `index.html` (a Projetos não mudou).
