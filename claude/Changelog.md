@@ -11,6 +11,29 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (25ª entrada) — 2027: novas cores dos objetivos, "Na nossa mão", Tempo em dias/meses e Custo centralizado
+
+Pedido e OK da Karina.
+
+**Código (`index.html`, bloco 2027):**
+- Cores: Autoridade Comunidade azul #2f6fd0, Autoridade Membros azul piscina
+  #17a2c4, Autoridade Stakeholders roxo claro #a98ae0, Caminho do Mundial roxo
+  #7a4ab5 (chip e barrinha). O bloco CSS das cores foi refeito num só.
+- "100% na nossa mão?" → **Na nossa mão**; "Tempo que demora" → **Tempo**
+  (também no Histórico). Larguras 130px.
+- Tempo deixou de ser texto livre: número + dias/meses, ou Indefinido
+  (`lerTempo`/`montarTempo`; guarda "3 meses", "14 dias", "1 mês",
+  "Indefinido"). Escolher dias/meses sem número começa em 1. Centralizado.
+- Custo centralizado. Recuo dos níveis 5 e 6 alinhado ao corte de 12px.
+
+**Banco:** backup `bkp_projetos_2027_2026_12_01_antes_tempo` (revision 12936 → 12937).
+- Tempos convertidos: 3 semanas → 21 dias; 2 semanas → 14 dias; 1 semana → 7
+  dias; Indeterminado → Indefinido; textos com "cerca de/uns" → só o número
+  e a unidade. Cada troca no Histórico.
+- "Federações que já existem: cerca de 3 meses" foi pra Descrição do 43/50
+  Federações Nacionais; "Custo de 0 a 15 mil" pra Descrição do Online.
+
+---
 ## 2026-12-01 (24ª entrada) — 2027: Autoridade Comunidade de volta (roxo claro); WPF APP com esse objetivo
 
 Pedido e OK da Karina.
