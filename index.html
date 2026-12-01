@@ -4977,6 +4977,13 @@
   #p27-tabela select.p27-tempo-u { appearance: none; -webkit-appearance: none; border: 0; background: transparent; font: inherit; font-size: 12.5px; color: #37352f; cursor: pointer; padding: 2px 2px; }
   #p27-tabela select.p27-tempo-u.is-vazio { color: #c4c2bb; }
   #p27-tabela input.p27-custo { text-align: center; }
+  /* 01/12 (16:55, Karina): Tempo e Custo com a mesma letra; número e unidade colados; cabeçalho centralizado nas colunas centralizadas. */
+  #p27-tabela input.p27-custo { font-size: 12.5px; color: #37352f; padding: 2px 4px; min-height: 0; }
+  #p27-tabela input.p27-tempo-n { field-sizing: content; width: auto; min-width: 1.5ch; max-width: 48px; text-align: center; padding: 2px 1px; }
+  #p27-tabela select.p27-tempo-u { field-sizing: content; padding: 2px 1px; }
+  #p27-tabela .p27-tempo-box { gap: 1px; }
+  #p27-tabela th[data-col=prio], #p27-tabela th[data-col=dific], #p27-tabela th[data-col=mao], #p27-tabela th[data-col=tempo], #p27-tabela th[data-col=custo] { text-align: center; }
+  #p27-tabela td[data-col=prio], #p27-tabela td[data-col=dific], #p27-tabela td[data-col=mao] { text-align: center; }
   .p27-linha.is-subtarefa.is-subtarefa2 { --p27-cor-nivel: #dfe9f5; }
   .p27-linha.is-subtarefa.is-subtarefa3 { --p27-cor-nivel: #e9f0f8; }
   #p27-tabela tr.p27-linha.is-subtarefa2 > td:first-child { padding-left: 56px; } /* 01/12: 12px a menos */
@@ -14821,7 +14828,11 @@ applyRolePermissions();
       const n = entregas.filter(e => (e.frs || []).includes(f.id)).length;
       const ativo = frenteFiltro === f.id;
       return `<div class="p27-chip${ativo ? " is-ativo" : frenteFiltro ? " is-apagado" : ""}" style="--c:${COR_FR[f.id]};--t:${TXT_FR[f.id] || "#fff"}" data-fr="${f.id}" role="button" tabindex="0" aria-pressed="${ativo}" title="${esc(f.nome)}: ${n} de ${entregas.length} projeto${entregas.length === 1 ? "" : "s"} · ${ativo ? "clique pra ver todos" : "clique pra ver só os dela"}"><span>${esc(f.nome)}</span><b>${n}/${entregas.length}</b></div>`;
-    }).join("");
+    }).join("") + (() => { // 01/12 (Karina): último chip, cinza, "Sem objetivo"
+      const n = entregas.filter(e => !(e.frs || []).length).length;
+      const ativo = frenteFiltro === SEM_FRENTE;
+      return `<div class="p27-chip${ativo ? " is-ativo" : frenteFiltro ? " is-apagado" : ""}" style="--c:#9b9a97;--t:#fff" data-fr="${SEM_FRENTE}" role="button" tabindex="0" aria-pressed="${ativo}" title="Sem objetivo: ${n} de ${entregas.length} projeto${entregas.length === 1 ? "" : "s"} · ${ativo ? "clique pra ver todos" : "clique pra ver só os sem objetivo"}"><span>Sem objetivo</span><b>${n}/${entregas.length}</b></div>`;
+    })();
     renderSelBar();
   }
   // ── Selecionar várias linhas e colocar dentro de outra (27/11, Karina) ──

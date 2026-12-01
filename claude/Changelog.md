@@ -11,6 +11,19 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (26ª entrada) — 2027: chip "Sem objetivo" e acabamento de Tempo/Custo
+
+Pedido e OK da Karina. Só código (`index.html`, bloco 2027).
+
+- Chips do topo: último chip, cinza, "Sem objetivo" (x/total; clicar filtra
+  os projetos sem objetivo, clicar de novo tira — usa o filtro `SEM_FRENTE`
+  que já existia).
+- Tempo e Custo com a mesma letra (12,5px, mesma cor); número e unidade do
+  Tempo colados (`field-sizing: content`); cabeçalhos de Prioridade,
+  Dificuldade, Na nossa mão, Tempo e Custo centralizados, como o conteúdo.
+- Conferido num print de teste.
+
+---
 ## 2026-12-01 (25ª entrada) — 2027: novas cores dos objetivos, "Na nossa mão", Tempo em dias/meses e Custo centralizado
 
 Pedido e OK da Karina.
