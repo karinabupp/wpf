@@ -4925,6 +4925,13 @@
   /* 01/12 (Karina): Objetivo da 2027 com cor própria; a barrinha da linha segue o objetivo
      (16:33: Membros azul, Stakeholders azul piscina, Caminho do Mundial roxo; sem objetivo cinza). */
   #p27-tabela .tasksp-prio-select { text-align: center; text-align-last: center; }
+  /* 01/12 (16:46): Autoridade Comunidade de volta, roxo claro. */
+  #p27-tabela tr.p27-linha.fr-comunidade.is-entrega, #p27-tabela tr.p27-linha.fr-comunidade.is-etapa { --p27-cor-nivel: #a98ae0; }
+  #p27-tabela tr.p27-linha.fr-comunidade.is-etapa > td:first-child::before { background: #a98ae0; }
+  #p27-tabela tr.p27-linha.fr-comunidade.is-tarefa { --p27-cor-nivel: #d4c4f0; } #p27-tabela tr.p27-linha.fr-comunidade.is-tarefa > td:first-child::before { background: #d4c4f0; }
+  #p27-tabela tr.p27-linha.fr-comunidade.is-subtarefa:not(.is-subtarefa2):not(.is-subtarefa3) { --p27-cor-nivel: #e7def6; } #p27-tabela tr.p27-linha.fr-comunidade.is-subtarefa:not(.is-subtarefa2):not(.is-subtarefa3) > td:first-child::before { background: #e7def6; }
+  #p27-tabela tr.p27-linha.fr-comunidade.is-subtarefa2 > td:first-child::before { background: #eee8f9; }
+  #p27-tabela tr.p27-linha.fr-comunidade.is-subtarefa3 > td:first-child::before { background: #f4f0fb; }
   #p27-tabela tr.p27-linha.fr-membro.is-entrega, #p27-tabela tr.p27-linha.fr-membro.is-etapa { --p27-cor-nivel: #2f6fd0; }
   #p27-tabela tr.p27-linha.fr-membro.is-etapa > td:first-child::before { background: #2f6fd0; }
   #p27-tabela tr.p27-linha.fr-membro.is-tarefa { --p27-cor-nivel: #97b7e8; } #p27-tabela tr.p27-linha.fr-membro.is-tarefa > td:first-child::before { background: #97b7e8; }
@@ -14192,12 +14199,12 @@ applyRolePermissions();
   // 27/11 (Karina, 19:23): o objetivo Autoridade saiu; "Frentes" passou a se chamar Autoridade.
   const OBJETIVOS_PJ = [{ id: "mundial", nome: "Caminho do Mundial" }, { id: "gasto", nome: "Gasto" }];
   // 01/12 (Karina): "Autoridade" virou "Objetivo" (mesmo campo frs). Mídia saiu; entrou Caminho do Mundial.
-  // 01/12 (Karina, 16:33): Autoridade Comunidade saiu.
-  const FRENTES_PJ = [{ id: "membro", nome: "Autoridade Membros" }, { id: "stakeholders", nome: "Autoridade Stakeholders" }, { id: "mundial", nome: "Caminho do Mundial" }];
+  // 01/12 (Karina, 16:33): Autoridade Comunidade saiu; 16:46: voltou (roxo claro), em 1º na lista.
+  const FRENTES_PJ = [{ id: "comunidade", nome: "Autoridade Comunidade" }, { id: "membro", nome: "Autoridade Membros" }, { id: "stakeholders", nome: "Autoridade Stakeholders" }, { id: "mundial", nome: "Caminho do Mundial" }];
   const COR_OBJ = { mundial: "#2f6fd0", gasto: "#7b4fe0" };
   // 27/11 (Karina): Autoridade (ex-Frentes) em tons de cinza, do escuro ao claro (TXT_FR = cor do texto no chip).
   // 01/12 (Karina): cada objetivo com uma cor; a barrinha da linha usa a mesma (CSS fr-<id>).
-  const COR_FR = { membro: "#2f6fd0", stakeholders: "#17a2c4", mundial: "#7a4ab5" }; // 01/12 (16:33): azul, azul piscina, roxo
+  const COR_FR = { comunidade: "#a98ae0", membro: "#2f6fd0", stakeholders: "#17a2c4", mundial: "#7a4ab5" }; // 01/12: roxo claro, azul, azul piscina, roxo
   const TXT_FR = {};
   const soIds = (v, L) => (Array.isArray(v) ? v.filter((x, i, arr) => L.some(o => o.id === x) && arr.indexOf(x) === i) : []);
   const SEM_FRENTE = "__sem__";
@@ -14680,7 +14687,7 @@ applyRolePermissions();
   }
   function linhaHtml(e, loc, cols) {
     const nivel = NIVEIS[loc.nivel];
-    // 01/12 (Karina): com mais de um objetivo, vale o 1º na ordem da lista (Membros, Stakeholders, Caminho do Mundial).
+    // 01/12 (Karina): com mais de um objetivo, vale o 1º na ordem da lista (Comunidade, Membros, Stakeholders, Caminho do Mundial).
     const frsEnt = (loc.entrega && loc.entrega.frs) || [];
     const fr = (FRENTES_PJ.find(f => frsEnt.includes(f.id)) || {}).id || "sem";
     // 20/10 (Karina): passar o mouse na cor da barrinha mostra a frente.
