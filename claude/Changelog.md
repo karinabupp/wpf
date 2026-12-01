@@ -11,6 +11,15 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (34ª entrada) — Serbia: 1ª tentativa ao Grand Casino Admiral registrada
+
+Pedido e OK da Isabela. Só dados (Supabase); nenhum arquivo de código mudou. Backup antes: `bkp_2026_12_01_antes_rs_envio2`.
+
+- **Envio:** e-mail enviado em 01/12 19:04 (Brasília) a info@gcb.rs, Karina em cópia, conferido no Gmail (assunto "Grand Casino Admiral poker and the World Poker Federation"). Sem devolução no momento do registro.
+- **Dash (`pj-cl-f14-p29`):** `-r2`, `-r5`, `-r6` → Finalizado em 01/12; `-r3` 08/12, `-r4` 15/12, `-r7` 22/12.
+- **CRM (`members2`, Serbia):** interação `int_cl_rs04`.
+
+---
 ## 2026-12-01 (33ª entrada) — Serbia: e-mail à PSS devolvido; próxima opção (Grand Casino Admiral / Poker Tours)
 
 Pedido e OK da Isabela. Só dados (Supabase); nenhum arquivo de código mudou. Backup antes: `bkp_2026_12_01_antes_rs_bounce` (projetos e members2).

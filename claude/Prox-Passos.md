@@ -25,6 +25,16 @@ reconstruir o raciocínio.
   - *Onde:* Dash › Projetos › 50 Federações Membros › Slovenia; CRM › Slovenia.
   - *Aberto em:* 01/12/2026
 
+- [ ] **Serbia: aguardar resposta do Grand Casino Admiral (enviado 01/12)**
+  - *Contexto:* 1º contato enviado a info@gcb.rs (Karina em cópia; e-mail de 2019, não verificado, atenção a devolução). 2ª tentativa 08/12, 3ª 15/12; em 22/12, sem avanço, tentar a Poker Tours (Facebook/telefone) ou pular a Sérvia. Ambos são operadores comerciais, não federação.
+  - *Onde:* Dash › Projetos › 50 Federações Membros › Serbia; CRM › Serbia.
+  - *Aberto em:* 01/12/2026
+
+- [ ] **Slovenia: aguardar resposta da Poker zveza Slovenije (enviado 01/12)**
+  - *Contexto:* 1º contato enviado a info@poker-zveza.si (Karina em cópia). 2ª tentativa 08/12, 3ª 15/12; em 22/12, sem avanço, passar para Mond Casino / HIT Casino Perla (reservas no CRM). Se responderem, confirmar quem é o presidente (Zoran Špindler consta só como representante legal no registro).
+  - *Onde:* Dash › Projetos › 50 Federações Membros › Slovenia; CRM › Slovenia.
+  - *Aberto em:* 01/12/2026
+
 - [ ] **Serbia: contatar a próxima opção (Grand Casino Admiral / Poker Tours) (01/12)**
   - *Contexto:* o e-mail à PSS voltou (domínio inexistente). Falta escolher o canal: info@gcb.rs (Grand Casino Admiral, fonte de 2019, não verificado) ou Poker Tours (só telefone e Facebook). Escrever o e-mail (sem pedir reunião), a Isabela revisa e envia; depois marcar `-r5`, `-r6`, `-r2` e reajustar `-r3`, `-r4`, `-r7`. Ambas são operadores comerciais, não federação: avaliar se vale seguir ou pular a Sérvia.
   - *Onde:* Dash › Projetos › 50 Federações Membros › Serbia; CRM › Serbia.
