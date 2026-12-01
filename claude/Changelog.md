@@ -11,6 +11,18 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (24ª entrada) — 2027: Autoridade Comunidade de volta (roxo claro); WPF APP com esse objetivo
+
+Pedido e OK da Karina.
+
+- Código (`index.html`, bloco 2027): "Autoridade Comunidade" (`comunidade`)
+  volta como 1ª opção do Objetivo, cor roxo claro #a98ae0 (chip e barrinha).
+  Ordem: Comunidade · Membros · Stakeholders · Caminho do Mundial.
+- Banco: WPF APP ganhou o objetivo Autoridade Comunidade (não tinha nenhum),
+  com entrada no Histórico. Backup `bkp_projetos_2027_2026_12_01_antes_app_comunidade`
+  (revision 12935 → 12936).
+
+---
 ## 2026-12-01 (23ª entrada) — 2027: cabeçalho sem ícones e responsável com uma letra só
 
 Pedido e OK da Karina. Só código (`index.html`, bloco 2027); Projetos não mudou.
