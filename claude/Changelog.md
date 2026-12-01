@@ -11,6 +11,36 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (21ª entrada) — 2027: "Autoridade" vira "Objetivo", cor por objetivo, texto centralizado e primeira camada removida
+
+Pedido e OK da Karina.
+
+**Código (`index.html`, só bloco 2027):**
+- Coluna "Autoridade" passa a se chamar **Objetivo** (mesmo campo `frs`).
+  Opções: Autoridade Comunidade (`comunidade`), Autoridade Membros (`membro`),
+  Autoridade Stakeholders (`stakeholders`) e Caminho do Mundial (`mundial`,
+  novo). Mídia saiu. Chips do topo, filtro ("Sem objetivo"), dica da barrinha
+  e Histórico usam os nomes novos.
+- Cada objetivo tem uma cor (Comunidade verde #3b8a3e, Membros azul #2f6fd0,
+  Stakeholders roxo #7a4ab5, Caminho do Mundial laranja dourado #c98a14) no
+  chip e na barrinha do começo da linha (tons mais claros nos níveis de
+  dentro; sem objetivo = cinza). Com mais de um objetivo, a barrinha usa o 1º
+  na ordem da lista.
+- Prioridade, Dificuldade e "100% na nossa mão?" com o texto centralizado.
+- A coluna "Objetivo" antiga (`objs`) já estava fora da tabela desde 27/11;
+  não foi mexida.
+
+**Banco (`projetos_2027`):** backup `bkp_projetos_2027_2026_12_01_antes_tirar_camada`
+(revision 12919 → 12920).
+- Apagadas as linhas Estrutura Institucional, Caminho do Mundial e Integração
+  TDA-WPF; os 16 projetos de dentro subiram para o primeiro nível, na mesma
+  ordem, com tudo o que tinham. WPF APP não mudou.
+- Os 6 de Caminho do Mundial ganharam o objetivo Caminho do Mundial; Ladies
+  Weekend 2027 (só tinha Mídia) ficou só com Caminho do Mundial.
+- Histórico de cada projeto que subiu registra a mudança (autor "Claude (a
+  pedido da Karina)").
+
+---
 ## 2026-12-01 (20ª entrada) — 2027: colunas preenchidas no WPF APP; Integração TDA-WPF regravada (só banco da Dash)
 
 Pedido e respostas da Karina (uma resposta valendo para todos do WPF APP).
