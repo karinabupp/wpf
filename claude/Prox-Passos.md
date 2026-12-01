@@ -15,6 +15,17 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Dash grava por cima de alteração feita no banco (01/12)**
+  - *Contexto:* em 01/12, com a 2027 aberta e sem recarregar, a Dash da
+    Karina salvou a seção `projetos_2027` inteira com a versão antiga e
+    apagou o que tinha sido gravado por SQL minutos antes (revision voltou de
+    12918 para 12917). Foi regravado (Changelog 01/12). Ideia: antes de
+    salvar, a Dash conferir se a revision do banco é maior que a dela e, se
+    for, recarregar/juntar em vez de sobrescrever. Até lá: ao gravar por SQL,
+    pedir pra recarregar a Dash antes de qualquer edição.
+  - *Onde:* `index.html`, sincronização com a nuvem (`REVISION_KEY`).
+  - *Aberto em:* 01/12/2026
+
 - [ ] **Ladies Weekend 2027 e Newsletter: conferir na Dash e atribuir (01/12)**
   - *Contexto:* Changelog 01/12 (15ª e 18ª). Pendente: etapa "Sedes e organizadores" (entra após 06/01); conferir datas; marcar como concluídas as tarefas de Comunicação (Lupe e Maureen) quando enviadas. Projetos criados com responsáveis e datas sugeridos; ajustar na Dash. Ligar à reunião de 06/01. Tarefas de Lupe e Kathy estão em nome da Karina (elas não usam a Dash).
   - *Onde:* Dash › Projetos (`pj-lw27`, `pj-nl27`).

@@ -11,6 +11,23 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (20ª entrada) — 2027: colunas preenchidas no WPF APP; Integração TDA-WPF regravada (só banco da Dash)
+
+Pedido e respostas da Karina (uma resposta valendo para todos do WPF APP).
+Backup antes: tabela `bkp_projetos_2027_2026_12_01_antes_app` (revision
+12917, já sem a Integração). Nenhum arquivo de código foi alterado.
+
+- **Integração regravada:** às 16h17 a Dash aberta da Karina (ainda na versão
+  anterior) salvou por cima e apagou os valores da entrada anterior. Os mesmos
+  valores foram gravados de novo. A Karina tirou a linha "TDA" do WPF APP
+  nesse salvamento; isso foi mantido.
+- WPF APP (Jogador, Torneios e Clubes, Federações (Networking, etc)):
+  Comunidade e Membro · Média · Média · Sim · "3 meses" · R$ 0 (as taxas das
+  lojas Apple/Google não contam: a WPF já paga — Karina).
+- Responsáveis sem mudança. Histórico de cada campo com autor "Claude (a
+  pedido da Karina)". Revision final 12919.
+
+---
 ## 2026-12-01 (19ª entrada) — 2027: colunas preenchidas em Integração TDA-WPF (só banco da Dash)
 
 Pedido e respostas da Karina. Backup antes: tabela
