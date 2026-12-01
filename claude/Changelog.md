@@ -11,6 +11,26 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 — 2027: colunas de prioridade, nossa mão, tempo, dificuldade, custo e responsável
+
+Pedido e OK da Karina. Só no bloco "2027" do `index.html` (a Projetos não mudou).
+
+- **Passam a aparecer:** Responsável, Prioridade e Dificuldade (já existiam
+  na 2027, mas nasciam ocultas). Escolha da Karina: usar as que existiam.
+- **Colunas novas:** "100% na nossa mão?" (Sim verde · Parcial amarelo · Não
+  vermelho; campo `nossaMao`), "Tempo que demora" (texto livre; campo
+  `tempo`) e "Custo" (valor em R$; campo `custo`, guardado como número;
+  aceita "5000", "5.000", "1.234,56" e mostra "R$ 1.234,56").
+- As novas entram no Histórico, no arraste de cópia (célula e linha
+  inteira) e no menu ⋯ de ocultar/mostrar.
+- Colunas ocultas: chave nova `wpf_p27_ocultas_v4`. Quem tinha a v3 mantém
+  o que escondeu, menos essas 6 colunas, que passam a aparecer.
+- Testado num navegador sem tela, com linha de teste em nome da Karina Bupp e
+  sem acesso ao banco. Falta conferir no login real.
+- `CATALOGO_PERMISSOES`: sem permissão nova (são colunas da 2027, que já tem
+  a permissão `p27`).
+
+---
 ## 2026-11-30 (12ª entrada) — Exportação dos Formulários (observer.html): projetos legíveis
 
 Pedido da Isabela. O CSV da página de respostas (`observer.html`) trazia
