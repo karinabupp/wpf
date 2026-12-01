@@ -11,6 +11,14 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (38ª entrada) — Portugal: "Aprovar com Karina envio de Obs Member letter" passa para 02/12
+
+Pedido da Isabela (finalizar amanhã). Só dados (Supabase); nenhum arquivo de código mudou. Backup antes: `bkp_2026_12_01_antes_pt_data`.
+
+- **Dash (`pj-mwj8xs354td8`):** início e fim 01/12 → 02/12/2026; histórico registrado. Status segue Não iniciado.
+- **Não mexido:** "Enviar a Observer Member letter" (`pj-cl-f14-p26-s4-c8`) já estava em 02/12, mesmo dia da aprovação.
+
+---
 ## 2026-12-01 (37ª entrada) — "Excluir o grupo do Slack" concluída
 
 Pedido da Isabela (ela fez o downgrade do Slack). Só dados (Supabase); nenhum arquivo de código mudou. Backup antes: `bkp_2026_12_01_antes_slack`.

@@ -452,6 +452,7 @@ reconstruir o raciocínio.
   15/12/2026–15/02/2027 (30/11).
   - *Onde:* Supabase `projetos` (`pj-cl-f14-p26-s4`). Backup:
     `bkp_projetos_2026_11_30_antes_portugal_carta`.
+  - *Atualização 01/12:* a aprovação com a Karina (`pj-mwj8xs354td8`) foi para 02/12; o envio (`-s4-c8`) já estava em 02/12. Se o envio sair em 02/12 ou depois, conferir se o fim dos 6 meses (01/06/2027) e as datas montadas a partir de 01/12 precisam deslocar.
   - *Aberto em:* 2026-11-30
 
 - [ ] **Social media automática: avisar a Karina do novo cronograma (27/11)** —
