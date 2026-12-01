@@ -11,6 +11,31 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (13ª entrada) — Nova aba "Women's Committee" na Dash: relatório das respostas do formulário
+
+Pedido da Isabela. O relatório das respostas do formulário Guidelines and
+Projects (decisões pendentes, projetos, o que foi combinado em 30/11, respostas
+de cada pessoa e da equipe, com rascunhos de e-mail em inglês) virou uma aba da
+Dash, com edições e comentários salvos para toda a equipe.
+
+- Nova página `relatorio-comite.html` (mesmo login da Dash, mesma sessão
+  `wpf_sb_auth`, aberta num iframe como o Observer). O texto do relatório fica
+  no banco, não no arquivo, porque o repositório é público.
+- Nova tabela `wpf_wc_relatorio` (chave, valor jsonb, autor, updated_at) com RLS:
+  só quem tem acesso à Dash lê e grava (`wpf_tem_acesso()`); anônimo sem acesso.
+  Guarda a linha `base` (relatório), `ed:<seção>:<n>` (edições de respostas e
+  e-mails) e `cm:<id>` (comentários). Cada edição grava só a sua linha, então
+  duas pessoas em campos diferentes não se sobrescrevem; no mesmo campo vale a
+  última a salvar. Script em `sql/2026-12-01_relatorio_comite.sql`.
+- `index.html`: 4 acréscimos, nenhuma linha existente alterada: botão
+  "Women's Committee" no menu, `comite-view` com o iframe, entrada em
+  `NAV_VIEWS` e carregamento da página ao clicar (mesmo padrão do Observer).
+- Testado com o Supabase simulado: abre as 12 páginas, salva a edição, recarrega
+  e mantém, comentário grava e volta. Login real ainda não conferido.
+- Onde: `relatorio-comite.html` (novo), `index.html`, `sql/2026-12-01_relatorio_comite.sql`,
+  Supabase `wpf_wc_relatorio`. Nenhum dado existente foi alterado.
+
+---
 ## 2026-11-30 (12ª entrada) — Exportação dos Formulários (observer.html): projetos legíveis
 
 Pedido da Isabela. O CSV da página de respostas (`observer.html`) trazia

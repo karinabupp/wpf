@@ -15,6 +15,17 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Women's Committee (aba da Dash): conferir no login real (01/12)**
+  - *Contexto:* Changelog 01/12 (13ª entrada). Conferir: o ícone aparece no
+    menu; a aba abre sem pedir login de novo; editar uma resposta e recarregar
+    mantém o texto; comentário aparece para a Karina em outro navegador.
+  - *Para atualizar o relatório:* o conteúdo fica na linha `base` de
+    `wpf_wc_relatorio`. Antes de trocar, ler as linhas `ed:` (edições da
+    equipe) para não perdê-las.
+  - *Onde:* `relatorio-comite.html`, `index.html` (`nav-comite`), Supabase
+    `wpf_wc_relatorio`.
+  - *Aberto em:* 01/12/2026
+
 - [ ] **2027: conferir no login real e decidir o backup (27/11)**
   - *Contexto:* Changelog 27/11 (9ª entrada). Conferir: o ícone "27"
     aparece só pra Karina e só na WPF; criar uma entrega na 2027 grava (some
