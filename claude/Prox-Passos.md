@@ -15,6 +15,11 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Netherlands: enviar o 1º contato ao ONK Poker (01/12)**
+  - *Contexto:* rascunho no Gmail da Isabela (info@onkpoker.nl, Karina em cópia). Falta ela revisar e enviar; depois marcar `-r5`, `-r6` e `-r2` na Dash e registrar a interação no CRM. Dia +7 e +14: 2ª e 3ª tentativas. Se o ONK não avançar, 2ª opção: PokerBond (confirmar se está ativa).
+  - *Onde:* Dash › Projetos › 50 Federações Membros › Netherlands; CRM › Netherlands.
+  - *Aberto em:* 01/12/2026
+
 - [ ] **IFMP: conferir tarefas e datas na Dash (01/12)**
   - *Contexto:* Changelog 01/12 (etapa IFMP). Ajustar datas e responsáveis sugeridos; a Kathy não usa a Dash. As afirmações dela (100% do IFMP na Ásia, SportAccord e WADA) seguem não verificadas.
   - *Onde:* Dash › Projetos › Comunicação com Membros › Projetos a desenvolver com federações.

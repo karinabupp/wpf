@@ -11,6 +11,16 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (30ª entrada) — Netherlands: candidato escolhido (ONK Poker), CRM e rascunho do e-mail
+
+Pedido e OK da Isabela. Só dados (Supabase) e um rascunho no Gmail dela (não enviado); nenhum arquivo de código mudou. Backup antes: tabela `bkp_2026_12_01_antes_nl_pesquisa` (projetos e members2).
+
+- **Projetos:** `pj-cl-f14-p23-s1-r1` (Pesquisar candidato, Netherlands) → Finalizado, 01/12/2026. Nada mais mudou.
+- **CRM (`members2`, Netherlands):** empresas ONK Poker (Outros, info@onkpoker.nl) e Stichting Nederlandse PokerBond (Federação, 2ª opção, atividade não confirmada); contatos Mathijs Jonkers e Evert-Jan van IJzendoorn (cofundadores do ONK Poker); interação "Pesquisa" com o ranking, o porquê e as ressalvas. Campo `torneios` mantido.
+- **Ressalva registrada:** em consulta pública ao governo, o ONK Poker disse ter receita da promoção de cassinos online (critério de independência do guia).
+- **Rascunho de e-mail** (Gmail da Isabela, para info@onkpoker.nl, Karina em cópia): não enviado; falta o OK da Isabela.
+
+---
 ## 2026-12-01 (29ª entrada) — Respostas à Lupe e à Maureen marcadas como enviadas
 
 Pedido da Isabela (ela enviou os e-mails). Só dados (seção `projetos`). Backup antes: tabela `bkp_projetos_2026_12_01_antes_envios`. As duas tarefas "Enviar a resposta à Lupe" e "à Maureen" (Comunicação com o comitê) passaram a Finalizado, 01/12/2026. Nada mais foi alterado.
