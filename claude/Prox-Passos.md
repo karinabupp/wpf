@@ -15,6 +15,17 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **2027: conferir as 6 colunas no login real (01/12)**
+  - *Contexto:* Changelog 01/12 (14ª entrada). Conferir: Responsável,
+    Prioridade, Dificuldade, "100% na nossa mão?", "Tempo que demora" e
+    "Custo" aparecem na 2027; preencher um valor em cada uma, recarregar e
+    ver se continua (e se aparece em outro navegador); Custo aceita "5.000"
+    e "1.234,56" e mostra "R$ …".
+  - *Obs.:* o trabalho tinha ficado no branch `claude/optimistic-hopper-dzicdw`
+    sem ir pro `main`; subiu em 01/12 às 14h e o branch foi apagado.
+  - *Onde:* `index.html`, bloco JS "2027" (prefixo `p27-`).
+  - *Aberto em:* 01/12/2026
+
 - [ ] **Women's Committee (aba da Dash): conferir no login real (01/12)**
   - *Contexto:* Changelog 01/12 (13ª entrada). Conferir: o ícone aparece no
     menu; a aba abre sem pedir login de novo; editar uma resposta e recarregar
