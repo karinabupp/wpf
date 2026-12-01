@@ -11,6 +11,26 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (16ª entrada) — 2027: colunas preenchidas em Estrutura Institucional (só banco da Dash)
+
+Pedido e respostas da Karina, um projeto por vez. Backup antes: tabela
+`bkp_projetos_2027_2026_12_01_antes_estrutura` (revision 12911 → 12912).
+Nenhum arquivo de código foi alterado.
+
+- 43/50 Federações Nacionais: Membro · Alta · Média · Sim · "Federações que
+  já existem: cerca de 3 meses" · custo em branco ("não tem").
+- Comunicação parruda com membros: Membro · Média · Baixa · Sim · "3 semanas
+  mais ou menos" · R$ 0.
+- Redução de gastos: sem Autoridade · Baixa · Baixa · Sim · "1 dia" · R$ 0.
+- Patrocínio Mundial: Stakeholders · Alta · Alta · Não · "Indeterminado" ·
+  custo em branco (indefinido).
+- Patrocínio Comitê/LW: Stakeholders · Média · Média · Sim · "Indefinido" · R$ 0.
+- Ordem: Autoridade · Prioridade · Dificuldade · 100% na nossa mão? · Tempo ·
+  Custo. Responsáveis confirmados sem mudança (Redução de gastos segue sem
+  ninguém). Cada campo gravado entrou no Histórico da linha (autor "Claude (a
+  pedido da Karina)").
+
+---
 ## 2026-12-01 (15ª entrada) — Projetos: Ladies Weekend 2027 e Newsletter de final de ano; relatório do comitê atualizado
 
 Pedido e OK da Isabela. Só dados (seção `projetos` no Supabase); nenhum arquivo de código mudou.
