@@ -62,10 +62,6 @@ reconstruir o raciocínio.
   - *Onde:* Dash › Projetos (`pj-lw27`, `pj-nl27`).
   - *Aberto em:* 01/12/2026
 
-- [ ] **Relatório do comitê: limpar a coluna "Em poucas palavras" (01/12)**
-  - *Contexto:* ainda traz respostas já decididas na reunião (data, cargos, embaixadoras) nas tabelas da Lupe, Kathy, Regina e Maureen.
-  - *Aberto em:* 01/12/2026
-
 - [ ] **2027: conferir as 6 colunas no login real (01/12)**
   - *Contexto:* Changelog 01/12 (14ª entrada). Conferir: Responsável,
     Prioridade, Dificuldade, "100% na nossa mão?", "Tempo que demora" e
@@ -77,17 +73,6 @@ reconstruir o raciocínio.
     (bloqueio da conexão): apagar pelo GitHub (Branches → lixeira); não tem
     nada nele que não esteja no `main`.
   - *Onde:* `index.html`, bloco JS "2027" (prefixo `p27-`).
-  - *Aberto em:* 01/12/2026
-
-- [ ] **Women's Committee (aba da Dash): conferir no login real (01/12)**
-  - *Contexto:* Changelog 01/12 (13ª entrada). Conferir: o ícone aparece no
-    menu; a aba abre sem pedir login de novo; editar uma resposta e recarregar
-    mantém o texto; comentário aparece para a Karina em outro navegador.
-  - *Para atualizar o relatório:* o conteúdo fica na linha `base` de
-    `wpf_wc_relatorio`. Antes de trocar, ler as linhas `ed:` (edições da
-    equipe) para não perdê-las.
-  - *Onde:* `relatorio-comite.html`, `index.html` (`nav-comite`), Supabase
-    `wpf_wc_relatorio`.
   - *Aberto em:* 01/12/2026
 
 - [ ] **2027: conferir no login real e decidir o backup (27/11)**

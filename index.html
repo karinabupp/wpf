@@ -5419,15 +5419,6 @@
       <circle cx="12" cy="12" r="3"/>
     </svg>
   </button>
-  <!-- 01/12 (Claude): Women's Committee — relatório das respostas do formulário (relatorio-comite.html, mesma sessão da Dash). -->
-  <button class="nav-icon-btn" id="nav-comite" data-tooltip="Women's Committee" type="button">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="9" cy="8" r="3"/>
-      <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/>
-      <circle cx="17" cy="9" r="2.5"/>
-      <path d="M17 14c2.4 0 4 1.8 4 4.5"/>
-    </svg>
-  </button>
   <!-- 10/11 (Karina): Forms nova — planilha com as respostas de todos os formulários (1ª coluna = Form). -->
   <button class="nav-icon-btn" id="nav-fsh" data-tooltip="Forms" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -5471,11 +5462,6 @@
 <!-- 04/11: Observer dentro da Dash (iframe da mesma origem; usa a sessão já aberta) -->
 <div id="observer-view" class="content-view hidden">
   <iframe id="observer-frame" title="Observer: formulários e respostas" style="width:100%; height:calc(100vh - 40px); border:0; border-radius:8px; background:transparent;"></iframe>
-</div>
-
-<!-- 01/12 (Claude): Women's Committee dentro da Dash (iframe da mesma origem; usa a sessão já aberta) -->
-<div id="comite-view" class="content-view hidden">
-  <iframe id="comite-frame" title="Women's Committee: respostas do formulário" style="width:100%; height:calc(100vh - 40px); border:0; border-radius:8px; background:transparent;"></iframe>
 </div>
 
 <!-- 10/11 (Karina): FORMS — planilha de respostas. Cada linha = uma resposta; 1ª coluna sempre "Form". -->
@@ -7534,7 +7520,6 @@ const NAV_VIEWS = {
   "nav-marketing": "marketing-view",
   "nav-forms": "forms-view",
   "nav-observer": "observer-view",
-  "nav-comite": "comite-view",
   "nav-fsh": "fsh-view",
   "nav-config": "config-view"
 };
@@ -7551,7 +7536,6 @@ Object.keys(NAV_VIEWS).forEach(btnId => {
     if (btnId === "nav-forms" && typeof loadFormsList === "function") loadFormsList();
     if (btnId === "nav-config" && typeof cfgCarregar === "function") cfgCarregar();
     if (btnId === "nav-observer") { const fr = document.getElementById("observer-frame"); if (fr && !fr.getAttribute("src")) fr.setAttribute("src", "observer.html"); }
-    if (btnId === "nav-comite") { const fr = document.getElementById("comite-frame"); if (fr && !fr.getAttribute("src")) fr.setAttribute("src", "relatorio-comite.html"); } // 01/12
     if (btnId === "nav-social" && socialBridge) socialBridge.abrir();
     if (btnId === "nav-fsh" && typeof fshCarregar === "function") fshCarregar(); // 10/11
   });

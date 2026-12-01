@@ -11,6 +11,16 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (36ª entrada) — Aba "Women's Committee" removida da Dash
+
+Pedido e OK da Isabela (a compilação das respostas não é mais necessária). Desfaz a 13ª entrada no código.
+
+- **`index.html`:** removidos os 4 acréscimos da 13ª entrada (botão do menu, `comite-view` com o iframe, `nav-comite` em `NAV_VIEWS` e o carregamento ao clicar). Só linhas removidas (16), nenhuma outra alterada. Checagem de sintaxe dos scripts com o mesmo resultado antes e depois (o único alerta é do trecho com `<script>` dentro de texto, já existente antes); nenhuma referência restante a `nav-comite`, `comite-view`, `comite-frame` ou `relatorio-comite`.
+- **`relatorio-comite.html`:** apagado do repositório (continua no histórico do git).
+- **Preservado:** tabela `wpf_wc_relatorio` no Supabase (relatório, edições e comentários) e `sql/2026-12-01_relatorio_comite.sql`, sem alteração. Formulário `womens-committee.html`, tarefas/frente "Comitê" e CRM "Membros - Comitê Fem" não foram tocados.
+- **Docs:** retirados do `Prox-Passos.md` os itens "Women's Committee (aba da Dash): conferir no login real" e "Relatório do comitê: limpar a coluna Em poucas palavras".
+
+---
 ## 2026-12-01 (35ª entrada) — Slovakia: candidato Banco Casino Bratislava e 1ª tentativa registrada
 
 Pedido e OK da Isabela. Só dados (Supabase) e documentação; nenhum arquivo de código mudou. Backups antes: `bkp_2026_12_01_antes_sk_pesquisa` e `bkp_2026_12_01_antes_sk_envio`.
