@@ -11,6 +11,25 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (19ª entrada) — 2027: colunas preenchidas em Integração TDA-WPF (só banco da Dash)
+
+Pedido e respostas da Karina. Backup antes: tabela
+`bkp_projetos_2027_2026_12_01_antes_integracao` (revision 12917 → 12918).
+Nenhum arquivo de código foi alterado. A Karina tinha tirado "Aprimorar/Crescer
+a parceria" e subido as 4 linhas de dentro; "Formalizar a parceria" ficou vazio
+(pedido dela). Ordem: Autoridade · Prioridade · Dificuldade · 100% na nossa
+mão? · Tempo · Custo.
+
+- Site da TDA: Stakeholders · Baixa · Baixa · Sim · "2 semanas" · R$ 0.
+- Divulgação do App como ferramenta: Stakeholders (saiu Comunidade) · Baixa ·
+  Baixa · Sim · "1 semana" · R$ 0.
+- TDA em outros continentes: Stakeholders · Média · Média · Não · "3 meses" · R$ 0.
+- Ativo ao dealers (dealer school): Stakeholders · Baixa · Média · Sim · "3
+  meses" · R$ 0.
+- Responsáveis sem mudança. Histórico de cada campo com autor "Claude (a
+  pedido da Karina)".
+
+---
 ## 2026-12-01 (18ª entrada) — Projetos: Ladies Weekend 2027 estruturado em etapas e tarefas
 
 Pedido e OK da Isabela. Só dados (seção `projetos`, Supabase); nenhum arquivo de código mudou. Backup antes: tabela `bkp_projetos_2026_12_01_antes_lw2027_estrutura`. Revisão 21420 → 21421; nada fora de `pj-lw27` foi alterado (conferido contra o backup), ids únicos, Newsletter intacto.
