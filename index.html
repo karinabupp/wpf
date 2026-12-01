@@ -4826,6 +4826,11 @@
   #p27-tabela .tasksp-stent.is-emdia { color: #3b8a3e; }
   #p27-tabela .tasksp-stent.is-atrasado { color: #c94141; }
   #p27-tabela .p27-txt::placeholder { color: transparent; }
+  /* 01/12 (Karina): 100% na nossa mão? (Sim verde · Parcial amarelo · Não vermelho) e Custo à direita. */
+  #p27-tabela .p27-mao.is-sim { background: #e3f4e8; color: #1d6b3a; }
+  #p27-tabela .p27-mao.is-parcial { background: #fdf1d6; color: #7a4b05; }
+  #p27-tabela .p27-mao.is-nao { background: #fcebeb; color: #791f1f; }
+  #p27-tabela input.p27-custo { width: 100%; box-sizing: border-box; border: 1px solid transparent; border-radius: 4px; background: transparent; font: inherit; text-align: right; outline: none; }
   #p27-tabela tr:hover .p27-txt::placeholder, #p27-tabela .p27-txt:focus::placeholder { color: #c4c2b9; }
   #p27-tabela .p27-nome::placeholder { color: #c4c2b9; }
   /* 08/10 (8ª→10ª): níveis em degradê de azul — entrega escuro, etapa médio, tarefa claro */
@@ -14110,6 +14115,18 @@ applyRolePermissions();
     { id: "cancelado",   nome: "Cancelado" }
   ];
   const PRIORIDADES = [{ id: "alta", nome: "Alta" }, { id: "media", nome: "Média" }, { id: "baixa", nome: "Baixa" }];
+  // 01/12 (Karina): "100% na nossa mão?" (Sim/Parcial/Não), "Tempo que demora" (texto livre) e "Custo" (R$).
+  const NOSSA_MAO = [{ id: "sim", nome: "Sim" }, { id: "parcial", nome: "Parcial" }, { id: "nao", nome: "Não" }];
+  // Custo: aceita "5.000", "5000,50", "R$ 1.234,56"; guarda número (ou "" se vazio).
+  function lerCusto(v) {
+    let t = String(v == null ? "" : v).replace(/R\$|\s/gi, "");
+    if (!t) return "";
+    if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+    else if ((t.match(/\./g) || []).length > 1 || /\.\d{3}$/.test(t)) t = t.replace(/\./g, "");
+    const n = Number(t);
+    return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : "";
+  }
+  const fmtCusto = n => (n === "" || n == null || !isFinite(Number(n)) ? "" : "R$ " + Number(n).toLocaleString("pt-BR", { minimumFractionDigits: Number(n) % 1 ? 2 : 0, maximumFractionDigits: 2 }));
   // 27/11 (Karina): na 2027 o Objetivo e as Frentes são de múltipla escolha
   // (campos objs e frs da entrega, listas de ids). Os campos antigos
   // objetivo/frente ficam sem uso aqui.
@@ -14182,6 +14199,9 @@ applyRolePermissions();
       assignees: Array.isArray(e.assignees) ? e.assignees.filter(Boolean) : [],
       prioridade: e.prioridade || "",
       dificuldade: ["alta", "media", "baixa"].includes(e.dificuldade) ? e.dificuldade : "", // esforço (Karina, 09/10)
+      nossaMao: NOSSA_MAO.some(o => o.id === e.nossaMao) ? e.nossaMao : "", // 01/12
+      tempo: String(e.tempo || ""), // 01/12: texto livre
+      custo: lerCusto(e.custo), // 01/12: R$
       // "Ação atual / próxima" (uma coluna) virou duas; o texto antigo fica em Ação atual.
       proximaAcao: String(e.proximaAcao || ""), // Ação atual saiu (Karina, 09/10)
       bloqueios: bloq,
@@ -14394,6 +14414,9 @@ applyRolePermissions();
     { id: "resp",        titulo: "Responsável",           largura: 150 },
     { id: "prio",        titulo: "Prioridade",            largura: 100 },
     { id: "dific",       titulo: "Dificuldade",           largura: 100 },
+    { id: "mao",         titulo: "100% na nossa mão?",    largura: 175 }, // 01/12
+    { id: "tempo",       titulo: "Tempo que demora",      largura: 160 }, // 01/12
+    { id: "custo",       titulo: "Custo",                 largura: 120 }, // 01/12
     { id: "proximaAcao", titulo: "Próxima ação",          largura: 200 },
     { id: "bloq",        titulo: "Bloqueios",             largura: 100 },
     { id: "historico",   titulo: "Histórico",             largura: 100 },
@@ -14418,14 +14441,23 @@ applyRolePermissions();
   // Colunas ocultas (09/10): ficam fora da tabela; o botão ⋯ do cabeçalho
   // mostra/oculta (por navegador). Padrão: Objetivo, Frente e Prioridade.
   // 27/11 (Karina): na 2027 só Nome, Objetivo e Frentes aparecem; o resto nasce oculto.
-  const OCULTAS_KEY = "wpf_p27_ocultas_v3"; // 27/11: Descrição passou a aparecer
-  let ocultas = new Set(COLUNAS.map(c => c.id).filter(id => !["nome", "criterio", "frente"].includes(id)));
-  try { const o = JSON.parse(localStorage.getItem(OCULTAS_KEY) || "null"); if (Array.isArray(o)) ocultas = new Set(o.filter(id => id !== "nome")); } catch (e) {}
+  // 01/12 (Karina): Responsável, Prioridade, Dificuldade e as 3 novas (nossa mão, tempo, custo) passam a aparecer.
+  const OCULTAS_KEY = "wpf_p27_ocultas_v4";
+  const MOSTRAR_0112 = ["resp", "prio", "dific", "mao", "tempo", "custo"];
+  let ocultas = new Set(COLUNAS.map(c => c.id).filter(id => !["nome", "criterio", "frente"].concat(MOSTRAR_0112).includes(id)));
+  try {
+    let o = JSON.parse(localStorage.getItem(OCULTAS_KEY) || "null");
+    if (!Array.isArray(o)) { // vinha da v3: mantém o que estava oculto, menos as 6 de 01/12
+      const v3 = JSON.parse(localStorage.getItem("wpf_p27_ocultas_v3") || "null");
+      if (Array.isArray(v3)) o = v3.filter(id => !MOSTRAR_0112.includes(id));
+    }
+    if (Array.isArray(o)) ocultas = new Set(o.filter(id => id !== "nome"));
+  } catch (e) {}
   // Dificuldade (09/10) nasce oculta também pra quem já tinha a lista salva (uma vez só).
   const visiveis = () => ordemColunas.filter(id => !ocultas.has(id));
   // Ícone de cada coluna no cabeçalho (como no Notion).
   const ICONE_COL = { nome: "Aa", criterio: "≡", status: "◉", prazo: "◷", finalizado: "✓", forma: "◐",
-    resp: "@", prio: "⚑", dific: "▲", proximaAcao: "≡", bloq: "⚠", checklist: "☑", historico: "💬",
+    resp: "@", prio: "⚑", dific: "▲", mao: "◑", tempo: "◷", custo: "$", proximaAcao: "≡", bloq: "⚠", checklist: "☑", historico: "💬",
     frente: "◇", obj: "◇", tags: "#" };
   // Balão de fala (Karina, 08/10: no lugar do relógio, no Histórico).
   const BALAO = `<svg class="p27-balao" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2.5 3.5h11a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H7l-3 2.5V11.5H2.5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
@@ -14529,6 +14561,10 @@ applyRolePermissions();
     prio: e => `<select class="tasksp-prio-select is-${e.prioridade || "vazio"}" data-campo="prioridade">${opcoes(PRIORIDADES, e.prioridade)}</select>`,
     // Dificuldade = esforço da linha (Karina, 09/10); usa as mesmas cores da Prioridade.
     dific: e => `<select class="tasksp-prio-select is-${e.dificuldade || "vazio"}" data-campo="dificuldade" title="Esforço">${opcoes(PRIORIDADES, e.dificuldade)}</select>`,
+    // 01/12 (Karina): 100% na nossa mão? · Tempo que demora (texto) · Custo (R$).
+    mao: e => `<select class="tasksp-prio-select p27-mao is-${e.nossaMao || "vazio"}" data-campo="nossaMao" title="Depende só da gente?">${opcoes(NOSSA_MAO, e.nossaMao)}</select>`,
+    tempo: e => `<textarea class="p27-txt p27-tempo" data-campo="tempo" rows="1" placeholder="Ex.: 2 semanas">${esc(e.tempo)}</textarea>`,
+    custo: e => `<input type="text" inputmode="decimal" class="p27-txt p27-custo" data-campo="custo" value="${esc(fmtCusto(e.custo))}" placeholder="R$" title="Valor em reais (ex.: 5.000 ou 1.234,56)">`,
     // 09/10 (Karina): Próxima ação é automática — a 1ª tarefa não finalizada
     // (na ordem da planilha) dentro da entrega/etapa. Na tarefa: "—".
     // 09/10 (Karina, 14:51): só AÇÃO de fato (linha sem nada dentro); várias
@@ -14976,6 +15012,10 @@ applyRolePermissions();
       if (e.status !== "finalizado") e.finalizadoEm = "";
       registrarCampo(e, "status", antes, e.status);
       registrarCampo(e, "finalizadoEm", finAntes, e.finalizadoEm);
+    } else if (campo === "custo") { // 01/12: guarda número; mostra "R$ 5.000"
+      const novo = lerCusto(el.value);
+      registrarCampo(e, "custo", e.custo, novo);
+      e.custo = novo;
     } else {
       registrarCampo(e, campo, e[campo], el.value);
       e[campo] = el.value;
@@ -15191,7 +15231,8 @@ applyRolePermissions();
   const CANAIS = ["Conversa", "WhatsApp", "E-mail", "Telefone", "Reunião", "Slack", "Outro"];
   const ROTULO_CAMPO = { nome: "Nome", criterio: "Descrição", status: "Status", startDate: "Início", endDate: "Fim",
     finalizadoEm: "Finalizado", prioridade: "Prioridade", dificuldade: "Dificuldade", proximaAcao: "Próxima ação",
-    frente: "Frente", objetivo: "Objetivo", frs: "Autoridade", objs: "Objetivo" };
+    frente: "Frente", objetivo: "Objetivo", frs: "Autoridade", objs: "Objetivo",
+    nossaMao: "100% na nossa mão?", tempo: "Tempo que demora", custo: "Custo" }; // 01/12
   const novoIdH = () => "h-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const quemSou = () => (typeof currentUser !== "undefined" && currentUser && currentUser.username) || "";
   function valorLegivel(campo, v) {
@@ -15202,6 +15243,8 @@ applyRolePermissions();
     if (!v) return "—";
     if (campo === "status") return (STATUS.find(s => s.id === v) || {}).nome || v;
     if (campo === "prioridade" || campo === "dificuldade") return (PRIORIDADES.find(s => s.id === v) || {}).nome || v;
+    if (campo === "nossaMao") return (NOSSA_MAO.find(s => s.id === v) || {}).nome || v; // 01/12
+    if (campo === "custo") return fmtCusto(v) || "—"; // 01/12
     if (campo === "frente") return (FRENTES_PJ.find(s => s.id === v) || {}).nome || v;
     if (campo === "objetivo") return (OBJETIVOS_PJ.find(s => s.id === v) || {}).nome || v;
     if (/Date$|finalizadoEm/.test(campo)) return fmtData(v);
@@ -16337,9 +16380,10 @@ applyRolePermissions();
   const ARRASTAVEIS = {
     nome: ["nome"], criterio: ["criterio"], status: ["status", "finalizadoEm"], prazo: ["startDate", "endDate"],
     finalizado: ["finalizadoEm"], resp: ["assignees"], prio: ["prioridade"], dific: ["dificuldade"],
+    mao: ["nossaMao"], tempo: ["tempo"], custo: ["custo"], // 01/12
     frente: ["frs"], obj: ["objs"]
   };
-  const LINHA_INTEIRA = ["criterio", "status", "prazo", "resp", "prio", "dific", "frente", "obj"];
+  const LINHA_INTEIRA = ["criterio", "status", "prazo", "resp", "prio", "dific", "mao", "tempo", "custo", "frente", "obj"];
   function podeReceber(e, col, nivel) {
     if (["status", "prazo", "finalizado", "resp"].includes(col) && temFilhas(e)) return false;
     if (col === "finalizado" && e.status !== "finalizado") return false;
