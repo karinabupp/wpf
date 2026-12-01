@@ -15,6 +15,11 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **IFMP: conferir tarefas e datas na Dash (01/12)**
+  - *Contexto:* Changelog 01/12 (etapa IFMP). Ajustar datas e responsáveis sugeridos; a Kathy não usa a Dash. As afirmações dela (100% do IFMP na Ásia, SportAccord e WADA) seguem não verificadas.
+  - *Onde:* Dash › Projetos › Comunicação com Membros › Projetos a desenvolver com federações.
+  - *Aberto em:* 01/12/2026
+
 - [ ] **Ecuador e Panamá: conferir a reorganização na Dash (01/12)**
   - *Contexto:* Changelog 01/12 (27ª). Conferir status/contadores recalculados, datas em branco na cópia de "Reiniciar o processo" (definir as novas) e a data do background check do Panamá (usei 17/11, a do Ecuador).
   - *Onde:* Dash › Projetos › Ecuador (`pj-cl-f14-p57`) e Panamá (`pj-cl-f14-p60`).

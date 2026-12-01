@@ -11,6 +11,15 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-01 (28ª entrada) — IFMP (Kathy) em "Projetos a desenvolver com federações"
+
+Pedido e OK da Isabela. Só dados (seção `projetos`, Supabase); nenhum arquivo de código mudou. Backup antes: tabela `bkp_projetos_2026_12_01_antes_ifmp`. Gravação com trava de linha; ids únicos conferidos.
+
+- **Nova etapa "IFMP"** dentro de "Projetos a desenvolver com federações" (`pj-mx55vq35bwd6`), com: combinar como e quando conversar com a Kathy (tarefa movida de "Projetos WPF", mesmo id); entender como o IFMP funcionaria e o que precisamos providenciar do nosso lado; mapear países-alvo (2 tarefas); avaliar o encaixe na WPF (riscos e contrapartidas/custos); devolver os próximos passos à Kathy. Datas e responsáveis são sugestões.
+- Removido o grupo vazio "Kathy (IFMP)" de "Projetos WPF" (antes "Projetos fora do comitê", renomeado na Dash). Ficou só o da Maureen.
+- **Não mexi no USA National Program da Lupe:** já tinha sido movido na Dash para dentro de 🇺🇸 United States of America ("Projeto USA National Program"). Mantido onde está.
+
+---
 ## 2026-12-01 (27ª entrada) — Ecuador e Panamá: reorganizados para reiniciar o processo com novo candidato
 
 Pedido e OK da Isabela. Só dados (seção `projetos`, Supabase); nenhum arquivo de código mudou. Backup antes: tabela `bkp_projetos_2026_12_01_antes_ec_pa_reiniciar`. Gravação com trava de linha sobre a versão mais recente (a revisão andou com saves da Dash durante o trabalho, então o backup pode estar um pouco atrás); ids únicos conferidos.
