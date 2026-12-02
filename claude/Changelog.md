@@ -11,6 +11,20 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-02 (2ª entrada) — 2027: chips de responsável à direita, na linha dos objetivos, e filtrando
+
+Pedido e OK da Karina. Só código (`index.html`, bloco 2027).
+
+- Faixa de pessoas saiu de cima dos chips e foi pra mesma linha dos chips de
+  objetivo, encostada à direita (`.p27-chips-linha`; o bloco esquerdo do topo
+  agora ocupa a largura toda — `.p27-topo-esq`). Se não couber, desce
+  alinhada à direita.
+- Chips de responsável clicáveis: filtram os projetos da pessoa (ou "Sem
+  responsável"); clicar de novo tira. Chip ativo pinta na cor da pessoa; os
+  outros ficam apagados. As contagens dos chips de pessoa ignoram o próprio
+  filtro de pessoa (respeitam os outros).
+
+---
 ## 2026-12-02 — 2027: clicar no título ordena; projetos por pessoa acima dos chips
 
 Pedido e OK da Karina. Só código (`index.html`, bloco 2027).
