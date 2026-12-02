@@ -4977,6 +4977,17 @@
   #p27-tabela select.p27-tempo-u { appearance: none; -webkit-appearance: none; border: 0; background: transparent; font: inherit; font-size: 12.5px; color: #37352f; cursor: pointer; padding: 2px 2px; }
   #p27-tabela select.p27-tempo-u.is-vazio { color: #c4c2bb; }
   #p27-tabela input.p27-custo { text-align: center; }
+  /* 02/12 (Karina): clicar no título ordena (sem ícone; a coluna ordenada fica em negrito e mais escura). */
+  #p27-tabela th[data-col]:not([data-col=lixo]) { cursor: pointer; }
+  #p27-tabela th.p27-th-ordenada { color: #1f2937; font-weight: 800; }
+  /* 02/12 (Karina): projetos por pessoa, acima dos chips de objetivo. */
+  #p27-view .p27-topo #p27-pessoas { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  #p27-pessoas:empty { display: none !important; }
+  #p27-pessoas .p27-pessoa { display: inline-flex; align-items: center; gap: 7px; background: #f6f6f5; border: 1px solid #ecebe8; border-radius: 999px; padding: 3px 10px 3px 3px; font-size: 12.5px; color: #37352f; }
+  #p27-pessoas .p27-pessoa i { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: #fff; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .02em; }
+  #p27-pessoas .p27-pessoa b { font-weight: 700; color: #1f2937; }
+  #p27-pessoas .p27-pessoa.is-sem i { background: #c4c2bb; }
+  #p27-pessoas .p27-pessoa.is-sem { color: #8a8985; }
   /* 01/12 (16:55, Karina): Tempo e Custo com a mesma letra; número e unidade colados; cabeçalho centralizado nas colunas centralizadas. */
   #p27-tabela input.p27-custo { font-size: 12.5px; color: #37352f; padding: 2px 4px; min-height: 0; }
   #p27-tabela input.p27-tempo-n { field-sizing: content; width: auto; min-width: 1.5ch; max-width: 48px; text-align: center; padding: 2px 1px; }
@@ -5690,6 +5701,7 @@
     <div class="p27-topo">
       <div>
         <div class="p27-logo" aria-label="WPF"></div>
+        <div id="p27-pessoas" aria-label="Projetos por pessoa"></div>
         <div id="p27-objetivos" role="group" aria-label="Filtrar por autoridade"></div>
       </div>
       <div class="p27-direita">
@@ -14190,6 +14202,63 @@ applyRolePermissions();
     const n = Number(t);
     return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : "";
   }
+  // 02/12 (Karina): clicar no título da coluna ordena (crescente → decrescente → normal).
+  // Só muda a visualização (não mexe na ordem gravada); fica salvo neste navegador.
+  const ORDEM_VISTA_KEY = "wpf_p27_ordem_vista";
+  let ordemVista = { col: "", dir: 0 };
+  try { const o = JSON.parse(localStorage.getItem(ORDEM_VISTA_KEY) || "null"); if (o && o.col && (o.dir === 1 || o.dir === -1)) ordemVista = o; } catch (e) {}
+  const RANK3 = { alta: 0, media: 1, baixa: 2 };
+  const RANK_MAO = { sim: 0, parcial: 1, nao: 2 };
+  function diasDoTempo(v) { const t = lerTempo(v); if (t.u === "indef") return 1e9; if (!t.u) return null; return (parseInt(t.n, 10) || 0) * (t.u === "dias" ? 1 : 30); }
+  function chaveOrdem(e, col) {
+    const txt = v => { const t = String(v == null ? "" : v).trim(); return t ? t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() : null; };
+    switch (col) {
+      case "nome": return txt(e.nome);
+      case "criterio": return txt(e.criterio);
+      case "resp": return txt((e.assignees || [])[0]);
+      case "prio": return e.prioridade in RANK3 ? RANK3[e.prioridade] : null;
+      case "dific": return e.dificuldade in RANK3 ? RANK3[e.dificuldade] : null;
+      case "mao": return e.nossaMao in RANK_MAO ? RANK_MAO[e.nossaMao] : null;
+      case "tempo": return diasDoTempo(e.tempo);
+      case "custo": { const c = e.custo; return c === "" || c == null || isNaN(Number(c)) ? null : Number(c); }
+      case "frente": { const i = FRENTES_PJ.findIndex(f => (e.frs || []).includes(f.id)); return i < 0 ? null : i; }
+      case "status": return txt(e.status);
+      case "prazo": return e.endDate || null;
+      case "finalizado": return e.finalizadoEm || null;
+      case "proximaAcao": return txt(e.proximaAcao);
+      default: return txt(e[col]);
+    }
+  }
+  function ordenarVista(l) {
+    if (!ordemVista.col || !ordemVista.dir) return l;
+    const col = ordemVista.col, dir = ordemVista.dir;
+    return l.map((x, i) => ({ x, i, k: chaveOrdem(x, col) })).sort((a, b) => {
+      if (a.k === null && b.k === null) return a.i - b.i;
+      if (a.k === null) return 1;   // vazios sempre no fim
+      if (b.k === null) return -1;
+      const c = typeof a.k === "number" && typeof b.k === "number" ? a.k - b.k : String(a.k).localeCompare(String(b.k), "pt-BR");
+      return c ? c * dir : a.i - b.i;
+    }).map(o => o.x);
+  }
+  // 02/12 (Karina): projetos por pessoa (projetos do 1º nível; responsável calculado conta).
+  const CORES_PESSOA = ["#2f6fd0", "#17a2c4", "#7a4ab5", "#d0782f", "#2f9e6a", "#c2417a", "#5b6b7f"];
+  function renderPessoas(lista) {
+    const el = document.getElementById("p27-pessoas");
+    if (!el) return;
+    const cont = new Map(); let sem = [];
+    (lista || []).forEach(e => {
+      const a = e.assignees || [];
+      if (!a.length) sem.push(e.nome || "sem nome");
+      a.forEach(n => { if (!cont.has(n)) cont.set(n, []); cont.get(n).push(e.nome || "sem nome"); });
+    });
+    const ini = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join("").toUpperCase();
+    const pessoas = [...cont.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], "pt-BR"));
+    const todas = [...cont.keys()].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    el.innerHTML = pessoas.map(([n, ps]) => {
+      const c = CORES_PESSOA[todas.indexOf(n) % CORES_PESSOA.length];
+      return `<span class="p27-pessoa" style="--c:${c}" title="${esc(n)}: ${ps.length} projeto${ps.length === 1 ? "" : "s"}\n${esc(ps.join("\n"))}"><i>${esc(ini(n))}</i>${esc(n.split(/\s+/)[0])} <b>${ps.length}</b></span>`;
+    }).join("") + (sem.length ? `<span class="p27-pessoa is-sem" title="Sem responsável: ${sem.length}\n${esc(sem.join("\n"))}"><i>—</i>Sem responsável <b>${sem.length}</b></span>` : "");
+  }
   // 01/12 (16:50, Karina): Tempo = "N dias" / "N meses" / "Indefinido" (ou vazio).
   function lerTempo(v) {
     const t = String(v == null ? "" : v).trim().toLowerCase();
@@ -14725,8 +14794,8 @@ applyRolePermissions();
     document.getElementById("p27-tabela").style.minWidth = larguraDe(cols) + "px";
     document.getElementById("p27-colgroup").innerHTML = colgroupHtml(cols);
     document.getElementById("p27-cabeca").innerHTML = `<tr>` + cols.map(id => id === "nome"
-      ? `<th data-col="nome">${tituloCol(id)}<span class="p27-th-redim" data-redim="nome" title="Arraste pra mudar a largura (duplo clique volta)"></span></th>`
-      : `<th data-col="${id}" draggable="true" title="Arraste pra mudar a coluna de lugar">${tituloCol(id)}<span class="p27-th-redim" data-redim="${id}" title="Arraste pra mudar a largura (duplo clique volta)"></span></th>`).join("") +
+      ? `<th data-col="nome"${ordemVista.col === "nome" ? ' class="p27-th-ordenada"' : ""}>${tituloCol(id)}<span class="p27-th-redim" data-redim="nome" title="Arraste pra mudar a largura (duplo clique volta)"></span></th>`
+      : `<th data-col="${id}" draggable="true"${ordemVista.col === id ? ' class="p27-th-ordenada"' : ""} title="Clique pra ordenar · arraste pra mudar a coluna de lugar">${tituloCol(id)}<span class="p27-th-redim" data-redim="${id}" title="Arraste pra mudar a largura (duplo clique volta)"></span></th>`).join("") +
       `<th data-col="lixo"><button type="button" class="p27-cols-btn" data-acao-cab="colunas" title="Mostrar ou ocultar colunas${ocultas.size ? " (" + ocultas.size + " oculta" + (ocultas.size === 1 ? "" : "s") + ")" : ""}">⋯</button></th></tr>`;
   }
 
@@ -14901,6 +14970,7 @@ applyRolePermissions();
     mapearObjetivos();
     sincronizarFrente();
     const lista = filtradas();
+    renderPessoas(lista);
     renderObjetivos(porFrente());
     cabecalho();
     const corpo = document.getElementById("p27-corpo");
@@ -14909,7 +14979,7 @@ applyRolePermissions();
     // Entregas, etapas e tarefas na mesma tabela (estilo Notion, com setinha).
     const linhas = [];
     (function walk(l, nivel, pai, topo) {
-      l.forEach(x => {
+      ordenarVista(l).forEach(x => { // 02/12: ordenação só na vista; "lista" continua a original
         const ent = nivel === 0 ? x : topo;
         linhas.push(linhaHtml(x, { linha: x, nivel, pai, lista: l, entrega: ent }, visiveis()));
         if (nivel < ULTIMO_NIVEL && abertas.has(x.id)) walk(x.subtasks || [], nivel + 1, x, ent);
@@ -14989,7 +15059,18 @@ applyRolePermissions();
   function ladoDoMouse(th, ev) { const r = th.getBoundingClientRect(); return ev.clientX < r.left + r.width / 2 ? "antes" : "depois"; }
   cabeca.addEventListener("click", ev => {
     const b = ev.target.closest("[data-acao-cab=colunas]");
-    if (!b) return;
+    if (!b) {
+      // 02/12 (Karina): clique simples no título ordena (crescente → decrescente → normal).
+      const th = ev.target.closest("th[data-col]");
+      if (!th || th.dataset.col === "lixo" || redimensionando || ev.target.closest(".p27-th-redim")) return;
+      const col = th.dataset.col;
+      if (ordemVista.col !== col) ordemVista = { col, dir: 1 };
+      else if (ordemVista.dir === 1) ordemVista = { col, dir: -1 };
+      else ordemVista = { col: "", dir: 0 };
+      try { localStorage.setItem(ORDEM_VISTA_KEY, JSON.stringify(ordemVista)); } catch (e) {}
+      render();
+      return;
+    }
     ev.stopPropagation();
     if (popPara === "__colunas__") { fecharPopERedesenhar(); return; }
     abrirPopColunas(b);
@@ -16268,6 +16349,11 @@ applyRolePermissions();
   corpo.addEventListener("dragstart", ev => {
     const h = ev.target.closest && ev.target.closest(".p27-alca");
     if (!h) return;
+    if (ordemVista.col) { // 02/12: com a coluna ordenada, a posição na tela não é a real
+      ev.preventDefault();
+      avisoPj("Pra arrastar linhas, tire a ordenação (clique no título da coluna até voltar ao normal).");
+      return;
+    }
     const tr = h.closest("tr[data-id]");
     linhaArrastada = tr.dataset.id;
     tr.classList.add("p27-linha-arrastando");

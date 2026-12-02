@@ -11,6 +11,26 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-02 — 2027: clicar no título ordena; projetos por pessoa acima dos chips
+
+Pedido e OK da Karina. Só código (`index.html`, bloco 2027).
+
+- **Ordenar pela coluna:** clique simples no título → crescente; 2º clique →
+  decrescente; 3º → ordem normal. Sem ícone: o título da coluna ordenada fica
+  em negrito e mais escuro. Só muda a vista (ordem gravada não mexe); fica
+  salvo no navegador (`wpf_p27_ordem_vista`). Ordena os projetos e, dentro de
+  cada um, as linhas de dentro. Vazios sempre no fim. Critérios: texto em
+  ordem alfabética; Prioridade/Dificuldade Alta→Média→Baixa; Na nossa mão
+  Sim→Parcial→Não; Tempo em dias (1 mês = 30; Indefinido depois de todos);
+  Custo numérico; Objetivo na ordem da lista. Arrastar coluna e mudar largura
+  seguem iguais; arrastar linha fica desligado enquanto houver ordenação (aviso).
+- **Projetos por pessoa:** faixa acima dos chips de objetivo com bolinha de
+  iniciais, primeiro nome e quantos projetos (1º nível, responsável calculado
+  conta; respeita os filtros); "Sem responsável" no fim. Passar o mouse
+  mostra a lista de projetos da pessoa.
+- Conferido num print de teste da faixa.
+
+---
 ## 2026-12-01 (39ª entrada) — Slack: item da mensagem à Kathy retirado do Próximos Passos
 
 A Isabela marcou "Enviar mensagem à Kathy…" (`pj-lw27-n74`) como Finalizado na Dash em 01/12 (19:48 Brasília), confirmado por consulta. Só documentação; nenhum dado nem código mudou. Retirado de `Prox-Passos.md` o item "Slack: mandar a mensagem à Kathy", que ficou sem pendência.
