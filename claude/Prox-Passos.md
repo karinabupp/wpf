@@ -15,10 +15,10 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
-- [ ] **Netherlands: aguardar resposta do ONK Poker (enviado 01/12)**
-  - *Contexto:* 1º contato enviado a info@onkpoker.nl (Karina em cópia). 2ª tentativa 08/12, 3ª 15/12; troca para a PokerBond em 22/12 só se não houver avanço.
+- [ ] **Netherlands: aguardar resposta do Thomas (ONK Poker)**
+  - *Contexto:* 1º contato enviado em 01/12 a info@onkpoker.nl. O Thomas Smedema (CEO) respondeu em 02/12 pedindo mais informações e a Isabela enviou a visão geral da WPF e as 4 etapas do processo no mesmo dia (Karina em cópia), oferecendo a lista de informações ou uma call curta. Se ele quiser seguir: coletar os dados e pedir registro e estatutos para o jurídico (registro legal do ONK ainda não confirmado; em consulta pública ao governo ele citou receita da promoção de cassinos online). 2ª/3ª tentativas dispensadas; a PokerBond fica de reserva, só se o ONK não avançar.
   - *Onde:* Dash › Projetos › 50 Federações Membros › Netherlands; CRM › Netherlands.
-  - *Aberto em:* 01/12/2026
+  - *Aberto em:* 01/12/2026 · *Atualizado em:* 02/12/2026
 
 - [ ] **Slovenia: aguardar resposta da Poker zveza Slovenije (enviado 01/12)**
   - *Contexto:* 1º contato enviado a info@poker-zveza.si (Karina em cópia). 2ª tentativa 08/12, 3ª 15/12; em 22/12, sem avanço, passar para Mond Casino / HIT Casino Perla (reservas no CRM). Se responderem, confirmar quem é o presidente (Zoran Špindler consta só como representante legal no registro).
@@ -400,10 +400,9 @@ reconstruir o raciocínio.
   processo e o pedido de informações enviado pela Isabela em 02/12 (Karina em
   cópia). Pendências: (1) aguardar a resposta do Thanh (visão geral e nome
   atual, situação da associação e do ministério, documentos/estatutos,
-  diretoria e contatos, séries, site e redes); (2) Isabela confirma com o
-  Raymond; (3) Karina revisa a série atual do VSOP; (4) preparar o overview
-  para o contato da Holanda que pediu informações por e-mail (Karina em cópia);
-  (5) organizar os materiais legais/estruturais para o Thanh e o envio ao
+  diretoria e contatos, séries, site e redes); (2) Isabela perguntou ao
+  Raymond por WhatsApp em 02/12: aguardar a resposta; (3) Karina revisa a
+  série atual do VSOP; (4) organizar os materiais legais/estruturais para o Thanh e o envio ao
   jurídico, depois da resposta dele. Conteúdo interno da reunião não vai por
   e-mail. Nome VSOP → Vietnam Poker Tour ainda não confirmado (CRM mantém VSOP).
   - *Onde:* Supabase `projetos` (`pj-cl-f14-p50`) e `members2` (Vietnam).

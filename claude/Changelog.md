@@ -11,6 +11,20 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-02 (5ª entrada) — Holanda: Thomas (ONK Poker) respondeu; visão geral enviada
+
+- **O que mudou:** Holanda: tarefas `-r3` (2ª tentativa), `-r4` (3ª) e `-r7`
+  (próxima opção, 22/12) finalizadas em 02/12 por não serem mais necessárias;
+  `pj-cl-f14-p23` ganhou a próxima ação. CRM Netherlands: contato Thomas Smedema
+  (CEO do ONK Poker) e 2 interações (resposta dele e e-mail da Isabela com a
+  visão geral e o processo). Próximos Passos: item da Holanda reescrito; o item
+  do Vietnã agora registra que o overview da Holanda foi enviado e que a
+  pergunta ao Raymond foi feita por WhatsApp.
+- **Onde:** Supabase `projetos` (`pj-cl-f14-p23`) e `members2` (Netherlands);
+  `claude/Prox-Passos.md`. Backup: `bkp_2026_12_02_antes_nl_resposta`.
+- **Por quê:** o ONK respondeu em 02/12 e a Isabela enviou a visão geral no
+  mesmo dia. Nada da Karina foi alterado.
+
 ## 2026-12-02 (4ª entrada) — Vietnã: reunião com o Thanh e e-mail com o processo
 
 - **O que mudou:** reunião de 02/12 e e-mail enviado pela Isabela (processo e
