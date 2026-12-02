@@ -395,16 +395,19 @@ reconstruir o raciocínio.
   So Much Poker) e a Karina conferir o texto da exceção.
   - *Aberto em:* 2026-11-23 · *Atualizado em:* 2026-11-27
 
-- [ ] **Vietnã (FEDS50): acompanhar as tentativas** — 1º contato: VSOP
-  (Nguyen Tien Thanh, thanhnt.vnu@gmail.com), enviado pela Isabela em 27/11
-  (a Associação Vietnamita de Bridge & Poker não tem e-mail/site/rede).
-  Projeção: 2ª em 04/12, 3ª em 11/12, decidir a próxima opção em 18/12
-  (conferir Gmail e CRM antes). O e-mail vem de listagem da IFMP de 2022: se
-  voltar erro, reabrir a busca; a Associação (tel. e endereço no CRM, sede em
-  Ho Chi Minh) fica como alternativa sem e-mail. Poker no Vietnã só é legal
-  como torneio sob a Associação; cash game é ilegal.
+- [ ] **Vietnã (FEDS50): aguardar o retorno do Thanh e andar com o processo** —
+  Reunião realizada em 02/12 (Thanh/VSOP, Karina e Isabela). E-mail com o
+  processo e o pedido de informações enviado pela Isabela em 02/12 (Karina em
+  cópia). Pendências: (1) aguardar a resposta do Thanh (visão geral e nome
+  atual, situação da associação e do ministério, documentos/estatutos,
+  diretoria e contatos, séries, site e redes); (2) Isabela confirma com o
+  Raymond; (3) Karina revisa a série atual do VSOP; (4) preparar o overview
+  para o contato da Holanda que pediu informações por e-mail (Karina em cópia);
+  (5) organizar os materiais legais/estruturais para o Thanh e o envio ao
+  jurídico, depois da resposta dele. Conteúdo interno da reunião não vai por
+  e-mail. Nome VSOP → Vietnam Poker Tour ainda não confirmado (CRM mantém VSOP).
   - *Onde:* Supabase `projetos` (`pj-cl-f14-p50`) e `members2` (Vietnam).
-  - *Aberto em:* 2026-11-27
+  - *Aberto em:* 2026-11-27 · *Atualizado em:* 2026-12-02
 
 - [ ] **Finlândia (FEDS50): registrar o envio e acompanhar** — candidato
   Suomen Pokerinpelaajat ry (hallitus@pokeriyhdistys.fi), e-mail enviado pela

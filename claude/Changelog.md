@@ -11,6 +11,20 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-02 (4ª entrada) — Vietnã: reunião com o Thanh e e-mail com o processo
+
+- **O que mudou:** reunião de 02/12 e e-mail enviado pela Isabela (processo e
+  informações necessárias) registrados. Tarefas `-r3` (2ª tentativa), `-r4` (3ª)
+  e `-r7` (próxima opção, 18/12) do Vietnã marcadas como finalizadas em 02/12
+  por não serem mais necessárias; `pj-cl-f14-p50` ganhou a próxima ação.
+  CRM Vietnam: as 3 interações "[Projeção]" viraram 3 reais (resposta do Thanh
+  em 29/11, reunião e e-mail de 02/12).
+- **Onde:** Supabase `projetos` (`pj-cl-f14-p50`) e `members2` (Vietnam);
+  `claude/Prox-Passos.md`. Backup: `bkp_2026_12_02_antes_vn_reuniao`.
+- **Por quê:** o contato respondeu e a reunião aconteceu; as tentativas
+  seguintes não se aplicam mais. Alterações da Karina de hoje (2027, Leonardo)
+  preservadas.
+
 ## 2026-12-02 (3ª entrada) — Leonardo Martins e Leonardo Cavarge viram um só (Leonardo Cavarge)
 
 Pedido e OK da Karina. Só banco da Dash; nenhum código mudou (o código não
