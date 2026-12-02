@@ -11,6 +11,25 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-02 (3ª entrada) — Leonardo Martins e Leonardo Cavarge viram um só (Leonardo Cavarge)
+
+Pedido e OK da Karina. Só banco da Dash; nenhum código mudou (o código não
+citava "Leonardo Martins").
+
+- Backup antes: tabela `bkp_2026_12_02_antes_unir_leonardo` (historicoGeral,
+  projetos, projetos_2027, tasks2, tasks2Historico, users).
+- Todo "Leonardo Martins" virou "Leonardo Cavarge" em Projetos (16), 2027
+  (20), Tasks (4) e nos históricos (Histórico geral 15, Histórico das Tasks
+  48), incluindo responsáveis, menções e autores. Nenhuma linha tinha os dois
+  nomes ao mesmo tempo (conferido; havia limpeza de repetidos pronta).
+- Lista antiga de usuários (`users`): ficou só a conta de login "leonardo"
+  (agora com nome Leonardo Cavarge e e-mail leonardo@worldpokerfederation.org);
+  a conta de login "Leonardo Cavarge" foi apagada. O acesso de verdade
+  (tabela `wpf_acesso`, por e-mail) já era só leonardo@worldpokerfederation.org,
+  nome Leonardo Cavarge — não mexido.
+- Conferido 30s depois: nenhum "Leonardo Martins" voltou.
+
+---
 ## 2026-12-02 (2ª entrada) — 2027: chips de responsável à direita, na linha dos objetivos, e filtrando
 
 Pedido e OK da Karina. Só código (`index.html`, bloco 2027).
