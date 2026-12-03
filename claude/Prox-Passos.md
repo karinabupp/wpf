@@ -15,6 +15,11 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Austria: aguardar resposta do Thomas Lamatsch (Casinos Austria)**
+  - *Contexto:* e-mail de retomada enviado em 03/12 (Karina em cópia), na thread de 2025: apresenta a WPF e as formas de trabalhar juntos e pergunta se ainda há interesse. Contatos anteriores: call em 24/11/2025; a 2ª reunião com a Karina não saiu (sem resposta desde 18/02/2026). A APSA foi descartada (site tomado por propaganda de cassino; última atividade em 2021). 2ª tentativa 10/12, 3ª 17/12; próxima opção em 24/12 só se não houver avanço. O Kay Haderer (Casinos Austria) nunca respondeu e não foi cadastrado no CRM.
+  - *Onde:* Dash › Projetos › 50 Federações Membros › Austria (`pj-cl-f14-p02`); CRM › Austria.
+  - *Aberto em:* 03/12/2026
+
 - [ ] **Netherlands: aguardar resposta do Thomas (ONK Poker)**
   - *Contexto:* 1º contato enviado em 01/12 a info@onkpoker.nl. O Thomas Smedema (CEO) respondeu em 02/12 pedindo mais informações e a Isabela enviou a visão geral da WPF e as 4 etapas do processo no mesmo dia (Karina em cópia), oferecendo a lista de informações ou uma call curta. Se ele quiser seguir: coletar os dados e pedir registro e estatutos para o jurídico (registro legal do ONK ainda não confirmado; em consulta pública ao governo ele citou receita da promoção de cassinos online). 2ª/3ª tentativas dispensadas; a PokerBond fica de reserva, só se o ONK não avançar.
   - *Onde:* Dash › Projetos › 50 Federações Membros › Netherlands; CRM › Netherlands.
@@ -450,6 +455,7 @@ reconstruir o raciocínio.
   - *Onde:* Supabase `projetos` (`pj-cl-f14-p26-s4`). Backup:
     `bkp_projetos_2026_11_30_antes_portugal_carta`.
   - *Atualização 01/12:* a aprovação com a Karina (`pj-mwj8xs354td8`) foi para 02/12; o envio (`-s4-c8`) já estava em 02/12. Se o envio sair em 02/12 ou depois, conferir se o fim dos 6 meses (01/06/2027) e as datas montadas a partir de 01/12 precisam deslocar.
+  - *Atualização 03/12:* destinatário definido: Diogo Cardoso (diogofmc@gmail.com, +351 910 190 776), da Associação Portuguesa de Jogadores de Poker (APJP), ainda em constituição segundo os materiais no Drive. Cadastro criado no CRM da Dash (Portugal). Falta enviar a carta (rascunho com a Karina em cópia) e, se o envio não for 02/12, ajustar as datas.
   - *Aberto em:* 2026-11-30
 
 - [ ] **Social media automática: avisar a Karina do novo cronograma (27/11)** —

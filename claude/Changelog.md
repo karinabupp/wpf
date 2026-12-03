@@ -11,6 +11,35 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-03 (2ª entrada) — Áustria: e-mail de retomada ao Thomas Lamatsch (Casinos Austria)
+
+- **O que mudou:** Áustria: tarefas de pesquisa, contatos, e-mail e 1ª tentativa
+  finalizadas em 03/12; 2ª (10/12), 3ª (17/12) e próxima opção (24/12)
+  mantidas; `pj-cl-f14-p02` ganhou a próxima ação. CRM Austria criado:
+  empresa Casinos Austria AG, contato Thomas Lamatsch e 8 interações (histórico
+  de 2025/2026, pesquisa que descartou a APSA, e-mail de hoje e 3 projeções).
+  Próximos Passos: novo item da Áustria.
+- **Onde:** Supabase `projetos` (`pj-cl-f14-p02`) e `members2` (Austria);
+  `claude/Prox-Passos.md`. Backup: `bkp_2026_12_03_antes_at_envio`.
+- **Por quê:** o candidato é um operador que já conhecíamos; a federação
+  nacional (APSA) está inativa. Nada da Karina foi alterado.
+
+## 2026-12-03 — Portugal: cadastro no CRM da Dash (Diogo Cardoso / APJP)
+
+- **O que mudou:** CRM Portugal criado: empresa Associação Portuguesa de Jogadores
+  de Poker (APJP, em constituição), contato Diogo Cardoso
+  (diogofmc@gmail.com, +351 910 190 776) e uma interação com os materiais do
+  Drive. Status do quadro mantido em "Abertura". Próximos Passos: item da
+  carta de Portugal atualizado com o destinatário.
+- **Onde:** Supabase `members2` (Portugal); `claude/Prox-Passos.md`. Backup:
+  `bkp_2026_12_03_antes_pt_crm`.
+- **Por quê:** Portugal não existia no CRM da Dash (o cadastro anterior estava
+  em outro sistema). Nada da Karina foi alterado.
+
+- **Também em 03/12:** tarefa "Compartilhar o PDF com o Leonardo" (USA, Projeto
+  USA National Pro, `pj-mx548548yp11`) marcada como finalizada a pedido da
+  Isabela (já tinha sido feito). Backup: `bkp_2026_12_03_antes_usa_pdf`.
+
 ## 2026-12-02 (5ª entrada) — Holanda: Thomas (ONK Poker) respondeu; visão geral enviada
 
 - **O que mudou:** Holanda: tarefas `-r3` (2ª tentativa), `-r4` (3ª) e `-r7`
