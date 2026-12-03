@@ -15,6 +15,21 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Montenegro: remover do site e iniciar prospecção**
+  - *Contexto:* Montenegro consta no site como membro, mas não é. Tarefa `s11` (Roberto Lifschitz remover da lista de membros do site) criada no país `pj-cl-f14-p74` (Europa, FEDS50). A tarefa e a cadência de prospecção (3 tentativas) estão sem datas: definir.
+  - *Onde:* Dash › Projetos › 50 Federações › Europa › Montenegro; site da WPF (Member Nations).
+  - *Aberto em:* 03/12/2026
+
+- [ ] **Observer members: Malaysia, Philippines e Portugal**
+  - *Contexto:* Malaysia e Philippines estão marcados como Observer Member no site (6 meses desde a filiação para concluir o processo); Portugal aguarda a confirmação do Diogo para o envio da carta de observer member. Os três seguem em Abertura na Dash e contam como membros no painel (48). Acompanhar a conclusão do processo e então mudar o status para Membro.
+  - *Onde:* Dash › CRM › Malaysia, Philippines e Portugal; painel de apresentação.
+  - *Aberto em:* 03/12/2026
+
+- [ ] **Painel de apresentação: dados fixos**
+  - *Contexto:* o painel (Jornada das federações, Pipeline de membros, Saúde por eventos) usa arquivos fixos de 03/12. Pendentes: ligar ao Supabase para atualizar sozinho; validar a regra de saúde (verde = evento em 2026, amarelo = só 2025) com a Karina; incluir os países participantes do TDA Summit se o site os publicar; conferir a Nigéria (nenhum evento). A aba "A contatar" lista os 5 países sem contato e os 11 leads fora do FEDS50; New Zealand segue em stand-by.
+  - *Onde:* artefato do painel (Dash).
+  - *Aberto em:* 03/12/2026
+
 - [ ] **Austria: aguardar resposta do Thomas Lamatsch (Casinos Austria)**
   - *Contexto:* e-mail de retomada enviado em 03/12 (Karina em cópia), na thread de 2025: apresenta a WPF e as formas de trabalhar juntos e pergunta se ainda há interesse. Contatos anteriores: call em 24/11/2025; a 2ª reunião com a Karina não saiu (sem resposta desde 18/02/2026). A APSA foi descartada (site tomado por propaganda de cassino; última atividade em 2021). 2ª tentativa 10/12, 3ª 17/12; próxima opção em 24/12 só se não houver avanço. O Kay Haderer (Casinos Austria) nunca respondeu e não foi cadastrado no CRM.
   - *Onde:* Dash › Projetos › 50 Federações Membros › Austria (`pj-cl-f14-p02`); CRM › Austria.

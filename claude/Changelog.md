@@ -11,6 +11,38 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-03 (3ª entrada) — CRM: Armenia, Chile e Israel incluídos como Membro; Montenegro corrigido; painel "Jornada das federações"
+
+- **O que mudou:** quadro Federações do CRM: Armenia, Chile e Israel criados como
+  Membro (documentos confirmados) e Ireland alterada de Abertura para Membro por
+  decisão da Isabela (documentação ainda pendente; a organização não será
+  cobrada), cada um com uma interação de registro. Montenegro foi criado como
+  Membro e corrigido no mesmo dia para Lead, pois não é membro (consta no site
+  por engano). Membros no CRM: 41 para 45; Abertura: 8 para 7.
+  Malaysia e Philippines (observer members no site) continuam em Abertura na
+  Dash. Projetos: país "🇲🇪 Montenegro" (`pj-cl-f14-p74`) criado em Europa no
+  FEDS50 (radar de prospecção, sem datas de cadência), com a tarefa `s11`
+  "Remover Montenegro da lista de membros do site" para Roberto Lifschitz.
+  Painel de apresentação (artefato Dash): abas "Jornada das federações"
+  (ícone "Pipeline de abertura") e "Pipeline de membros", com saúde (CSM por
+  eventos: LW 2025/2026, Nations Cup 2025/2026 e anfitriões do TDA Summit),
+  filtros por saúde e por região e torneios da federação (Social Calendar da
+  Dash). Contagem de 48 membros (45 do CRM mais Malaysia, Philippines e
+  Portugal, observer members sinalizados nos cards; Portugal aguarda a carta);
+  Montenegro entra como "Sem contato" na Europa. Card de cada país abre como
+  pop-up ao clicar no país da jornada. Nova aba "A contatar": países do
+  FEDS50 ainda sem contato (Denmark, Croatia, United Kingdom, New Zealand e
+  Montenegro) e os 11 leads do CRM fora do projeto, ainda sem tarefa.
+- **Onde:** Supabase `members2` (`statusPorQuadro.federacoes`, revisão 33 para 35)
+  e `projetos` (revisão 22848 para 22849); artefato do painel;
+  `claude/Changelog.md` e `claude/Prox-Passos.md`. Backups:
+  `bkp_members2_2026-12-03_antes_incluir_5_federacoes`,
+  `bkp_members2_2026-12-03_antes_montenegro` e
+  `bkp_projetos_2026-12-03_antes_montenegro`.
+- **Por quê:** a página Member Nations do site da WPF lista federações que a
+  Dash não tinha; só entraram as com documentos confirmados. Montenegro não é
+  membro e precisa sair do site. Nada da Karina foi alterado.
+
 ## 2026-12-03 (2ª entrada) — Áustria: e-mail de retomada ao Thomas Lamatsch (Casinos Austria)
 
 - **O que mudou:** Áustria: tarefas de pesquisa, contatos, e-mail e 1ª tentativa
