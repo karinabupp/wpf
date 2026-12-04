@@ -11,6 +11,26 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-04 (2ª entrada) — Quirguistão (contato inbound) no painel, CRM e Dash; ajuste do gráfico do CRM
+
+- **O que mudou:** painel de apresentação: Kyrgyzstan incluído em "Em conversa"
+  (Ásia) com base no e-mail de 04/12 do Valerii Orgish, presidente da
+  "Federation of Intellectual-Sport Poker of the Kyrgyz Republic", que informou
+  o registro da federação e enviou 5 documentos (em russo, ainda não analisados);
+  linha "Sem status" removida do gráfico de status do CRM; atenção e plano
+  atualizados. Com a autorização da Isabela, Kyrgyzstan também foi cadastrado:
+  CRM (quadro Federações, status Lead, empresa, contato Valerii Orgish e 2
+  interações: 09/11 e 04/12) e projeto das 50 federações (Ásia,
+  `pj-cl-f14-p86`, busca e contato do candidato finalizados em 09/11, demais
+  tarefas do modelo, sem datas; próxima ação: analisar os documentos e
+  responder). Leads no CRM: 22 para 23.
+- **Onde:** Supabase `members2` (revisão 35 para 36) e `projetos` (22852 para
+  22853); artefato do painel; `claude/Changelog.md` e `claude/Prox-Passos.md`.
+  Backups: `bkp_members2_2026-12-04_antes_kyrgyzstan` e
+  `bkp_projetos_2026-12-04_antes_kyrgyzstan`.
+- **Por quê:** contato inbound com a federação já registrada. Nada da Karina
+  foi alterado.
+
 ## 2026-12-04 — Prospecção dos novos países: um contato por dia útil
 
 - **O que mudou:** os 11 países criados em 03/12 (Albania, Greece, Hungary,

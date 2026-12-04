@@ -15,6 +15,11 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Quirguistão: analisar os documentos e responder**
+  - *Contexto:* contato inbound do Valerii Orgish (ovp017@gmail.com). Em 09/11 pedimos detalhes (Karina em cópia oculta); em 04/12 ele respondeu que a federação "Federation of Intellectual-Sport Poker of the Kyrgyz Republic" foi registrada no Ministério da Justiça e enviou 5 PDFs em russo (decisão dos fundadores, órgãos diretivos, estatuto, fundadores e certidão). Segundo ele: conselho de 5 membros, site e redes em desenvolvimento, sede de 1.300 m² prevista para o início do próximo ano e lei do poker como esporte prevista para o início do próximo ano. Cadastrado em 04/12 no CRM (Lead) e no projeto das 50 federações (Ásia); no painel está como "Em conversa". Definir a data da resposta e as datas das tarefas seguintes.
+  - *Onde:* e-mail (thread "World Poker Federation - Affiliation"); Dash › Projetos › 50 Federações › Ásia › Kyrgyzstan; CRM › Kyrgyzstan; painel.
+  - *Aberto em:* 04/12/2026
+
 - [ ] **Prospecção dos 11 novos países (leads do CRM)**
   - *Contexto:* Albania, Greece, Hungary, Latvia, Moldova, Russia, Andorra, China, Guatemala, Algeria e Senegal entraram no FEDS50 em 03/12 com cadência de 08/12 a 18/01 (um país novo por dia útil). Candidatos ainda a pesquisar (só há pistas de torneio no CRM; China: falar com o Raymond). Conferir: Andorra consta como Membro no quadro Ladies 2026 do CRM e sem status no quadro das federações.
   - *Onde:* Dash › Projetos › 50 Federações › Europa, Ásia, Américas e África; CRM.
