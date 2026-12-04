@@ -15,8 +15,13 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Prospecção dos 11 novos países (leads do CRM)**
+  - *Contexto:* Albania, Greece, Hungary, Latvia, Moldova, Russia, Andorra, China, Guatemala, Algeria e Senegal entraram no FEDS50 em 03/12 com cadência de 08/12 a 18/01 (um país novo por dia útil). Candidatos ainda a pesquisar (só há pistas de torneio no CRM; China: falar com o Raymond). Conferir: Andorra consta como Membro no quadro Ladies 2026 do CRM e sem status no quadro das federações.
+  - *Onde:* Dash › Projetos › 50 Federações › Europa, Ásia, Américas e África; CRM.
+  - *Aberto em:* 03/12/2026
+
 - [ ] **Montenegro: remover do site e iniciar prospecção**
-  - *Contexto:* Montenegro consta no site como membro, mas não é. Tarefa `s11` (Roberto Lifschitz remover da lista de membros do site) criada no país `pj-cl-f14-p74` (Europa, FEDS50). A tarefa e a cadência de prospecção (3 tentativas) estão sem datas: definir.
+  - *Contexto:* Montenegro consta no site como membro, mas não é. Tarefa `s11` (Roberto Lifschitz remover da lista de membros do site) criada no país `pj-cl-f14-p74` (Europa, FEDS50). Prazos definidos em 03/12: pesquisa 04/12, tentativas 07, 14 e 21/12, próxima opção 28/12; tarefa do Lifas até 10/12.
   - *Onde:* Dash › Projetos › 50 Federações › Europa › Montenegro; site da WPF (Member Nations).
   - *Aberto em:* 03/12/2026
 

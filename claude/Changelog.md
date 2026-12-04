@@ -11,6 +11,56 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-04 — Prospecção dos novos países: um contato por dia útil
+
+- **O que mudou:** os 11 países criados em 03/12 (Albania, Greece, Hungary,
+  Latvia, Moldova, Russia, Algeria, Senegal, Guatemala, China e Andorra)
+  tiveram as datas redistribuídas para uma 1ª tentativa por dia útil, em vez de
+  3 por dia: Albania 08/12, Greece 09/12, Hungary 10/12, Latvia 14/12, Moldova
+  15/12, Russia 16/12, Algeria 17/12, Senegal 21/12, Guatemala 22/12, China
+  23/12 e Andorra 28/12; Montenegro segue em 07/12. 2ª, 3ª e próxima opção a
+  +7, +14 e +21 dias (cadências até 18/01/2027); pesquisa e e-mail no dia
+  anterior (ou no mesmo dia nas segundas). Sextas e 25/12 e 01/01 sem 1ª tentativa.
+  Painel: datas, plano de ação e pontos de atenção atualizados.
+- **Onde:** Supabase `projetos` (revisão 22851 para 22852); artefato do painel;
+  `claude/Changelog.md` e `claude/Prox-Passos.md`. Backup:
+  `bkp_projetos_2026-12-04_antes_1_por_dia`.
+- **Por quê:** pedido da Isabela: 3 primeiros contatos por dia era pesado.
+  Nada da Karina foi alterado.
+
+## 2026-12-03 (5ª entrada) — 11 leads do CRM incluídos no projeto das 50 federações; painel com candidato e organização
+
+- **O que mudou:** criados em `pj-cl-f14` os países Albania, Greece, Hungary,
+  Latvia, Moldova, Russia e Andorra (Europa), China (Ásia), Guatemala (Américas),
+  Algeria e Senegal (África), com as tarefas s1 a s10 e a cadência no modelo
+  de Croatia/Serbia (pesquisa, contatos e e-mail no dia anterior à 1ª tentativa;
+  2ª, 3ª e próxima opção a +7, +14 e +21 dias). 1ª tentativa: 07/12 (Albania,
+  Greece, Hungary), 08/12 (Latvia, Moldova, Russia), 09/12 (Algeria, Senegal,
+  Guatemala) e 10/12 (China, Andorra); responsáveis Isabela Castro e Karina Bupp.
+  A pista de candidato/torneio do CRM ficou na próxima ação do país. Painel: os
+  11 entram como "Sem contato" (16 no total) com cards de candidato e de
+  organização/torneio (também nos demais países do pipeline); seção de leads
+  fora do projeto removida; atenção e plano atualizados.
+- **Onde:** Supabase `projetos` (revisão 22850 para 22851); artefato do painel;
+  `claude/Changelog.md` e `claude/Prox-Passos.md`. Backup:
+  `bkp_projetos_2026-12-03_antes_11_leads`.
+- **Por quê:** pedido da Isabela para tirar os leads do CRM da reserva e
+  prospectá-los. Status no CRM mantidos (Lead; China em Negociação). Nada da
+  Karina foi alterado.
+
+## 2026-12-03 (4ª entrada) — Montenegro: prazos da prospecção e da tarefa do Lifas
+
+- **O que mudou:** país Montenegro (`pj-cl-f14-p74`) com datas no modelo de
+  Croatia e Serbia: pesquisa, contatos e e-mail em 04/12; 1ª tentativa 07/12,
+  2ª 14/12, 3ª 21/12 e próxima opção 28/12; tarefa do Lifas (remover do site)
+  de 04/12 a 10/12. Painel: Montenegro e plano de ação com as datas. Só campos
+  vazios foram preenchidos. UK e New Zealand não foram alterados (UK aguarda a
+  reunião de desbloqueio; New Zealand em stand-by).
+- **Onde:** Supabase `projetos` (revisão 22849 para 22850); artefato do painel;
+  `claude/Changelog.md`. Backup: `bkp_projetos_2026-12-03_antes_prazos_montenegro`.
+- **Por quê:** o país precisava de cadência para entrar na prospecção.
+  Nada da Karina foi alterado.
+
 ## 2026-12-03 (3ª entrada) — CRM: Armenia, Chile e Israel incluídos como Membro; Montenegro corrigido; painel "Jornada das federações"
 
 - **O que mudou:** quadro Federações do CRM: Armenia, Chile e Israel criados como
