@@ -11,6 +11,22 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-04 (7ª entrada) — Conferência de alinhamento entre as abas do painel
+
+- **O que mudou:** conferidos números do funil, do CRM, das regiões, da saúde, dos pontos de atenção e do plano contra o pipeline e o CRM (todos consistentes: 34 em pipeline, 48 membros, Lead 24). Ajustes no Plano de ação: Quirguistão (já cadastrado no CRM e na Dash; resta definir datas das tarefas), higiene do CRM passou a citar também a China, e o plano de CSM deixou de citar documentação (decisão da Isabela de manter documentação fora da saúde).
+- **Onde:** artefato do painel (dataset do plano); `claude/Changelog.md`.
+
+## 2026-12-04 (6ª entrada) — Painel: Ecuador e Panama movidos para Abertura
+
+- **O que mudou:** no funil do painel, Ecuador e Panama passaram de "1º contato enviado" para "Abertura", alinhando ao status do CRM. United Kingdom e China seguem em "Sem contato" no funil (CRM: Negociação), a pedido da Isabela. Funil final: Sem contato 16, 1º contato enviado 7, Em conversa 4, Abertura 7. Também a pedido da Isabela, USA passou de "Abertura" para "Em conversa" (Em conversa 4, Abertura 7 após o ajuste). CRM e Dash não foram alterados.
+- **Onde:** artefato do painel (dataset pipeline); `claude/Changelog.md`.
+
+## 2026-12-04 (5ª entrada) — Andorra com status Lead no CRM (quadro Federações) e no painel
+
+- **O que mudou:** Andorra tinha status vazio no quadro Federações e ficava fora do gráfico do CRM. Com a autorização da Isabela, o status passou a Lead (Leads no CRM: 23 para 24) e o gráfico do painel foi atualizado. O quadro Ladies 2026 não foi alterado (Andorra segue Membro, arquivo da Karina). No projeto das 50 federações a Andorra já existia (`pj-cl-f14-p85`, 1ª tentativa em 28/12); nada mudou na Dash.
+- **Onde:** Supabase `members2` (revisão 36 para 37); artefato do painel (dataset crm_status).
+- **Backup:** `bkp_members2_2026-12-04_antes_andorra_lead`.
+
 ## 2026-12-04 (4ª entrada) — Plano de ação do painel: reunião de desbloqueio removida
 
 - **O que mudou:** removida do plano de ação do painel a ação "Reunião de desbloqueio com a Karina: USA, UK e Panama" (prazo 10/12), a pedido da Isabela. O plano ficou com 16 ações, renumeradas.

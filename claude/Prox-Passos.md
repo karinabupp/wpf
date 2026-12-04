@@ -21,7 +21,7 @@ reconstruir o raciocínio.
   - *Aberto em:* 04/12/2026
 
 - [ ] **Prospecção dos 11 novos países (leads do CRM)**
-  - *Contexto:* Albania, Greece, Hungary, Latvia, Moldova, Russia, Andorra, China, Guatemala, Algeria e Senegal entraram no FEDS50 em 03/12 com cadência de 08/12 a 18/01 (um país novo por dia útil). Candidatos ainda a pesquisar (só há pistas de torneio no CRM; China: falar com o Raymond). Conferir: Andorra consta como Membro no quadro Ladies 2026 do CRM e sem status no quadro das federações.
+  - *Contexto:* Albania, Greece, Hungary, Latvia, Moldova, Russia, Andorra, China, Guatemala, Algeria e Senegal entraram no FEDS50 em 03/12 com cadência de 08/12 a 18/01 (um país novo por dia útil). Candidatos ainda a pesquisar (só há pistas de torneio no CRM; China: falar com o Raymond). Andorra: status Lead no quadro Federações desde 04/12; segue como Membro no quadro Ladies 2026 (arquivo da Karina, mantido).
   - *Onde:* Dash › Projetos › 50 Federações › Europa, Ásia, Américas e África; CRM.
   - *Aberto em:* 03/12/2026
 
