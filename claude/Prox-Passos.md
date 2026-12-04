@@ -40,6 +40,11 @@ reconstruir o raciocínio.
   - *Onde:* artefato do painel (Dash).
   - *Aberto em:* 03/12/2026
 
+- [ ] **Saúde da base: interações e comunicação por WhatsApp (04/12)**
+  - *Contexto:* interações e comunicação com os membros acontecem por WhatsApp e não são registradas no CRM; a conexão com o WhatsApp está em stand-by. Documentação em dia: a pasta do Drive indicada é geral (assets, estatutos e cartas de países); não há checklist de documentos por membro. A planilha "Países e status no site" tem o status por país (Completo, Entender, etc.), mas não mede documentação. Decisão da Isabela (04/12): documentação fica fora da saúde da base. Conferência da pasta (estatuto e registro, sem validade): só Armenia, Israel, Peru, Sweden, Argentina e Brazil têm estatuto/registro na pasta; os demais podem estar em outro lugar. Retomar se a Karina completar as pastas.
+  - *Onde:* artefato do painel (Pipeline de membros); CRM; Drive.
+  - *Aberto em:* 04/12/2026
+
 - [ ] **Austria: aguardar resposta do Thomas Lamatsch (Casinos Austria)**
   - *Contexto:* e-mail de retomada enviado em 03/12 (Karina em cópia), na thread de 2025: apresenta a WPF e as formas de trabalhar juntos e pergunta se ainda há interesse. Contatos anteriores: call em 24/11/2025; a 2ª reunião com a Karina não saiu (sem resposta desde 18/02/2026). A APSA foi descartada (site tomado por propaganda de cassino; última atividade em 2021). 2ª tentativa 10/12, 3ª 17/12; próxima opção em 24/12 só se não houver avanço. O Kay Haderer (Casinos Austria) nunca respondeu e não foi cadastrado no CRM.
   - *Onde:* Dash › Projetos › 50 Federações Membros › Austria (`pj-cl-f14-p02`); CRM › Austria.

@@ -11,6 +11,12 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-04 (3ª entrada) — Pontos de atenção do painel reduzidos
+
+- **O que mudou:** removidos do painel os pontos "Margem curta para chegar a 50", "Abertura trava em documentos e site", "CRM e Dash desalinhados", "Saúde da base (CSM) só mede eventos" e "Carga de prospecção em dezembro", a pedido da Isabela. Restam 3: bloqueios sem decisão, prospecção sem resposta e dependência da Europa.
+- **Onde:** artefato do painel (dataset de atenção); `claude/Prox-Passos.md`.
+- **Por quê:** os pontos não representavam a operação (interações e comunicação por WhatsApp, fora do CRM).
+
 ## 2026-12-04 (2ª entrada) — Quirguistão (contato inbound) no painel, CRM e Dash; ajuste do gráfico do CRM
 
 - **O que mudou:** painel de apresentação: Kyrgyzstan incluído em "Em conversa"
