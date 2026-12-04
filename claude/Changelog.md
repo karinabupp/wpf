@@ -11,6 +11,11 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-04 (8ª entrada) — Ponto de atenção "Dependência da Europa" removido
+
+- **O que mudou:** removido do painel o ponto de atenção "Dependência da Europa", a pedido da Isabela. Restam 2: "Bloqueios sem decisão" e "Prospecção ainda sem resposta".
+- **Onde:** artefato do painel (dataset de atenção); `claude/Changelog.md`.
+
 ## 2026-12-04 (7ª entrada) — Conferência de alinhamento entre as abas do painel
 
 - **O que mudou:** conferidos números do funil, do CRM, das regiões, da saúde, dos pontos de atenção e do plano contra o pipeline e o CRM (todos consistentes: 34 em pipeline, 48 membros, Lead 24). Ajustes no Plano de ação: Quirguistão (já cadastrado no CRM e na Dash; resta definir datas das tarefas), higiene do CRM passou a citar também a China, e o plano de CSM deixou de citar documentação (decisão da Isabela de manter documentação fora da saúde).
