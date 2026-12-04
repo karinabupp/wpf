@@ -11,6 +11,12 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-04 (4ª entrada) — Plano de ação do painel: reunião de desbloqueio removida
+
+- **O que mudou:** removida do plano de ação do painel a ação "Reunião de desbloqueio com a Karina: USA, UK e Panama" (prazo 10/12), a pedido da Isabela. O plano ficou com 16 ações, renumeradas.
+- **Onde:** artefato do painel (dataset do plano); `claude/Changelog.md`.
+- **Por quê:** decisão da Isabela; o ponto de atenção "Bloqueios sem decisão" segue no painel.
+
 ## 2026-12-04 (3ª entrada) — Pontos de atenção do painel reduzidos
 
 - **O que mudou:** removidos do painel os pontos "Margem curta para chegar a 50", "Abertura trava em documentos e site", "CRM e Dash desalinhados", "Saúde da base (CSM) só mede eventos" e "Carga de prospecção em dezembro", a pedido da Isabela. Restam 3: bloqueios sem decisão, prospecção sem resposta e dependência da Europa.
