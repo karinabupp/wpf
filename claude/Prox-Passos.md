@@ -45,6 +45,11 @@ reconstruir o raciocínio.
   - *Onde:* artefato do painel (Pipeline de membros); CRM; Drive.
   - *Aberto em:* 04/12/2026
 
+- [ ] **2ª tentativa de Morocco, Finland e Lithuania (enviada em 07/12): acompanhar e decidir datas**
+  - *Contexto:* 2ª tentativa enviada pela Isabela em 07/12 (prevista para 04/12); `-r3` finalizado na Dash. Lithuania: reagendamento, proposta de reunião na quinta 10/12, 15h (Lituânia), pois a de 03/12 ficou sem resposta. Decidir se a 3ª tentativa (11/12) e a próxima opção (18/12) seguem nas datas ou andam 3 dias, e registrar as interações no CRM (substituir as "[Projeção]").
+  - *Onde:* Supabase `projetos` (`pj-cl-f14-p66`, `p12`, `p21`) e `members2`.
+  - *Aberto em:* 07/12/2026
+
 - [ ] **Austria: aguardar resposta do Thomas Lamatsch (Casinos Austria)**
   - *Contexto:* e-mail de retomada enviado em 03/12 (Karina em cópia), na thread de 2025: apresenta a WPF e as formas de trabalhar juntos e pergunta se ainda há interesse. Contatos anteriores: call em 24/11/2025; a 2ª reunião com a Karina não saiu (sem resposta desde 18/02/2026). A APSA foi descartada (site tomado por propaganda de cassino; última atividade em 2021). 2ª tentativa 10/12, 3ª 17/12; próxima opção em 24/12 só se não houver avanço. O Kay Haderer (Casinos Austria) nunca respondeu e não foi cadastrado no CRM.
   - *Onde:* Dash › Projetos › 50 Federações Membros › Austria (`pj-cl-f14-p02`); CRM › Austria.

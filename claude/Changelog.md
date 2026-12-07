@@ -11,6 +11,16 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+## 2026-12-07 (2ª entrada) — UK: tarefas de preparação da prospecção bloqueadas
+
+- **O que mudou:** a pedido da Isabela, as tarefas "Pesquisar candidato", "Coletar os contatos" e "Escrever e revisar o e-mail" do United Kingdom (prazo 04/12) passaram a Bloqueado, com histórico (UK depende da liberação da Karina antes de seguir). Demais tarefas e datas do UK intactas.
+- **Onde:** Supabase `projetos` (revisão 22854 para 22855; `pj-cl-f14-p35-s1-r1`, `-r5`, `-r6`). Backup: `bkp_projetos_2026-12-07_antes_bloqueio_uk`. Conferido: 3247 nós antes e depois, só essas 3 tarefas alteradas.
+
+## 2026-12-07 — 2ª tentativa de Morocco, Finland e Lithuania registrada na Dash
+
+- **O que mudou:** a Isabela enviou em 07/12 a 2ª tentativa de Morocco (Tanger Poker Club), Finland (Suomen Pokerinpelaajat ry) e Lithuania (LSPF, reagendamento da reunião para quinta 10/12, 15h). As 3 tarefas "Fazer a 2ª tentativa" (prazo 04/12) foram finalizadas em 07/12, com histórico. 3ª tentativa (11/12) e próxima opção (18/12) mantidas.
+- **Onde:** Supabase `projetos` (revisão 22853 para 22854; `pj-cl-f14-p66-s1-r3`, `pj-cl-f14-p12-s1-r3`, `pj-cl-f14-p21-s1-r3`). Backup: `bkp_projetos_2026-12-07_antes_2a_tentativa`. Conferido: 3247 nós antes e depois, só essas 3 tarefas alteradas.
+
 ## 2026-12-04 (8ª entrada) — Ponto de atenção "Dependência da Europa" removido
 
 - **O que mudou:** removido do painel o ponto de atenção "Dependência da Europa", a pedido da Isabela. Restam 2: "Bloqueios sem decisão" e "Prospecção ainda sem resposta".
