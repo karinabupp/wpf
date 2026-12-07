@@ -15,6 +15,11 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Revisar as 60 tarefas reprogramadas para 07/12 e 08/12**
+  - *Contexto:* os atrasos foram empurrados para hoje/amanhã (30/30). Carga alta nos dois dias (Mapeamento de grupos femininos, Pesquisador de Ações, Denmark/Croatia/New Zealand). Se algo não sair, replanejar com prazos reais. As datas da cadência posterior (2ª/3ª tentativa, próxima opção) não foram ajustadas e podem precisar de revisão.
+  - *Onde:* Dash › Projetos (50 Federações, 10 Grupos Fem Membros, Women's Committee).
+  - *Aberto em:* 07/12/2026
+
 - [ ] **Quirguistão: analisar os documentos e responder**
   - *Contexto:* contato inbound do Valerii Orgish (ovp017@gmail.com). Em 09/11 pedimos detalhes (Karina em cópia oculta); em 04/12 ele respondeu que a federação "Federation of Intellectual-Sport Poker of the Kyrgyz Republic" foi registrada no Ministério da Justiça e enviou 5 PDFs em russo (decisão dos fundadores, órgãos diretivos, estatuto, fundadores e certidão). Segundo ele: conselho de 5 membros, site e redes em desenvolvimento, sede de 1.300 m² prevista para o início do próximo ano e lei do poker como esporte prevista para o início do próximo ano. Cadastrado em 04/12 no CRM (Lead) e no projeto das 50 federações (Ásia); no painel está como "Em conversa". Definir a data da resposta e as datas das tarefas seguintes.
   - *Onde:* e-mail (thread "World Poker Federation - Affiliation"); Dash › Projetos › 50 Federações › Ásia › Kyrgyzstan; CRM › Kyrgyzstan; painel.

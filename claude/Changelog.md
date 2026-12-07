@@ -11,6 +11,14 @@ toda sessão em que algo for alterado.
 - **Por quê** — motivo/contexto da mudança
 
 ---
+
+## 2026-12-07 — Tarefas em atraso reprogramadas para hoje e amanhã
+
+- **O que mudou:** 60 tarefas em atraso (não iniciadas/em andamento, não bloqueadas, de todos os responsáveis) tiveram o prazo alterado: 30 para 07/12 e 30 para 08/12, divididas por ordem de prazo original (blocos inteiros por país/região). Início ajustado só quando coincidia com o fim ou ficava depois dele. Histórico "Reprogramado a pedido da Isabela (07/12)" registrado em cada tarefa. Tarefas de preparação do Montenegro mantidas em 07/12 (antes da 1ª tentativa). Tarefas bloqueadas não foram tocadas.
+- **Onde:** Supabase › `projetos` (rev. 22859 → 22861). Backups: `bkp_projetos_2026-12-07_antes_reprogramar_atrasos` e `..._antes_rebalancear_atrasos`.
+- **Por quê:** pedido da Isabela para zerar os atrasos. Pais recalculados pelo Dash. Datas da cadência posterior (2ª/3ª tentativa, próxima opção) não foram alteradas. Alterações de terceiros feitas no Dash entre 22855 e 22859 foram preservadas.
+
+---
 ## 2026-12-07 (2ª entrada) — UK: tarefas de preparação da prospecção bloqueadas
 
 - **O que mudou:** a pedido da Isabela, as tarefas "Pesquisar candidato", "Coletar os contatos" e "Escrever e revisar o e-mail" do United Kingdom (prazo 04/12) passaram a Bloqueado, com histórico (UK depende da liberação da Karina antes de seguir). Demais tarefas e datas do UK intactas.
