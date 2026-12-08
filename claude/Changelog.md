@@ -12,6 +12,16 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 2026-12-08 — Montenegro: candidato cadastrado e projeto "10 Grupos Fem Membros" excluído
+
+- **O que mudou:** Montenegro: tags da tarefa do país com a empresa Crnogorski Poker Savez e as pessoas Zoran Ivanović e Aleksandar Sekulović; "Pesquisar candidato" e "Coletar os contatos" finalizadas (08/12) com histórico. Rascunho do e-mail da 1ª tentativa criado no Gmail para crnogorskipokersavez@gmail.com (não enviado). Próxima opção registrada: telefone do Savez ou Poker Room Zlatica.
+- **Incidente registrado:** em 07/12 às 13:10 UTC o projeto "10 Grupos Fem Membros" (126 nós) foi excluído do `projetos` (rev. 22861 → 13175). Confirmado pela Isabela como exclusão proposital. As reprogramações de 07/12 feitas nesse projeto (26 tarefas do Mapeamento e outras) deixaram de existir com ele. Backup do estado anterior: `bkp_projetos_2026-12-07_antes_rebalancear_atrasos`.
+- **CRM (mesmo dia):** Montenegro (já Lead no quadro Federações) recebeu a empresa Crnogorski Poker Savez (tipo Federação, e-mail crnogorskipokersavez@gmail.com), os contatos Zoran Ivanović e Aleksandar Sekulović (sem cargo, e-mail e telefone) e a interação `int_wpf_me03`. Status mantido como Lead; contagens do painel e do CRM não mudam.
+- **Onde:** Supabase › `projetos` (rev. 13175 → 13176), backup `bkp_projetos_2026-12-08_antes_montenegro_candidato`; `members2` (rev. 37 → 38), backup `bkp_members2_2026-12-08_antes_lead_montenegro`; Gmail (rascunho).
+- **Por quê:** aprovação da Isabela. Nenhum outro dado foi alterado (verificado contra os backups).
+
+---
+
 ## 2026-12-07 — Tarefas em atraso reprogramadas para hoje e amanhã
 
 - **O que mudou:** 60 tarefas em atraso (não iniciadas/em andamento, não bloqueadas, de todos os responsáveis) tiveram o prazo alterado: 30 para 07/12 e 30 para 08/12, divididas por ordem de prazo original (blocos inteiros por país/região). Início ajustado só quando coincidia com o fim ou ficava depois dele. Histórico "Reprogramado a pedido da Isabela (07/12)" registrado em cada tarefa. Tarefas de preparação do Montenegro mantidas em 07/12 (antes da 1ª tentativa). Tarefas bloqueadas não foram tocadas.

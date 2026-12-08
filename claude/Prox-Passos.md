@@ -15,9 +15,14 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Montenegro: enviar a 1ª tentativa e completar os contatos**
+  - *Contexto:* rascunho no Gmail para o Crnogorski Poker Savez (Zoran Ivanović e Aleksandar Sekulović). Falta revisar e enviar (prazo 07/12 já passou). Se não responderem, a 2ª tentativa segue a cadência e a próxima opção é o telefone do Savez ou o Poker Room Zlatica. Montenegro já está no CRM como Lead, com a empresa e os contatos cadastrados em 08/12. Faltam cargos, e-mails e telefones dos dois contatos.
+  - *Onde:* Gmail (rascunho); Dash › Projetos › 50 Federações › Europa › Montenegro; CRM › Montenegro.
+  - *Aberto em:* 08/12/2026
+
 - [ ] **Revisar as 60 tarefas reprogramadas para 07/12 e 08/12**
   - *Contexto:* os atrasos foram empurrados para hoje/amanhã (30/30). Carga alta nos dois dias (Mapeamento de grupos femininos, Pesquisador de Ações, Denmark/Croatia/New Zealand). Se algo não sair, replanejar com prazos reais. As datas da cadência posterior (2ª/3ª tentativa, próxima opção) não foram ajustadas e podem precisar de revisão.
-  - *Onde:* Dash › Projetos (50 Federações, 10 Grupos Fem Membros, Women's Committee).
+  - *Onde:* Dash › Projetos (50 Federações, Women's Committee). O projeto 10 Grupos Fem Membros foi excluído em 07/12, então 26 dessas tarefas não existem mais.
   - *Aberto em:* 07/12/2026
 
 - [ ] **Quirguistão: analisar os documentos e responder**
