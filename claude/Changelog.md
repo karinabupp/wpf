@@ -12,6 +12,15 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 2026-12-09 — Denmark: candidato definido (Dansk Poker Forbund) e 1ª tentativa registrada
+
+- **O que mudou:** a Isabela escolheu a Dansk Poker Forbund (DPF), presidente Jens Christian Nielsen, e enviou a 1ª tentativa a jesbondo@hotmail.com (Karina em cópia). Dash: tags do país (pessoa e associação); "Pesquisar candidato", "Coletar os contatos", "Escrever e revisar o e-mail" e "Fazer a 1ª tentativa" finalizadas (09/12), com histórico; 2ª tentativa 16/12, 3ª 23/12, próxima opção 30/12 (histórico "Adiado"). CRM: DPF (e-mail e telefone), contato Jens Christian Nielsen, interações int_wpf_dk01 (pesquisa) e int_wpf_dk02 (e-mail). Exceção do cassino não necessária (pôquer permitido mediante licença).
+- **Onde:** Supabase › `projetos` (rev. 13179 → 13180), backup `bkp_projetos_2026-12-09_antes_dinamarca`; `members2` (rev. 42 → 43), backup `bkp_members2_2026-12-09_antes_dinamarca`; Gmail (e-mail enviado pela Isabela).
+- **Por quê:** pedido da Isabela ("enviado, faz o commit e o push"). Verificado contra os backups: só nós da Denmark (e os ancestrais calculados) mudaram na Projetos, nenhum nó removido; no CRM só a Denmark mudou. Alertas: e-mail e cargo vêm de diretório sem data; por decisão da Isabela o e-mail tem só um fato do candidato (o guia pede dois).
+
+---
+
+
 ## 2026-12-09 — Croatia: contato via Merit Casinos (Ivan Bojanović) e 1ª tentativa registrada
 
 - **O que mudou:** Croatia sem federação ativa com contato verificável (HPS de Dubrovnik e Croatian Poker Players Association de 2021, ambas sem e-mail ou telefone). Candidato: Ivan Bojanović (presidente da associação em 2021; LinkedIn o lista como Poker Event Manager no Grand Casino Lav, sem confirmação de que é a mesma pessoa). A Isabela enviou a 1ª tentativa a info@meritcasinos.com (Karina em cópia), pedindo encaminhar ao Ivan ou passar o contato. Dash: tags do país (empresa, pessoa, associação); "Pesquisar candidato", "Coletar os contatos", "Escrever e revisar o e-mail" e "Fazer a 1ª tentativa" finalizadas (09/12), com histórico; 2ª tentativa 16/12, 3ª 23/12, próxima opção 30/12 (histórico "Adiado"). CRM: empresa Merit Casinos (Grand Casino Lav), contato Ivan Bojanović (sem e-mail), interações int_wpf_hr01 (pesquisa) e int_wpf_hr02 (e-mail). Exceção do cassino não aplicada.

@@ -15,6 +15,11 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Denmark: aguardar resposta da Dansk Poker Forbund**
+  - *Contexto:* 1ª tentativa enviada em 09/12 a jesbondo@hotmail.com (Jens Christian Nielsen, Karina em cópia). Cadência: 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12 (Poker København, Knud Adelstorp, pokerkbh@outlook.dk, da rede danskpoker.dk; depois John Tøms Poker). Pendências: (1) confirmar se a DPF está ativa e se o Jens ainda é presidente (diretório sem data); (2) se o e-mail voltar, tentar o telefone +45 2791 5581; (3) a 2ª tentativa deve trazer um fato novo e verdadeiro; (4) o e-mail da 1ª tentativa teve só um fato do candidato, por decisão da Isabela.
+  - *Onde:* Gmail (thread); Dash › Projetos › 50 Federações › Europa › Denmark; CRM › Denmark.
+  - *Aberto em:* 09/12/2026
+
 - [ ] **Croatia: aguardar resposta do Merit Casinos (Ivan Bojanović)**
   - *Contexto:* 1ª tentativa enviada em 09/12 a info@meritcasinos.com (Karina em cópia), pedindo encaminhar ao Ivan Bojanović ou passar o contato dele. Cadência: 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12 (plano B: Diamond Palace Casino, Zagreb, info@casino-diamondpalace.com, pela exceção do cassino). Pendências: (1) confirmar se o Ivan ainda trabalha no Grand Casino Lav e se é o presidente da associação (LinkedIn não confirma); (2) confirmar o e-mail atual do Merit (o diretório marca o Grand Lav como fechado); (3) se a exceção do cassino for usada: segunda fonte legal (NN 72/2025, texto completo) e validação da Karina; (4) achar um segundo fato verificável do Diamond Palace antes de escrever a ele (Diamond Poker Series só aparece em fonte comercial); (5) HPS (Dubrovnik) segue sem contato.
   - *Onde:* Gmail (thread); Dash › Projetos › 50 Federações › Europa › Croatia; CRM › Croatia.
