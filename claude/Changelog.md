@@ -12,6 +12,20 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 09/12/2026 — Kyrgyzstan: resposta ao Valerii registrada e análise jurídica criada
+- Dash: criada a tarefa "Realizar a análise jurídica dos documentos" (Isabela, 09/12 a 16/12) e atualizada a próxima ação do país.
+- CRM: interação de 09/12 (resposta enviada; equipe legal vai analisar os 5 documentos).
+- Backups: bkp_projetos e bkp_members2 de 09/12 (antes_kg_analise). Nenhum outro nó alterado.
+
+---
+
+## 09/12/2026 — Painel "Funil das 50 Federações" atualizado e planilha criada
+- Painel (artefato, fora do repositório): dados atualizados com a Dash (feito / falta fazer), textos encurtados, sem categorias novas; título com a data.
+- Planilha criada com os dados do painel (abas Países, Plano, Atenção).
+- Dash e CRM não foram alterados nesta etapa.
+
+---
+
 ## 2026-12-09 — Macao: "Criar página no site" bloqueada
 
 - **O que mudou:** `pj-cl-f14-p41-s7` ("Criar página no site") bloqueada, junto com "Postar página no site" (já bloqueada), porque a federação de Macao não avançou. E-mail ao Lifas sobre a bandeira de Montenegro enviado pela Isabela (item do Próximos Passos atualizado).

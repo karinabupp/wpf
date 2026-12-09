@@ -15,6 +15,8 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Kyrgyzstan: realizar a análise jurídica dos 5 documentos (Isabela, até 16/12)** — resposta ao Valerii enviada em 09/12; depois da análise, responder a ele.
+
 - [ ] **Montenegro: aguardar o Lifas retirar a bandeira do site**
   - *Contexto:* e-mail enviado pela Isabela em 09/12 (Karina em cópia), pedindo para retirar a bandeira de Montenegro da lista de membros do site, porque ainda não é membro. Confirmar a retirada com o Lifas.
   - *Onde:* Gmail (thread); site worldpokerfederation.org (Member Nations).
