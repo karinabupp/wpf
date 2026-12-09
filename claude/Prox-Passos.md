@@ -15,9 +15,9 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
-- [ ] **Albania: decidir o candidato (pesquisa de 09/12 foi inconclusiva)**
-  - *Contexto:* só há registro de "Federata Shqipetare Pokerit" na página de member nations do IFMP (sem data, dirigentes ou contato; página antiga). Sem site, sem atividade recente, sem notícia de campeonato nacional. O poker ao vivo está em cassinos (Arena Casino Tirana, sede da Diamond Poker Series; Grand Casino Tirana; Royal Eagle). Jogos de azar proibidos em 2019 e cassinos liberados em 2020, segundo fontes secundárias; falta fonte legal primária. Decidir: continuar procurando a federação (Facebook, IFMP, registro de associações) ou aplicar a exceção de países só com poker em cassino (precisa de mais de uma fonte). Tarefas "Pesquisar candidato", "Coletar os contatos", "Escrever e revisar o e-mail" e "1ª tentativa" seguem abertas (prazo 07–08/12 já vencido).
-  - *Onde:* Dash › Projetos › 50 Federações › Europa › Albania; CRM › Albania.
+- [ ] **Albania: aguardar resposta do Arena Casino**
+  - *Contexto:* 1ª tentativa enviada em 09/12 a info@arena-casino.com (Karina em cópia), pedindo o contato de poker e torneios. Candidato escolhido pela exceção dos países só com poker em cassino. Cadência: 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12 (só se não houver avanço). Se indicarem uma pessoa, é a mesma opção: contatar o indicado e reiniciar as datas. Pendências: (1) achar pessoa que decide e e-mail direto; (2) plano B: Royal Eagle Casino e Diamond Poker Series (só telefones públicos); (3) seguir procurando a "Federata Shqipetare Pokerit".
+  - *Onde:* Gmail (thread); Dash › Projetos › 50 Federações › Europa › Albania; CRM › Albania.
   - *Aberto em:* 09/12/2026
 
 - [ ] **Montenegro: 2ª tentativa em 16/12 (e completar os contatos)**

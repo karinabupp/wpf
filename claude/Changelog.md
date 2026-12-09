@@ -12,6 +12,15 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 2026-12-09 — Albania: candidato definido pela exceção do cassino e 1ª tentativa registrada
+
+- **O que mudou:** Albania sem federação ativa nem organizador local independente. A Isabela aplicou a exceção dos países só com poker em cassino (Karina, 23/11) e escolheu o Arena Casino Tirana. Enviou a 1ª tentativa a info@arena-casino.com (Karina em cópia), pedindo a pessoa responsável por poker e torneios. Dash: "Pesquisar candidato", "Coletar os contatos", "Escrever e revisar o e-mail" e "Fazer a 1ª tentativa" finalizadas (09/12); tag de empresa Arena Casino Tirana; cadência com histórico "Adiado": 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12. CRM: empresa Arena Casino Tirana (tipo Outros, info@arena-casino.com), interação "Pesquisa" com o motivo da exceção e a fonte legal, e interação da 1ª tentativa; status segue Lead.
+- **Onde:** Supabase › `projetos` (rev. 13177 → 13178), backup `bkp_projetos_2026-12-09_antes_albania_arena`; `members2` (rev. 39 → 40), backup `bkp_members2_2026-12-09_antes_albania_arena`; Gmail (e-mail enviado pela Isabela).
+- **Ajuste (mesmo dia):** a pendência "confirmar com a Karina a base legal do poker fora de cassino" foi removida a pedido da Isabela, do Próximos Passos e do texto da interação `int_wpf_al01` no CRM (`members2` rev. 40 → 41, backup `bkp_members2_2026-12-09_antes_remover_pendencia_albania`).
+- **Por quê:** pedido da Isabela. Verificado contra os backups: só os 8 nós da Albania mudaram na Projetos (3120 nós); no CRM só a Albania mudou. Sem pessoa que decide identificada: info@ir.al (e-mail geral do Arena Center) não foi usado.
+
+---
+
 ## 2026-12-09 — Montenegro: 1ª tentativa enviada registrada na Dash e no CRM
 
 - **O que mudou:** Isabela enviou o e-mail da 1ª tentativa ao Crnogorski Poker Savez (Karina em cópia). "Escrever e revisar o e-mail" e "Fazer a 1ª tentativa" finalizadas (09/12), com histórico. Cadência reprogramada com histórico "Adiado": 2ª tentativa 16/12, 3ª tentativa 23/12, próxima opção 30/12. CRM: interação `int_wpf_me04` (1ª tentativa, com assunto e próximas datas).
