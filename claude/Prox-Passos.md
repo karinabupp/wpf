@@ -15,6 +15,8 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Slovakia: aguardar resposta do contato de poker indicado (e-mail enviado em 09/12; próxima checagem 16/12)** — se o contato não avançar, usar "Contato caiu" no painel (a próxima opção, s1-r7, segue em 23/12). Nome da pessoa ainda desconhecido.
+- [x] Slovakia: e-mail ao contato de poker enviado em 09/12 (Dash e CRM atualizados).
 - [ ] **Philippines: registrar o parceiro Metro Card Club e a Mylene Advincula no CRM** — só no painel por enquanto; gravar no CRM após autorização.
 - [ ] **Painel: Gmail automático** — grava no Dash/CRM 2ª/3ª tentativa enviada e resposta do candidato (1x por dia, com o Modo teste desligado). Acompanhar a primeira gravação real com a Isabela. Reunião, documentos recebidos e abertura ainda não são detectados por e-mail; só roda com o painel aberto.
 - [ ] **USA, UK e NZ: aguardar decisão do Leonardo** — sem data no painel (bloqueados). Ecuador e Panama: aguardar o Justin Crespo (mesmo contato) até 16/12; sem movimentação, abrir pesquisa de outro contato em cada país, de forma independente.
