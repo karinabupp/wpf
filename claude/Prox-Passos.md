@@ -15,7 +15,8 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
-- [ ] **Portugal: limpar o rascunho do Gmail antes de enviar** — remover o bloco do Mailtrack, conferir o anexo da carta e o trecho "ainda esta semana"; enviar pelo Gmail e registrar pelo painel.
+- [ ] **Portugal: rodar a simulação no painel e enviar a carta** — confirmar que o PDF do Drive é lido (simulação mostra o tamanho do anexo), confirmar que a página de Portugal no site sai esta semana (o e-mail diz "ainda esta semana") e então enviar. Depois, apagar o rascunho antigo do Gmail (r2157741318913477076).
+- [ ] **Membros: nome e contato das federações sem página no site** — Argentina, Canada, Chile, Puerto Rico, Cyprus, Poland, Romania, Uganda, Malaysia, Germany, India, Kazakhstan, Pakistan e Portugal. Levantar com a Isabela/Karina e gravar no CRM (seção países) para aparecer na gaveta. Bulgaria (Smart Poker Tour) e Ireland (Irish Poker Open) só têm o nome, informado pela Isabela; falta contato. Os dados do site foram copiados em 09/12 (não se atualizam sozinhos).
 - [ ] **Retirar o dashboard antigo** — após a Isabela validar o painel único (não apagar sem pedido). Planilha de países ainda usa as etapas antigas (alinhar às novas colunas, se ela quiser).
 - [ ] **Painel: ações ainda não incluídas** — mudar saúde (hoje só existe na tela), site atualizado, boas-vindas, documento recebido e reunião marcada.
 - [ ] **Painel de ação: testar com a Isabela e ligar o modo real** — conferir o modo teste, depois desligar a caixa e enviar o 1º e-mail de verdade (sugestão: Austria 2ª tentativa). Itens do painel sem rascunho ainda: Croatia, Greece, Ecuador, USA, Panama, UK e os 7 países a pesquisar; New Zealand precisa do e-mail da Lucy Waterreus e da liberação do Leonardo.
