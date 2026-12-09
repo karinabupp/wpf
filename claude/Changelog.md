@@ -12,6 +12,44 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 09/12/2026 — Painel único (funil + ações + membros + plano) e correções
+- **O que mudou:** o painel passou a ser um só, com abas Funil, Fazer agora, Membros e Plano (conteúdo do dashboard anterior). Cada país fica na coluna da próxima etapa (já enviou 2ª → coluna 3ª tentativa; nova coluna "Próxima opção"; Slovakia em "Em conversa"). Nomes dos países voltaram a aparecer nos cards (cor do texto do botão). Prévia do rascunho de Portugal agora mostra Assunto/Para/Cópia/texto, com avisos, e o botão só registra no Dash/CRM depois do envio pelo Gmail.
+- **Onde:** página publicada "Painel de ação · 50 Federações" (artefato). Nenhum arquivo do repositório nem dado do Dash/CRM alterado nesta etapa.
+- **Novas ações no painel (14:10):** em cada país, "Outras ações": candidato respondeu (cancela tentativas restantes e vai para Em conversa), trocar de candidato, reagendar a próxima ação e anotar no CRM. Testadas só em simulação (nada gravado).
+- **Ajustes (14:00):** barras do CRM lidas ao vivo do CRM (Membros = 45 + 3 Observer = 48); etapas e datas dos países em tentativa lidas ao vivo do Dash; Croatia e Greece em "Próxima opção" (achar outro contato, 16/12); datas propostas para países sem data (Netherlands, Vietnam, Portugal 10/12; Ecuador, USA, UK, New Zealand 16/12); aba Plano simplificada e gerada do funil (também na aba Plano da planilha).
+- **Planilha (13:40):** coluna Situação removida; etapas alinhadas às novas colunas (próxima etapa a fazer; numeração 1–9). Aba Membros do painel igual à do dashboard antigo (barras do CRM, saúde, filtros por região, cartões com eventos e torneio, não-membros).
+- **Por quê:** feedback da Isabela (13:10). Causa do e-mail "esquisito" de Portugal: a prévia exibia o JSON bruto do rascunho; além disso o rascunho de 03/12 traz resto do Mailtrack (`##mt_unsubscribe_link##`) que não é substituído se enviado por API.
+
+## 09/12/2026 — Painel de ação (envio de e-mail e registro pela página)
+- Nova página "Painel de ação · 50 Federações" (artifact ae776b2a…): funil por etapa, gaveta por país com rascunho editável, botão de enviar pelo Gmail (com confirmação e checagem do guia) e gravação no Dash e no CRM com backup. Começa em "modo teste" (não envia nem grava).
+- Conectores declarados: Gmail (send_message, get_draft) e Supabase (execute_sql). Aprovação da Isabela em 09/12 (envio direto com confirmação; gravação automática).
+- Rascunhos criados para 2ª/3ª tentativa (10 países), Slovakia, Netherlands, Vietnam, Lithuania, New Zealand (fontes citadas) e cobrança de documentos; Portugal usa o rascunho já no Gmail.
+- Simulação da gravação testada no banco (desfeita no fim); nenhum e-mail enviado nos testes.
+
+---
+
+## 09/12/2026 — Slovakia: resposta ao Banco Casino e países parados
+- Dash: criada a tarefa "Responder ao Banco Casino Bratislava" (Isabela, 16/12) em Slovakia. CRM: interação de 09/12 (resposta do Banco Casino e rascunho de resposta no Gmail).
+- Painel e planilha: Panama, Ecuador, Philippines e Singapore marcados como parados (vermelho); Slovakia com prazo 16/12; aba Atenção removida da planilha. Kyrgyzstan confirmado em "Análise e abertura".
+- Backups: bkp_projetos e bkp_members2 de 09/12 (antes_sk_resposta).
+
+---
+
+## 09/12/2026 — Lithuania (reunião), Montenegro (site) e etapas do painel
+- Dash: Lithuania com a cadência encerrada por resposta positiva (07/12) e reunião WPF & LSPF marcada para 10/12 (tarefas Buscar e contatar, Apresentar a WPF e Fazer reunião ajustadas). Montenegro: tarefa de retirar a bandeira do site finalizada.
+- CRM: interação de 07/12 em Lithuania (resposta e reunião); projeções de 3ª tentativa e próxima opção marcadas como canceladas.
+- Painel: etapas Reunião, Aguardando documentos e Análise e abertura; card "Atenção" removido; coluna Contato na planilha.
+- Backups: bkp_projetos e bkp_members2 de 09/12 (antes_lt_mne).
+
+---
+
+## 09/12/2026 — Painel e planilha: etapas detalhadas e textos simples
+- Painel: funil com 9 etapas (Pesquisa, 1ª, 2ª e 3ª tentativa, Em conversa, Abertura, Site, Boas-vindas, Membro), segundo as tarefas da Dash.
+- Planilha: abas Países, Plano e Atenção com poucas colunas e frases curtas.
+- Dash e CRM não foram alterados.
+
+---
+
 ## 09/12/2026 — Kyrgyzstan: resposta ao Valerii registrada e análise jurídica criada
 - Dash: criada a tarefa "Realizar a análise jurídica dos documentos" (Isabela, 09/12 a 16/12) e atualizada a próxima ação do país.
 - CRM: interação de 09/12 (resposta enviada; equipe legal vai analisar os 5 documentos).

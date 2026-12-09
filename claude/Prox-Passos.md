@@ -15,9 +15,19 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Portugal: limpar o rascunho do Gmail antes de enviar** — remover o bloco do Mailtrack, conferir o anexo da carta e o trecho "ainda esta semana"; enviar pelo Gmail e registrar pelo painel.
+- [ ] **Retirar o dashboard antigo** — após a Isabela validar o painel único (não apagar sem pedido). Planilha de países ainda usa as etapas antigas (alinhar às novas colunas, se ela quiser).
+- [ ] **Painel: ações ainda não incluídas** — mudar saúde (hoje só existe na tela), site atualizado, boas-vindas, documento recebido e reunião marcada.
+- [ ] **Painel de ação: testar com a Isabela e ligar o modo real** — conferir o modo teste, depois desligar a caixa e enviar o 1º e-mail de verdade (sugestão: Austria 2ª tentativa). Itens do painel sem rascunho ainda: Croatia, Greece, Ecuador, USA, Panama, UK e os 7 países a pesquisar; New Zealand precisa do e-mail da Lucy Waterreus e da liberação do Leonardo.
+
+- [ ] **Lithuania: reunião WPF & LSPF em 10/12 (Isabela)** — 21h30 na Lituânia, 16h30 em Brasília; depois da reunião, pedir os documentos. Cadência encerrada por resposta positiva (07/12).
+- [ ] **Slovakia: enviar a resposta ao Banco Casino Bratislava (Isabela, até 16/12)** — rascunho no Gmail (thread de 01/12); eles perguntaram em 09/12 o que precisamos para a promoção. Definir depois se passa para "Em conversa".
+- [ ] **Panama, Ecuador, Philippines e Singapore: destravar (parados)** — marcados em vermelho no painel e na planilha.
+- [ ] **Croatia e Greece: achar outro contato (Isabela)** — e-mail ao Ivan Bojanović (Merit Casinos) devolvido e e-mail ao Regency Casino Thessaloniki bloqueado em 09/12.
+
 - [ ] **Kyrgyzstan: realizar a análise jurídica dos 5 documentos (Isabela, até 16/12)** — resposta ao Valerii enviada em 09/12; depois da análise, responder a ele.
 
-- [ ] **Montenegro: aguardar o Lifas retirar a bandeira do site**
+- [x] **Montenegro: aguardar o Lifas retirar a bandeira do site** — concluído em 09/12: bandeira já retirada (informado pela Isabela)
   - *Contexto:* e-mail enviado pela Isabela em 09/12 (Karina em cópia), pedindo para retirar a bandeira de Montenegro da lista de membros do site, porque ainda não é membro. Confirmar a retirada com o Lifas.
   - *Onde:* Gmail (thread); site worldpokerfederation.org (Member Nations).
 - [ ] **Serbia, Slovakia e Slovenia: aguardar resposta e fazer a 3ª tentativa em 16/12**
@@ -76,7 +86,7 @@ reconstruir o raciocínio.
   - *Onde:* Dash › Projetos › 50 Federações › Europa, Ásia, Américas e África; CRM.
   - *Aberto em:* 03/12/2026
 
-- [ ] **Montenegro: remover do site e iniciar prospecção**
+- [x] **Montenegro: remover do site e iniciar prospecção** — site concluído em 09/12; 1ª tentativa já enviada (2ª em 16/12, item acima)
   - *Contexto:* Montenegro consta no site como membro, mas não é. Tarefa `s11` (Roberto Lifschitz remover da lista de membros do site) criada no país `pj-cl-f14-p74` (Europa, FEDS50). Prazos definidos em 03/12: pesquisa 04/12, tentativas 07, 14 e 21/12, próxima opção 28/12; tarefa do Lifas até 10/12.
   - *Onde:* Dash › Projetos › 50 Federações › Europa › Montenegro; site da WPF (Member Nations).
   - *Aberto em:* 03/12/2026
