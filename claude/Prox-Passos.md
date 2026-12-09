@@ -15,6 +15,10 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Serbia, Slovakia e Slovenia: enviar a 2ª tentativa (rascunhos prontos)**
+  - *Contexto:* rascunhos criados em 09/12 nas threads da 1ª tentativa (Serbia: Grand Casino Admiral, info@gcb.rs, porque o e-mail da PSS voltou; Slovakia: Banco Casino; Slovenia: Poker zveza Slovenije), Karina em cópia. Prazo original: 08/12. 3ª tentativa em 15/12 e troca de opção em 22/12 se não houver avanço.
+  - *Onde:* Gmail (rascunhos nas threads); Dash › Projetos › 50 Federações › Europa › Serbia, Slovakia e Slovenia (`-r3`).
+
 - [ ] **Latvia: aguardar resposta do Olympic Voodoo Casino**
   - *Contexto:* 1ª tentativa enviada em 09/12 a latvia@oc.eu (Karina em cópia), pedindo a pessoa responsável por poker e torneios. Cadência: 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12. Plano B: Royal Casino Spa & Hotel (só telefone, +371 67092299) e a LPF (sem canal); precisa achar e-mail com fonte para a troca.
   - *Onde:* Gmail (thread); Dash › Projetos › 50 Federações › Europa › Latvia (`pj-cl-f14-p78`); CRM › Latvia.
@@ -524,6 +528,7 @@ reconstruir o raciocínio.
   - *Aberto em:* 2026-11-30
 
 - [ ] **Portugal — Observer Member letter: enviar e acompanhar (30/11)** —
+  Atualização 09/12: a Karina já deu o ok para o envio; falta a Isabela enviar a carta.
   prazos montados a partir do envio em 01/12/2026 (fim dos 6 meses: 01/06/2027).
   Falta: (1) a Isabela adaptar a carta e escolher o destinatário (só
   info@pokerpt.com conhecido; rascunho no Gmail, sem envio); (2) se o envio

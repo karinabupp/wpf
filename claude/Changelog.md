@@ -12,6 +12,14 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 2026-12-09 — Ajustes de tarefas em atraso (Malaysia, Observer letter, reunião de projetos)
+
+- **O que mudou:** Malaysia: as três tarefas de cobrança dos papéis foram unificadas em "Cobrar os papéis da federação e perguntar se o secretário já os submeteu" (`pj-cl-f14-p42-s4-c4`, finalizada); "Cobrar novamente os papéis…" (`-c3`) e "Confirmar sobre envio de documentação" (`pj-mwz011n1p19s`) ficaram canceladas, sem apagar nada. "Aprovar com Karina envio de Obs Member letter" finalizada (ok da Karina; a carta ainda não foi enviada). "Definir a data da reunião de projetos" com prazo 08/12 → 06/01/2027, responsável mantida (Isabela).
+- **Onde:** Supabase › `projetos` (rev. 13184 → 13185), backup `bkp_projetos_2026-12-09_antes_ajustes_atrasos`.
+- **Por quê:** pedido da Isabela. Verificado contra o backup: nenhum nó removido; mudaram só as 5 tarefas e os pais calculados. Rascunhos da 2ª tentativa de Serbia, Slovakia e Slovenia criados no Gmail (nas threads da 1ª), sem envio.
+
+---
+
 ## 2026-12-09 — Latvia: candidato Olympic Voodoo Casino e 1ª tentativa
 
 - **O que mudou:** Latvia com candidato Olympic Voodoo Casino (latvia@oc.eu, e-mail do site do Olympic Casino, informado pela Isabela), pela exceção dos países só com poker em cassino. Projetos: r1, r5, r6 e 1ª tentativa finalizados em 09/12; 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12 (antes 21/12, 28/12 e 04/01). CRM: empresa e 2 interações (Pesquisa e 1ª tentativa). O campo `torneios` foi preservado.
