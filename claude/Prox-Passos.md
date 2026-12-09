@@ -15,6 +15,7 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **USA, UK e NZ: aguardar decisão do Leonardo** — sem data no painel (bloqueados). Ecuador e Panama: aguardar o Justin Crespo (mesmo contato) até 16/12; sem movimentação, abrir pesquisa de outro contato em cada país, de forma independente.
 - [ ] **Portugal: rodar a simulação no painel e enviar a carta** — confirmar que o PDF do Drive é lido (simulação mostra o tamanho do anexo), confirmar que a página de Portugal no site sai esta semana (o e-mail diz "ainda esta semana") e então enviar. Depois, apagar o rascunho antigo do Gmail (r2157741318913477076).
 - [ ] **Membros: nome e contato das federações sem página no site** — Argentina, Canada, Chile, Puerto Rico, Cyprus, Poland, Romania, Uganda, Malaysia, Germany, India, Kazakhstan, Pakistan e Portugal. Levantar com a Isabela/Karina e gravar no CRM (seção países) para aparecer na gaveta. Bulgaria (Smart Poker Tour) e Ireland (Irish Poker Open) só têm o nome, informado pela Isabela; falta contato. Os dados do site foram copiados em 09/12 (não se atualizam sozinhos).
 - [ ] **Retirar o dashboard antigo** — após a Isabela validar o painel único (não apagar sem pedido). Planilha de países ainda usa as etapas antigas (alinhar às novas colunas, se ela quiser).
