@@ -15,6 +15,11 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Croatia: aguardar resposta do Merit Casinos (Ivan Bojanović)**
+  - *Contexto:* 1ª tentativa enviada em 09/12 a info@meritcasinos.com (Karina em cópia), pedindo encaminhar ao Ivan Bojanović ou passar o contato dele. Cadência: 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12 (plano B: Diamond Palace Casino, Zagreb, info@casino-diamondpalace.com, pela exceção do cassino). Pendências: (1) confirmar se o Ivan ainda trabalha no Grand Casino Lav e se é o presidente da associação (LinkedIn não confirma); (2) confirmar o e-mail atual do Merit (o diretório marca o Grand Lav como fechado); (3) se a exceção do cassino for usada: segunda fonte legal (NN 72/2025, texto completo) e validação da Karina; (4) achar um segundo fato verificável do Diamond Palace antes de escrever a ele (Diamond Poker Series só aparece em fonte comercial); (5) HPS (Dubrovnik) segue sem contato.
+  - *Onde:* Gmail (thread); Dash › Projetos › 50 Federações › Europa › Croatia; CRM › Croatia.
+  - *Aberto em:* 09/12/2026
+
 - [ ] **Albania: aguardar resposta do Arena Casino**
   - *Contexto:* 1ª tentativa enviada em 09/12 a info@arena-casino.com (Karina em cópia), pedindo o contato de poker e torneios. Candidato escolhido pela exceção dos países só com poker em cassino. Cadência: 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12 (só se não houver avanço). Se indicarem uma pessoa, é a mesma opção: contatar o indicado e reiniciar as datas. Pendências: (1) achar pessoa que decide e e-mail direto; (2) plano B: Royal Eagle Casino e Diamond Poker Series (só telefones públicos); (3) seguir procurando a "Federata Shqipetare Pokerit".
   - *Onde:* Gmail (thread); Dash › Projetos › 50 Federações › Europa › Albania; CRM › Albania.

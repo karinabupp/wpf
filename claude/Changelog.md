@@ -12,6 +12,15 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 2026-12-09 — Croatia: contato via Merit Casinos (Ivan Bojanović) e 1ª tentativa registrada
+
+- **O que mudou:** Croatia sem federação ativa com contato verificável (HPS de Dubrovnik e Croatian Poker Players Association de 2021, ambas sem e-mail ou telefone). Candidato: Ivan Bojanović (presidente da associação em 2021; LinkedIn o lista como Poker Event Manager no Grand Casino Lav, sem confirmação de que é a mesma pessoa). A Isabela enviou a 1ª tentativa a info@meritcasinos.com (Karina em cópia), pedindo encaminhar ao Ivan ou passar o contato. Dash: tags do país (empresa, pessoa, associação); "Pesquisar candidato", "Coletar os contatos", "Escrever e revisar o e-mail" e "Fazer a 1ª tentativa" finalizadas (09/12), com histórico; 2ª tentativa 16/12, 3ª 23/12, próxima opção 30/12 (histórico "Adiado"). CRM: empresa Merit Casinos (Grand Casino Lav), contato Ivan Bojanović (sem e-mail), interações int_wpf_hr01 (pesquisa) e int_wpf_hr02 (e-mail). Exceção do cassino não aplicada.
+- **Onde:** Supabase › `projetos` (rev. 13178 → 13179), backup `bkp_projetos_2026-12-09_antes_croacia`; `members2` (rev. 41 → 42), backup `bkp_members2_2026-12-09_antes_croacia`; Gmail (e-mail enviado pela Isabela).
+- **Por quê:** pedido da Isabela. Verificado contra os backups: só os 8 nós da Croatia (`pj-cl-f14-p07` e `-s1-r1` a `-r7`) mudaram na Projetos, nenhum nó removido; no CRM só a Croatia mudou. Alertas: info@meritcasinos.com não foi confirmado como e-mail atual do grupo; o World Casino Directory marca o Merit Grand Lav como fechado.
+
+---
+
+
 ## 2026-12-09 — Albania: candidato definido pela exceção do cassino e 1ª tentativa registrada
 
 - **O que mudou:** Albania sem federação ativa nem organizador local independente. A Isabela aplicou a exceção dos países só com poker em cassino (Karina, 23/11) e escolheu o Arena Casino Tirana. Enviou a 1ª tentativa a info@arena-casino.com (Karina em cópia), pedindo a pessoa responsável por poker e torneios. Dash: "Pesquisar candidato", "Coletar os contatos", "Escrever e revisar o e-mail" e "Fazer a 1ª tentativa" finalizadas (09/12); tag de empresa Arena Casino Tirana; cadência com histórico "Adiado": 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12. CRM: empresa Arena Casino Tirana (tipo Outros, info@arena-casino.com), interação "Pesquisa" com o motivo da exceção e a fonte legal, e interação da 1ª tentativa; status segue Lead.
