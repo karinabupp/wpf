@@ -15,10 +15,9 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
-- [ ] **Montenegro: lifas retirar a bandeira do site (rascunho pronto)**
-  - *Contexto:* rascunho de e-mail ao Lifas (Karina em cópia) criado em 09/12, pedindo para retirar a bandeira de Montenegro da lista de membros do site, porque ainda não é membro. A Isabela envia.
-  - *Onde:* Gmail (rascunho); site worldpokerfederation.org (Member Nations).
-
+- [ ] **Montenegro: aguardar o Lifas retirar a bandeira do site**
+  - *Contexto:* e-mail enviado pela Isabela em 09/12 (Karina em cópia), pedindo para retirar a bandeira de Montenegro da lista de membros do site, porque ainda não é membro. Confirmar a retirada com o Lifas.
+  - *Onde:* Gmail (thread); site worldpokerfederation.org (Member Nations).
 - [ ] **Serbia, Slovakia e Slovenia: aguardar resposta e fazer a 3ª tentativa em 16/12**
   - *Contexto:* 2ª tentativa enviada em 09/12 (1 dia depois do prazo), nas threads da 1ª (Serbia: Grand Casino Admiral, info@gcb.rs, porque o e-mail da PSS voltou; Slovakia: Banco Casino; Slovenia: Poker zveza Slovenije), Karina em cópia. Pela regra do atraso, 3ª em 16/12 e troca de opção em 23/12 se não houver avanço.
   - *Onde:* Gmail (threads); Dash › Projetos › 50 Federações › Europa › Serbia, Slovakia e Slovenia; CRM.

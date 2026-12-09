@@ -12,6 +12,14 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 2026-12-09 — Macao: "Criar página no site" bloqueada
+
+- **O que mudou:** `pj-cl-f14-p41-s7` ("Criar página no site") bloqueada, junto com "Postar página no site" (já bloqueada), porque a federação de Macao não avançou. E-mail ao Lifas sobre a bandeira de Montenegro enviado pela Isabela (item do Próximos Passos atualizado).
+- **Onde:** Supabase › `projetos` (rev. 13187 → 13188), backup `bkp_projetos_2026-12-09_antes_macao_s7`.
+- **Por quê:** pedido da Isabela. Verificado contra o backup: só essa tarefa e os pais calculados mudaram, nenhum nó removido.
+
+---
+
 ## 2026-12-09 — 2ª tentativa de Serbia, Slovakia e Slovenia; Macao bloqueada; regra do atraso
 
 - **O que mudou:** Serbia, Slovakia e Slovenia: 2ª tentativa enviada em 09/12 (1 dia depois do prazo) e finalizada; pela regra nova, a 3ª tentativa foi para 16/12 (antes 15/12) e a próxima opção para 23/12 (antes 22/12). CRM: uma interação de 2ª tentativa em cada país. Macao: "Postar página no site" (`pj-cl-f14-p41-s8`) bloqueada, porque a federação não avançou. Guia: nova regra "tentativa atrasada desloca as seguintes".
