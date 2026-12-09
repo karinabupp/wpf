@@ -15,6 +15,10 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Latvia: aguardar resposta do Olympic Voodoo Casino**
+  - *Contexto:* 1ª tentativa enviada em 09/12 a latvia@oc.eu (Karina em cópia), pedindo a pessoa responsável por poker e torneios. Cadência: 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12. Plano B: Royal Casino Spa & Hotel (só telefone, +371 67092299) e a LPF (sem canal); precisa achar e-mail com fonte para a troca.
+  - *Onde:* Gmail (thread); Dash › Projetos › 50 Federações › Europa › Latvia (`pj-cl-f14-p78`); CRM › Latvia.
+
 - [ ] **Hungary: aguardar resposta da MPSz**
   - *Contexto:* 1ª tentativa enviada em 09/12 a pokerszovetseg@gmail.com (Karina em cópia). Cadência: 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12. E-mail de página antiga, pode estar desatualizado. Plano B: BPoker Club (sem contato achado) e pista do CRM, Mirage Poker (miragepoker.eu), ainda não pesquisada.
   - *Onde:* Gmail (thread); Dash › Projetos › 50 Federações › Europa › Hungary (`pj-cl-f14-p77`); CRM › Hungary.

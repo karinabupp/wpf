@@ -12,6 +12,14 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 2026-12-09 — Latvia: candidato Olympic Voodoo Casino e 1ª tentativa
+
+- **O que mudou:** Latvia com candidato Olympic Voodoo Casino (latvia@oc.eu, e-mail do site do Olympic Casino, informado pela Isabela), pela exceção dos países só com poker em cassino. Projetos: r1, r5, r6 e 1ª tentativa finalizados em 09/12; 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12 (antes 21/12, 28/12 e 04/01). CRM: empresa e 2 interações (Pesquisa e 1ª tentativa). O campo `torneios` foi preservado.
+- **Onde:** Supabase › `projetos` (rev. 13183 → 13184), backup `bkp_projetos_2026-12-09_antes_letonia`; `members2` (rev. 45 → 46), backup `bkp_members2_2026-12-09_antes_letonia`; Gmail (e-mail enviado pela Isabela).
+- **Por quê:** pedido da Isabela. Verificado contra os backups: só a Latvia mudou (mais os pais calculados), nenhum nó removido; no CRM só a Latvia. Alertas: base legal da exceção é dedutiva (nenhuma fonte diz literalmente que poker fora de cassino é proibido); o e-mail é uma caixa geral da Olympic; a LPF está sem canal.
+
+---
+
 ## 2026-12-09 — Hungary: candidato MPSz e 1ª tentativa
 
 - **O que mudou:** Hungary com candidato Magyar Póker Szövetség (MPSz, Gergely Tatár, presidente, pokerszovetseg@gmail.com). Projetos: r1, r5, r6 e 1ª tentativa finalizados em 09/12; 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12 (antes 17/12, 24/12 e 31/12). CRM: empresa, contato e 2 interações (Pesquisa e 1ª tentativa). O campo `torneios` (Mirage Poker) foi preservado.
