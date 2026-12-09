@@ -225,6 +225,12 @@ não é fechar.
 | +21 | Contatar a próxima opção — **só se não houve avanço**; o Carinha avisa se a tarefa ainda estiver aberta |
 
 - Fim de semana ou feriado → próximo dia útil.
+- **Tentativa atrasada desloca as seguintes (Isabela, 09/12/2026):** se uma
+  tentativa sair depois do prazo, a próxima tentativa e a "próxima opção"
+  são empurradas pelo mesmo número de dias, para manter o intervalo entre
+  elas. Ex.: 2ª tentativa enviada 1 dia depois do prazo → 3ª e próxima opção
+  também +1 dia. Ao registrar o envio, ajustar as datas na Dash, no CRM e no
+  Próximos Passos. Vale para todos os países.
 - 2ª e 3ª tentativas: 2–4 linhas, na mesma thread, cada uma com **um
   elemento novo e verdadeiro** (não só "just following up"), mesma regra de
   não prometer, Karina em cópia.

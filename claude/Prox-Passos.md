@@ -15,10 +15,13 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
-- [ ] **Serbia, Slovakia e Slovenia: enviar a 2ª tentativa (rascunhos prontos)**
-  - *Contexto:* rascunhos criados em 09/12 nas threads da 1ª tentativa (Serbia: Grand Casino Admiral, info@gcb.rs, porque o e-mail da PSS voltou; Slovakia: Banco Casino; Slovenia: Poker zveza Slovenije), Karina em cópia. Prazo original: 08/12. 3ª tentativa em 15/12 e troca de opção em 22/12 se não houver avanço.
-  - *Onde:* Gmail (rascunhos nas threads); Dash › Projetos › 50 Federações › Europa › Serbia, Slovakia e Slovenia (`-r3`).
+- [ ] **Montenegro: lifas retirar a bandeira do site (rascunho pronto)**
+  - *Contexto:* rascunho de e-mail ao Lifas (Karina em cópia) criado em 09/12, pedindo para retirar a bandeira de Montenegro da lista de membros do site, porque ainda não é membro. A Isabela envia.
+  - *Onde:* Gmail (rascunho); site worldpokerfederation.org (Member Nations).
 
+- [ ] **Serbia, Slovakia e Slovenia: aguardar resposta e fazer a 3ª tentativa em 16/12**
+  - *Contexto:* 2ª tentativa enviada em 09/12 (1 dia depois do prazo), nas threads da 1ª (Serbia: Grand Casino Admiral, info@gcb.rs, porque o e-mail da PSS voltou; Slovakia: Banco Casino; Slovenia: Poker zveza Slovenije), Karina em cópia. Pela regra do atraso, 3ª em 16/12 e troca de opção em 23/12 se não houver avanço.
+  - *Onde:* Gmail (threads); Dash › Projetos › 50 Federações › Europa › Serbia, Slovakia e Slovenia; CRM.
 - [ ] **Latvia: aguardar resposta do Olympic Voodoo Casino**
   - *Contexto:* 1ª tentativa enviada em 09/12 a latvia@oc.eu (Karina em cópia), pedindo a pessoa responsável por poker e torneios. Cadência: 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12. Plano B: Royal Casino Spa & Hotel (só telefone, +371 67092299) e a LPF (sem canal); precisa achar e-mail com fonte para a troca.
   - *Onde:* Gmail (thread); Dash › Projetos › 50 Federações › Europa › Latvia (`pj-cl-f14-p78`); CRM › Latvia.

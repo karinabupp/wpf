@@ -12,6 +12,14 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 2026-12-09 — 2ª tentativa de Serbia, Slovakia e Slovenia; Macao bloqueada; regra do atraso
+
+- **O que mudou:** Serbia, Slovakia e Slovenia: 2ª tentativa enviada em 09/12 (1 dia depois do prazo) e finalizada; pela regra nova, a 3ª tentativa foi para 16/12 (antes 15/12) e a próxima opção para 23/12 (antes 22/12). CRM: uma interação de 2ª tentativa em cada país. Macao: "Postar página no site" (`pj-cl-f14-p41-s8`) bloqueada, porque a federação não avançou. Guia: nova regra "tentativa atrasada desloca as seguintes".
+- **Onde:** Supabase › `projetos` (rev. 13185 → 13187), backups `bkp_projetos_2026-12-09_antes_macao_bloqueio` e `bkp_projetos_2026-12-09_antes_2tent_rs_sk_si`; `members2` (rev. 46 → 47), backup `bkp_members2_2026-12-09_antes_2tent_rs_sk_si`; `worker/instrucoes/prospeccao-federacoes.md`.
+- **Por quê:** pedido da Isabela. Verificado contra os backups: só os nós de Serbia, Slovakia, Slovenia e Macao mudaram (mais os pais calculados), nenhum nó removido; no CRM só os 3 países. Rascunho de e-mail ao Lifas (retirar a bandeira de Montenegro do site) criado no Gmail, sem envio.
+
+---
+
 ## 2026-12-09 — Ajustes de tarefas em atraso (Malaysia, Observer letter, reunião de projetos)
 
 - **O que mudou:** Malaysia: as três tarefas de cobrança dos papéis foram unificadas em "Cobrar os papéis da federação e perguntar se o secretário já os submeteu" (`pj-cl-f14-p42-s4-c4`, finalizada); "Cobrar novamente os papéis…" (`-c3`) e "Confirmar sobre envio de documentação" (`pj-mwz011n1p19s`) ficaram canceladas, sem apagar nada. "Aprovar com Karina envio de Obs Member letter" finalizada (ok da Karina; a carta ainda não foi enviada). "Definir a data da reunião de projetos" com prazo 08/12 → 06/01/2027, responsável mantida (Isabela).
