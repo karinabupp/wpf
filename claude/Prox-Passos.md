@@ -15,6 +15,7 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Pesquisa de candidato (Moldova 14/12, Russia 15/12, Algeria 16/12, Senegal e Guatemala 21/12, China 22/12, Andorra 28/12)** — pedir à Claude aqui no chat; registrar o resultado no Dash/CRM (com autorização) para o painel atualizar sozinho.
 - [ ] **Slovakia: aguardar resposta do contato de poker indicado (e-mail enviado em 09/12; próxima checagem 16/12)** — se o contato não avançar, usar "Contato caiu" no painel (a próxima opção, s1-r7, segue em 23/12). Nome da pessoa ainda desconhecido.
 - [x] Slovakia: e-mail ao contato de poker enviado em 09/12 (Dash e CRM atualizados).
 - [ ] **Philippines: registrar o parceiro Metro Card Club e a Mylene Advincula no CRM** — só no painel por enquanto; gravar no CRM após autorização.
