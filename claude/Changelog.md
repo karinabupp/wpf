@@ -12,6 +12,15 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 2026-12-09 — Greece: candidato Regency Casino Thessaloniki e 1ª tentativa; New Zealand bloqueada
+
+- **O que mudou:** Greece sem federação ativa com contato verificável (a Greek Poker Federation só aparece em listas antigas da IFMP e da IFP). A Isabela aplicou a exceção dos países só com poker em cassino e enviou a 1ª tentativa ao Regency Casino Thessaloniki (marketing@rct.regency.gr e guestservices@rct.regency.gr, Karina em cópia), no modelo dos cassinos (o e-mail da Áustria), pedindo a pessoa responsável por poker e torneios. Dash: tag da empresa; "Pesquisar candidato", "Coletar os contatos", "Escrever e revisar o e-mail" e "Fazer a 1ª tentativa" finalizadas (09/12), com histórico; datas da 2ª (16/12), 3ª (23/12) e próxima opção (30/12) já estavam assim e não foram alteradas. CRM: empresa Regency Casino Thessaloniki e interações int_wpf_gr01 (pesquisa, com a exceção e as fontes) e int_wpf_gr02 (e-mail). New Zealand: "Pesquisar candidato", "Coletar os contatos" e "Escrever e revisar o e-mail" ficaram Bloqueadas (mesmo padrão do United Kingdom), com histórico: aguardando a decisão do Leonardo sobre seguir com o Tony Hachem ou seguir em frente.
+- **Onde:** Supabase › `projetos` (rev. 13180 → 13181), backup `bkp_projetos_2026-12-09_antes_grecia_nz`; `members2` (rev. 43 → 44), backup `bkp_members2_2026-12-09_antes_grecia`; Gmail (e-mail enviado pela Isabela).
+- **Por quê:** pedido da Isabela. Verificado contra os backups: só nós da Greece e da New Zealand (mais os pais calculados) mudaram na Projetos, nenhum nó removido; no CRM só a Greece mudou. Alertas: a base legal da exceção é uma fonte comercial (SoMuchPoker) e dois relatos de fiscalização (ERT, Naftemporiki), sem o artigo da lei, e a Karina ainda precisa validar; o e-mail passa de 150 palavras (modelo da Áustria); o e-mail de marketing vem de fontes de terceiros (Hendon Mob e Global Poker Index).
+
+---
+
+
 ## 2026-12-09 — Denmark: candidato definido (Dansk Poker Forbund) e 1ª tentativa registrada
 
 - **O que mudou:** a Isabela escolheu a Dansk Poker Forbund (DPF), presidente Jens Christian Nielsen, e enviou a 1ª tentativa a jesbondo@hotmail.com (Karina em cópia). Dash: tags do país (pessoa e associação); "Pesquisar candidato", "Coletar os contatos", "Escrever e revisar o e-mail" e "Fazer a 1ª tentativa" finalizadas (09/12), com histórico; 2ª tentativa 16/12, 3ª 23/12, próxima opção 30/12 (histórico "Adiado"). CRM: DPF (e-mail e telefone), contato Jens Christian Nielsen, interações int_wpf_dk01 (pesquisa) e int_wpf_dk02 (e-mail). Exceção do cassino não necessária (pôquer permitido mediante licença).

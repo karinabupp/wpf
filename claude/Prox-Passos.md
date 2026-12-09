@@ -15,6 +15,16 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Greece: aguardar resposta do Regency Casino Thessaloniki**
+  - *Contexto:* 1ª tentativa enviada em 09/12 a marketing@rct.regency.gr e guestservices@rct.regency.gr (Karina em cópia), pedindo a pessoa responsável por poker e torneios. Cadência: 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12 (Regency Casino Mont Parnes, em Atenas, ou a Novibet, parceira do Greek Poker Odyssea). Pendências: (1) a Karina validar a exceção do cassino; a base legal é uma fonte comercial (SoMuchPoker) e dois relatos de fiscalização (ERT e Naftemporiki), sem o artigo da lei; (2) conferir no site da WPF os fatos do modelo dos cassinos; (3) o e-mail passa de 150 palavras por causa do bloco das três formas de trabalhar juntos; (4) a Greek Poker Federation segue sem contato; (5) a 2ª tentativa deve trazer um fato novo e verdadeiro.
+  - *Onde:* Gmail (thread); Dash › Projetos › 50 Federações › Europa › Greece (`pj-cl-f14-p76`); CRM › Greece.
+  - *Aberto em:* 09/12/2026
+
+- [ ] **New Zealand: aguardar a decisão do Leonardo (Tony Hachem)**
+  - *Contexto:* país em stand-by porque aguardamos a decisão do Leonardo sobre seguir com o Tony Hachem ou seguir em frente. Informado pela Isabela em 09/12. No Dash, "Pesquisar candidato", "Coletar os contatos" e "Escrever e revisar o e-mail" ficaram Bloqueadas (mesmo padrão do United Kingdom); as tentativas seguem como estavam (2ª em 10/12, 3ª em 17/12, próxima opção em 24/12) e precisam ser revistas quando o bloqueio cair.
+  - *Onde:* Dash › Projetos › 50 Federações › Oceania › New Zealand (`pj-cl-f14-p73`); CRM › New Zealand.
+  - *Aberto em:* 09/12/2026
+
 - [ ] **Denmark: aguardar resposta da Dansk Poker Forbund**
   - *Contexto:* 1ª tentativa enviada em 09/12 a jesbondo@hotmail.com (Jens Christian Nielsen, Karina em cópia). Cadência: 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12 (Poker København, Knud Adelstorp, pokerkbh@outlook.dk, da rede danskpoker.dk; depois John Tøms Poker). Pendências: (1) confirmar se a DPF está ativa e se o Jens ainda é presidente (diretório sem data); (2) se o e-mail voltar, tentar o telefone +45 2791 5581; (3) a 2ª tentativa deve trazer um fato novo e verdadeiro; (4) o e-mail da 1ª tentativa teve só um fato do candidato, por decisão da Isabela.
   - *Onde:* Gmail (thread); Dash › Projetos › 50 Federações › Europa › Denmark; CRM › Denmark.
