@@ -12,6 +12,22 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 2026-12-09 — Hungary: candidato MPSz e 1ª tentativa
+
+- **O que mudou:** Hungary com candidato Magyar Póker Szövetség (MPSz, Gergely Tatár, presidente, pokerszovetseg@gmail.com). Projetos: r1, r5, r6 e 1ª tentativa finalizados em 09/12; 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12 (antes 17/12, 24/12 e 31/12). CRM: empresa, contato e 2 interações (Pesquisa e 1ª tentativa). O campo `torneios` (Mirage Poker) foi preservado.
+- **Onde:** Supabase › `projetos` (rev. 13181 → 13183), backups `bkp_projetos_2026-12-09_antes_hungria` e `bkp_projetos_2026-12-09_hungria_tag`; `members2` (rev. 44 → 45), backup `bkp_members2_2026-12-09_antes_hungria`; Gmail (e-mail enviado pela Isabela).
+- **Por quê:** pedido da Isabela. Verificado contra os backups: só a Hungary mudou (mais os pais calculados), nenhum nó removido; no CRM só a Hungary. Alerta: o e-mail vem de página antiga (sem atividade confirmada depois de 2021). Exceção dos cassinos não se aplica (a lei permite pôquer fora de cassino).
+
+---
+
+## 2026-12-09 — Guia de prospecção: modelo de e-mail para cassinos
+
+- **O que mudou:** novo subitem "Modelo de e-mail para cassinos" na seção "Exceção: países só com poker em cassino", baseado no e-mail enviado à Áustria (03/12): apresentação da WPF, 3 formas de trabalhar juntos e pergunta única sobre quem responde por poker/torneios.
+- **Onde:** `worker/instrucoes/prospeccao-federacoes.md`.
+- **Por quê:** pedido da Isabela ("usa esse modelo para casinos e considera isso pros próximos"). Nada removido; só acréscimo. Pendente: conferir no site as frases sobre a WPF (50+ federações, IMSA) e validação da Karina.
+
+---
+
 ## 2026-12-09 — Greece: candidato Regency Casino Thessaloniki e 1ª tentativa; New Zealand bloqueada
 
 - **O que mudou:** Greece sem federação ativa com contato verificável (a Greek Poker Federation só aparece em listas antigas da IFMP e da IFP). A Isabela aplicou a exceção dos países só com poker em cassino e enviou a 1ª tentativa ao Regency Casino Thessaloniki (marketing@rct.regency.gr e guestservices@rct.regency.gr, Karina em cópia), no modelo dos cassinos (o e-mail da Áustria), pedindo a pessoa responsável por poker e torneios. Dash: tag da empresa; "Pesquisar candidato", "Coletar os contatos", "Escrever e revisar o e-mail" e "Fazer a 1ª tentativa" finalizadas (09/12), com histórico; datas da 2ª (16/12), 3ª (23/12) e próxima opção (30/12) já estavam assim e não foram alteradas. CRM: empresa Regency Casino Thessaloniki e interações int_wpf_gr01 (pesquisa, com a exceção e as fontes) e int_wpf_gr02 (e-mail). New Zealand: "Pesquisar candidato", "Coletar os contatos" e "Escrever e revisar o e-mail" ficaram Bloqueadas (mesmo padrão do United Kingdom), com histórico: aguardando a decisão do Leonardo sobre seguir com o Tony Hachem ou seguir em frente.

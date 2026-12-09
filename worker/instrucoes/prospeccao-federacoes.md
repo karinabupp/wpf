@@ -104,6 +104,29 @@ citada (de preferência mais de uma; avisar a Isabela se houver só uma).
 - Registrar no CRM do país o motivo da exceção (Interação "Pesquisa").
 - 1º caso: Morocco.
 
+### Modelo de e-mail para cassinos (Isabela, 09/12/2026)
+
+Base: e-mail enviado à Áustria (03/12/2026). Usar em todo candidato que seja
+cassino, adaptando os fatos ao candidato. Continuam valendo as regras do
+Passo 4 (2+ fatos específicos com fonte, sem promessas, Karina em cópia,
+pergunta única no fim, não citar a IFMP). Pode passar um pouco de ~150
+palavras; manter enxuto.
+
+- **Abertura:** cumprimento breve + 1 frase ligando ao que eles fazem
+  (fatos específicos do cassino: torneios, parcerias, datas, com fonte).
+- **Quem somos (usar tal qual, conferindo no site no dia):** "the World Poker
+  Federation (WPF) brings together more than 50 national federations. We are
+  part of IMSA, the International Mind Sports Association, and we work to
+  develop poker as a structured mind sport, with national championships,
+  international events and a growing community of players."
+- **"For [country], we see a few ways to work together:"** 3 itens:
+  1. Promotion of [country] poker tournaments and news through the WPF channels.
+  2. Recognition of a [country] national poker championship within the WPF network.
+  3. The possibility of taking part in WPF events, such as the WPF Ladies Weekend,
+     according to each event's own conditions.
+- **Pergunta única no fim:** quem é o responsável pelo poker/torneios no
+  cassino (ou pedir que encaminhem à pessoa certa).
+
 ## Passo 2 — Escolher o candidato (ranking + o porquê)
 
 Montar um ranking de **até 3 candidatos**, cada um com nota nos critérios
