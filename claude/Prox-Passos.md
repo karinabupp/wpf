@@ -16,7 +16,7 @@ reconstruir o raciocínio.
 ## Em aberto
 
 - [ ] **Montenegro: enviar a 1ª tentativa e completar os contatos**
-  - *Contexto:* rascunho no Gmail para o Crnogorski Poker Savez (Zoran Ivanović e Aleksandar Sekulović). Falta revisar e enviar (prazo 07/12 já passou). Se não responderem, a 2ª tentativa segue a cadência e a próxima opção é o telefone do Savez ou o Poker Room Zlatica. Montenegro já está no CRM como Lead, com a empresa e os contatos cadastrados em 08/12. Faltam cargos, e-mails e telefones dos dois contatos.
+  - *Contexto:* rascunho refeito em 09/12 (passa no checklist do guia, Karina em cc) para o Crnogorski Poker Savez (Zoran Ivanović e Aleksandar Sekulović). Falta revisar e enviar (prazo 07/12 já passou). Atenção: não achei atividade recente do Savez (fontes de 2013, IFMP) nem a fonte do e-mail crnogorskipokersavez@gmail.com; confirmar antes de enviar. A tarefa "Escrever e revisar o e-mail" segue aberta até a Isabela aprovar o texto. Se não responderem, a 2ª tentativa segue a cadência e a próxima opção é o telefone do Savez ou o Poker Room Zlatica. Montenegro já está no CRM como Lead, com a empresa e os contatos cadastrados em 08/12. Faltam cargos, e-mails e telefones dos dois contatos.
   - *Onde:* Gmail (rascunho); Dash › Projetos › 50 Federações › Europa › Montenegro; CRM › Montenegro.
   - *Aberto em:* 08/12/2026
 

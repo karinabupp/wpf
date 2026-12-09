@@ -12,6 +12,14 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 2026-12-09 — Montenegro: e-mail da 1ª tentativa refeito conforme o guia
+
+- **O que mudou:** o primeiro rascunho (08/12) reprovava no checklist do guia de prospecção (genérico, sem fatos do candidato, mais de 150 palavras, várias perguntas, sem Karina em cópia, afirmações sobre a WPF não conferidas). Foi apagado e substituído por um rascunho novo no Gmail: ~100 palavras, Karina em cópia, assunto específico, 2 fatos do Savez com fonte (página de member nations do IFMP: formado em agosto de 2013; Zoran Ivanović presidente e Aleksandar Sekulović CEO; meta de tornar o poker "number one" como esporte em Montenegro), 1 frase sobre a WPF tirada do site (worldpokerfederation.org/ru/?p=26503) e uma pergunta simples. Não enviado.
+- **Onde:** Gmail (rascunho). Nada alterado no Supabase.
+- **Por quê:** pedido da Isabela de conferir o e-mail contra as regras. Alerta: os fatos do Savez vêm de página do IFMP de 2013; atividade recente não confirmada.
+
+---
+
 ## 2026-12-08 — Montenegro: candidato cadastrado e projeto "10 Grupos Fem Membros" excluído
 
 - **O que mudou:** Montenegro: tags da tarefa do país com a empresa Crnogorski Poker Savez e as pessoas Zoran Ivanović e Aleksandar Sekulović; "Pesquisar candidato" e "Coletar os contatos" finalizadas (08/12) com histórico. Rascunho do e-mail da 1ª tentativa criado no Gmail para crnogorskipokersavez@gmail.com (não enviado). Próxima opção registrada: telefone do Savez ou Poker Room Zlatica.
