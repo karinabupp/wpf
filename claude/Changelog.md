@@ -12,6 +12,14 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 2026-12-09 — Montenegro: 1ª tentativa enviada registrada na Dash e no CRM
+
+- **O que mudou:** Isabela enviou o e-mail da 1ª tentativa ao Crnogorski Poker Savez (Karina em cópia). "Escrever e revisar o e-mail" e "Fazer a 1ª tentativa" finalizadas (09/12), com histórico. Cadência reprogramada com histórico "Adiado": 2ª tentativa 16/12, 3ª tentativa 23/12, próxima opção 30/12. CRM: interação `int_wpf_me04` (1ª tentativa, com assunto e próximas datas).
+- **Onde:** Supabase › `projetos` (rev. 13176 → 13177), backup `bkp_projetos_2026-12-09_antes_1a_tentativa_montenegro`; `members2` (rev. 38 → 39), backup `bkp_members2_2026-12-09_antes_1a_tentativa_montenegro`.
+- **Por quê:** pedido da Isabela. Verificado contra os backups: só os 5 nós do Montenegro (`-s1-r2`, `-r3`, `-r4`, `-r6`, `-r7`) mudaram; contagem de nós igual (3120).
+
+---
+
 ## 2026-12-09 — Montenegro: e-mail da 1ª tentativa refeito conforme o guia
 
 - **O que mudou:** o primeiro rascunho (08/12) reprovava no checklist do guia de prospecção (genérico, sem fatos do candidato, mais de 150 palavras, várias perguntas, sem Karina em cópia, afirmações sobre a WPF não conferidas). Foi apagado e substituído por um rascunho novo no Gmail: ~100 palavras, Karina em cópia, assunto específico, 2 fatos do Savez (fonte: página de member nations do IFMP, que não é citada no texto por pedido da Isabela em 09/12: formado em agosto de 2013; Zoran Ivanović presidente e Aleksandar Sekulović CEO; meta de tornar o poker "number one" como esporte em Montenegro), 1 frase sobre a WPF tirada do site (worldpokerfederation.org/ru/?p=26503) e uma pergunta simples. Não enviado.

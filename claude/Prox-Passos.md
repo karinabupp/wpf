@@ -15,9 +15,14 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
-- [ ] **Montenegro: enviar a 1ª tentativa e completar os contatos**
-  - *Contexto:* rascunho refeito em 09/12 (passa no checklist do guia, Karina em cc) para o Crnogorski Poker Savez (Zoran Ivanović e Aleksandar Sekulović). Falta revisar e enviar (prazo 07/12 já passou). Atenção: não achei atividade recente do Savez (fontes de 2013, IFMP) nem a fonte do e-mail crnogorskipokersavez@gmail.com; confirmar antes de enviar. A tarefa "Escrever e revisar o e-mail" segue aberta até a Isabela aprovar o texto. Se não responderem, a 2ª tentativa segue a cadência e a próxima opção é o telefone do Savez ou o Poker Room Zlatica. Montenegro já está no CRM como Lead, com a empresa e os contatos cadastrados em 08/12. Faltam cargos, e-mails e telefones dos dois contatos.
-  - *Onde:* Gmail (rascunho); Dash › Projetos › 50 Federações › Europa › Montenegro; CRM › Montenegro.
+- [ ] **Albania: decidir o candidato (pesquisa de 09/12 foi inconclusiva)**
+  - *Contexto:* só há registro de "Federata Shqipetare Pokerit" na página de member nations do IFMP (sem data, dirigentes ou contato; página antiga). Sem site, sem atividade recente, sem notícia de campeonato nacional. O poker ao vivo está em cassinos (Arena Casino Tirana, sede da Diamond Poker Series; Grand Casino Tirana; Royal Eagle). Jogos de azar proibidos em 2019 e cassinos liberados em 2020, segundo fontes secundárias; falta fonte legal primária. Decidir: continuar procurando a federação (Facebook, IFMP, registro de associações) ou aplicar a exceção de países só com poker em cassino (precisa de mais de uma fonte). Tarefas "Pesquisar candidato", "Coletar os contatos", "Escrever e revisar o e-mail" e "1ª tentativa" seguem abertas (prazo 07–08/12 já vencido).
+  - *Onde:* Dash › Projetos › 50 Federações › Europa › Albania; CRM › Albania.
+  - *Aberto em:* 09/12/2026
+
+- [ ] **Montenegro: 2ª tentativa em 16/12 (e completar os contatos)**
+  - *Contexto:* 1ª tentativa enviada em 09/12 ao Crnogorski Poker Savez (Zoran Ivanović e Aleksandar Sekulović), Karina em cópia. Cadência: 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12 (só se não houver avanço; alternativas: telefone do Savez ou Poker Room Zlatica). 2ª tentativa: 2–4 linhas na mesma thread, com um elemento novo e verdadeiro, Karina em cópia. Alertas: fatos do Savez vêm de página do IFMP de 2013 (atividade recente não confirmada) e a fonte do e-mail do Savez não foi confirmada. Faltam cargos, e-mails e telefones dos dois contatos no CRM.
+  - *Onde:* Gmail (thread); Dash › Projetos › 50 Federações › Europa › Montenegro; CRM › Montenegro.
   - *Aberto em:* 08/12/2026
 
 - [ ] **Revisar as 60 tarefas reprogramadas para 07/12 e 08/12**
