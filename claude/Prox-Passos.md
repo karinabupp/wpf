@@ -19,10 +19,6 @@ reconstruir o raciocínio.
   - *Contexto:* 1ª tentativa enviada em 09/12 a pokerszovetseg@gmail.com (Karina em cópia). Cadência: 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12. E-mail de página antiga, pode estar desatualizado. Plano B: BPoker Club (sem contato achado) e pista do CRM, Mirage Poker (miragepoker.eu), ainda não pesquisada.
   - *Onde:* Gmail (thread); Dash › Projetos › 50 Federações › Europa › Hungary (`pj-cl-f14-p77`); CRM › Hungary.
 
-- [ ] **Guia de prospecção: validar o modelo de e-mail para cassinos**
-  - *Contexto:* modelo adicionado em 09/12 (base: e-mail da Áustria). Conferir no site worldpokerfederation.org as frases "more than 50 national federations" e IMSA; validar com a Karina, junto com a exceção de Croatia e Greece (2ª fonte legal).
-  - *Onde:* `worker/instrucoes/prospeccao-federacoes.md`.
-
 - [ ] **Greece: aguardar resposta do Regency Casino Thessaloniki**
   - *Contexto:* 1ª tentativa enviada em 09/12 a marketing@rct.regency.gr e guestservices@rct.regency.gr (Karina em cópia), pedindo a pessoa responsável por poker e torneios. Cadência: 2ª em 16/12, 3ª em 23/12, próxima opção em 30/12 (Regency Casino Mont Parnes, em Atenas, ou a Novibet, parceira do Greek Poker Odyssea). Pendências: (1) a Karina validar a exceção do cassino; a base legal é uma fonte comercial (SoMuchPoker) e dois relatos de fiscalização (ERT e Naftemporiki), sem o artigo da lei; (2) conferir no site da WPF os fatos do modelo dos cassinos; (3) o e-mail passa de 150 palavras por causa do bloco das três formas de trabalhar juntos; (4) a Greek Poker Federation segue sem contato; (5) a 2ª tentativa deve trazer um fato novo e verdadeiro.
   - *Onde:* Gmail (thread); Dash › Projetos › 50 Federações › Europa › Greece (`pj-cl-f14-p76`); CRM › Greece.

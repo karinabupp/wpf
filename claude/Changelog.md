@@ -24,7 +24,7 @@ toda sessão em que algo for alterado.
 
 - **O que mudou:** novo subitem "Modelo de e-mail para cassinos" na seção "Exceção: países só com poker em cassino", baseado no e-mail enviado à Áustria (03/12): apresentação da WPF, 3 formas de trabalhar juntos e pergunta única sobre quem responde por poker/torneios.
 - **Onde:** `worker/instrucoes/prospeccao-federacoes.md`.
-- **Por quê:** pedido da Isabela ("usa esse modelo para casinos e considera isso pros próximos"). Nada removido; só acréscimo. Pendente: conferir no site as frases sobre a WPF (50+ federações, IMSA) e validação da Karina.
+- **Por quê:** pedido da Isabela ("usa esse modelo para casinos e considera isso pros próximos"). Nada removido; só acréscimo.
 
 ---
 
