@@ -88,12 +88,60 @@ async function sec(s){
 }
 const wrap=rows=>({payload:'Below is the result of the SQL query.\n<untrusted-data-dash>\n'+JSON.stringify([{r:rows}])+'\n</untrusted-data-dash>'});
 function tarefas(n,out){if(!n||typeof n!=='object')return;if(n.id)out[n.id]={id:n.id,status:n.status,end:n.endDate};(Array.isArray(n.subtasks)?n.subtasks:[]).forEach(x=>tarefas(x,out));}
+
+async function tok(){if(!sb)throw new Error('login indisponível');const {data}=await sb.auth.getSession();if(!data||!data.session)throw new Error('sem login');return data.session;}
+async function rest(met,qs,body,prefer){
+ const ss=await tok();
+ const r=await fetch(URL_+"/rest/v1/wpf_dashboard_data"+qs,{method:met,headers:Object.assign({apikey:KEY,Authorization:"Bearer "+ss.access_token,"Content-Type":"application/json"},prefer?{Prefer:prefer}:{}),body:body?JSON.stringify(body):undefined});
+ if(!r.ok){let t='';try{t=await r.text();}catch(e){}throw new Error('Banco recusou ('+r.status+'): '+t.slice(0,160));}
+ const tx=await r.text();return tx?JSON.parse(tx):[];
+}
+const linha=async s=>{const j=await rest('GET','?section=eq.'+s+'&select=data,revision,updated_at');if(!j[0])throw new Error('Seção '+s+' não encontrada');return j[0];};
+// grava só se ninguém mudou a seção desde que li (updated_at igual); senão relê e refaz
+async function cas(s,transf,max){
+ for(let i=0;i<(max||4);i++){
+  const L=await linha(s);const nd=transf(JSON.parse(JSON.stringify(L.data)));
+  const out=await rest('PATCH','?section=eq.'+s+'&updated_at=eq.'+encodeURIComponent(L.updated_at),{data:nd,revision:(L.revision||0)+1,updated_at:new Date().toISOString()},'return=representation');
+  if(out.length)return true;
+  await new Promise(r=>setTimeout(r,300*(i+1)));
+ }
+ throw new Error('Alguém gravou '+s+' ao mesmo tempo e não consegui gravar com segurança. Nada foi gravado nessa parte; tente de novo.');
+}
+function patchTarefas(n,ops,autor){
+ if(!n||typeof n!=='object')return n;
+ if(n.id&&ops[n.id]){const o=Object.assign({},ops[n.id]);const h=o.hist;delete o.hist;Object.assign(n,o);
+  if(h){n.historico=(Array.isArray(n.historico)?n.historico:[]).concat([{id:'h-pnl-'+Math.random().toString(36).slice(2,10),tipo:'edicao',autor:autor,texto:h,quando:new Date().toISOString()}]);}}
+ if(Array.isArray(n.subtasks))n.subtasks.forEach(x=>patchTarefas(x,ops,autor));
+ return n;
+}
+async function gravar(q){
+ const js=[...q.matchAll(/\$(j[a-z0-9]+)\$([\s\S]*?)\$\1\$/g)].map(m=>m[2]);
+ const ops=JSON.parse(js[0]);const crm=JSON.parse(js[1]);
+ const tag=(q.match(/'bkp_projetos_([^']+)'/)||[])[1];if(!tag)throw new Error('Marca do backup ausente');
+ const ss=await tok();const autor='Painel de ação ('+((ss.user&&ss.user.email)||'Dash')+')';
+ // 1) backups primeiro; se não deu, nada é gravado
+ const P0=await linha('projetos'),M0=await linha('members2');
+ const agora=new Date().toISOString();
+ await rest('POST','',[{section:'bkp_projetos_'+tag,data:P0.data,revision:P0.revision||0,updated_at:agora},{section:'bkp_members2_'+tag,data:M0.data,revision:M0.revision||0,updated_at:agora}],'return=minimal');
+ // 2) projetos
+ await cas('projetos',d=>{patchTarefas(d[0],ops,autor);return d;});
+ // 3) CRM
+ if(crm&&crm.pais){
+  try{await cas('members2',d=>{
+   d.statusPorQuadro=d.statusPorQuadro||{};d.statusPorQuadro.federacoes=d.statusPorQuadro.federacoes||{};
+   const f=d.statusPorQuadro.federacoes;const e=f[crm.pais]||(f[crm.pais]={status:'Lead',partner:'',interacoes:[],tipoMembro:''});
+   e.interacoes=(Array.isArray(e.interacoes)?e.interacoes:[]).concat([Object.assign({},crm.interacao,{autor:autor})]);return d;});}
+  catch(err){throw new Error('O Dash foi atualizado, mas o CRM não. '+err.message+' Peça para registrar a interação no CRM.');}
+ }
+ return wrap([]);
+}
 const mcp={
  async listTools(){return {servers:[{server:'Supabase',authStatus:'ok',tools:['execute_sql']}]};},
  async callTool(server,tool,input){
   if(server!=='Supabase'||tool!=='execute_sql')throw new Error('Disponível só na próxima etapa da Dash');
   const q=String((input&&input.query)||'');
-  if(/DRYRUN_OK|update\s+wpf_dashboard_data|insert\s+into/i.test(q))throw new Error('Somente leitura na Dash (etapa 1)');
+  if(/^\s*do \$do\$/.test(q)&&/'bkp_projetos_/.test(q))return await gravar(q);
+  if(/DRYRUN_OK|update\s+wpf_dashboard_data|insert\s+into/i.test(q))throw new Error('Operação não prevista na Dash');
   if(/^\s*with recursive w\(n\)/.test(q)){
    const ids=(q.match(/'([^']+)'/g)||[]).map(x=>x.slice(1,-1).replace(/''/g,"'"));
    const d=await sec('projetos');const T={};tarefas(d&&d[0],T);
@@ -164,7 +212,7 @@ $('teste').addEventListener('change',()=>{$('bn').style.display=teste()?'block':
 (async()=>{
  try{ if(window.claude&&claude.use){mcp=await claude.use('mcp');} }catch(e){mcp=null;}
  const g=$('pg'),s=$('ps');
- if(window.WPF_DASH){$('vg').style.display='none';$('teste').checked=true;$('teste').disabled=true;const sp=$('teste').nextElementSibling;if(sp)sp.innerHTML='<b>Somente leitura</b> (etapa 1 na Dash: não envia e-mail nem grava)';$('bn').style.display='block';$('bn').textContent='Nesta versão dentro da Dash o painel só mostra dados ao vivo. Enviar e-mail e gravar continuam no painel do Claude até as próximas etapas.';g.textContent='Gmail: em breve na Dash';g.className='pill no';s.textContent='Dash: lendo ao vivo (somente leitura)';s.className='pill ok';setTimeout(auto,0);return;}
+ if(window.WPF_DASH){$('vg').style.display='none';$('teste').checked=false;$('teste').disabled=true;const lb=$('teste').closest('label');if(lb)lb.style.display='none';$('bn').style.display='block';$('bn').textContent='Painel dentro da Dash: os botões que só registram (reagendar, anotar no CRM, respostas, contato caiu) gravam de verdade no Dash e no CRM, com backup. Enviar e-mail ainda é pelo painel do Claude.';g.textContent='Gmail: em breve (etapa 3)';g.className='pill no';s.textContent='Dash: leitura e gravação';s.className='pill ok';setTimeout(auto,0);return;}
  if(mcp){setTimeout(auto,0);setTimeout(gmailScan,1500);}
  if(!mcp){g.textContent='Gmail: indisponível aqui';g.className='pill no';s.textContent='Dash: indisponível aqui';s.className='pill no';return;}
  try{const l=await mcp.listTools();const f=n=>(l.servers||[]).find(x=>x.server===n);
@@ -432,9 +480,10 @@ function drawer(pais){
    const upd=()=>{em.to=to.value.split(/[;,\s]+/).filter(Boolean);em.assunto=su.value;em.corpo=bo.value;const ch=checar(em);ck.replaceChildren();ch.forEach(([t,m])=>ck.appendChild(el('div','chk '+t,m)));ok.disabled=!!window.WPF_DASH||ch.some(x=>x[0]==='err')||(trava&&!trava.checked)||(!teste()&&!mcp);};
    [to,su,bo].forEach(x=>x.addEventListener('input',upd));if(trava)trava.addEventListener('change',upd);upd();
    ok.addEventListener('click',()=>confirmar(pais,r,a,em));c.appendChild(ok);
+   if(window.WPF_DASH){const nf=el('button','btn g','Já enviei por fora: só registrar no Dash e no CRM');nf.style.marginLeft='8px';nf.addEventListener('click',()=>confirmar(pais,r,Object.assign({},a,{rotulo:'Registrar como enviado'}),null));c.appendChild(nf);}
   }else{
    c.appendChild(el('div','',a.efeitos.crm.replace('{data}',br(hoje())).replace('{to}','')));
-   var ok=el('button','btn',a.rotulo);ok.disabled=!!window.WPF_DASH||(!teste()&&!mcp);ok.addEventListener('click',()=>confirmar(pais,r,a,null));c.appendChild(ok);
+   var ok=el('button','btn',a.rotulo);ok.disabled=!teste()&&!mcp;ok.addEventListener('click',()=>confirmar(pais,r,a,null));c.appendChild(ok);
   }
   b.appendChild(c);
  });
@@ -449,7 +498,7 @@ function outras(pais,r,b){
  const det=el('details','act');det.appendChild(el('summary','','Outras ações'));
  const grupo=(tit,botoes)=>{const c=el('div');c.style.cssText='margin:10px 0;padding-top:8px;border-top:1px solid var(--line)';c.appendChild(el('b','',tit));
   const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-top:6px';
-  botoes.forEach(([rot,build])=>{const ok=el('button','btn g',rot);ok.disabled=!!window.WPF_DASH||(!teste()&&!mcp);ok.addEventListener('click',()=>{const a=build();a.id='x'+Date.now().toString(36);a.tipo='marcar';confirmar(pais,r,a,null);});row.appendChild(ok);});
+  botoes.forEach(([rot,build])=>{const ok=el('button','btn g',rot);ok.disabled=!teste()&&!mcp;ok.addEventListener('click',()=>{const a=build();a.id='x'+Date.now().toString(36);a.tipo='marcar';confirmar(pais,r,a,null);});row.appendChild(ok);});
   c.appendChild(row);det.appendChild(c);};
  const resp=(rot,txt,estado,cancel)=>[rot,()=>({titulo:'Candidato respondeu',efeitos:{cancel:cancel?suf.map(x=>'s1-'+x):suf.map(x=>'s1-'+x),crm:'Candidato respondeu em {data}: '+txt+' Tentativas restantes canceladas.',estado}})];
  if(suf.length)grupo('O candidato respondeu',[

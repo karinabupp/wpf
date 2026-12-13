@@ -12,6 +12,12 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 13/12/2026 — Painel de ação dentro da Dash (etapa 2: gravar no Dash/CRM)
+- **O que mudou:** na aba "Painel de ação" da Dash, os botões que só registram agora gravam de verdade: reagendar (+1, +3, +7, +14 dias), anotar no CRM, respostas do candidato, "Contato caiu", "Trocar de candidato". Em e-mails, novo botão "Já enviei por fora: só registrar no Dash e no CRM". O "Modo teste" saiu desta versão (a tela "Confirmar" continua antes de gravar). Enviar e-mail segue desligado na Dash (etapa 3).
+- **Como grava:** 1) backup do `projetos` e do `members2` (`bkp_…_painel_…`); 2) grava a seção só se ninguém a alterou desde a leitura (compara `updated_at`; se mudou, relê e refaz, preservando o que a outra pessoa salvou); 3) confere relendo. Autor no histórico: "Painel de ação (e-mail de quem está logado)". Se o CRM falhar depois do Dash, o painel avisa.
+- **Onde:** só `painel.html`. `index.html` da Dash não mudou.
+- **Testado:** em simulação (JSDOM), incluindo conflito de gravação simulado (a alteração da outra pessoa foi preservada). **Não testado com gravação real**: o primeiro uso real será uma anotação simples de CRM, com a Isabela presente.
+
 ## 11/12/2026 — Painel de ação dentro da Dash (etapa 1: só leitura)
 - **O que mudou:** novo ícone "Painel de ação" no menu da Dash (logo abaixo do Observer), abrindo dentro da Dash a tela do painel (Funil, Fazer agora, Membros, Plano). Lê o Dash/CRM ao vivo com o login da própria Dash. Nesta etapa **não envia e-mail e não grava**: botões de ação desligados, "Modo teste" fixo, Gmail indisponível. O painel do Claude continua sendo o que envia e grava.
 - **Onde:** `index.html` (ícone `nav-painel`, área `painel-view` com iframe, `NAV_VIEWS`, permissão `tabPainel` liberada para todos, entrada na lista de permissões em Settings, só na org WPF) e arquivo novo `painel.html` (gerado do mesmo código do painel do Claude, com leitura via Supabase da Dash). Nenhum dado do Dash/CRM alterado.
