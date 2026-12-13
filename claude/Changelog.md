@@ -12,6 +12,12 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 11/12/2026 — Painel de ação dentro da Dash (etapa 1: só leitura)
+- **O que mudou:** novo ícone "Painel de ação" no menu da Dash (logo abaixo do Observer), abrindo dentro da Dash a tela do painel (Funil, Fazer agora, Membros, Plano). Lê o Dash/CRM ao vivo com o login da própria Dash. Nesta etapa **não envia e-mail e não grava**: botões de ação desligados, "Modo teste" fixo, Gmail indisponível. O painel do Claude continua sendo o que envia e grava.
+- **Onde:** `index.html` (ícone `nav-painel`, área `painel-view` com iframe, `NAV_VIEWS`, permissão `tabPainel` liberada para todos, entrada na lista de permissões em Settings, só na org WPF) e arquivo novo `painel.html` (gerado do mesmo código do painel do Claude, com leitura via Supabase da Dash). Nenhum dado do Dash/CRM alterado.
+- **Por quê:** a Isabela pediu o painel dentro da Dash. Etapas seguintes: 2) gravar no Dash/CRM; 3) enviar e-mail (rota nova no worker, com anexo e resposta na conversa); 4) leitura automática do Gmail; 5) aposentar o painel do Claude.
+- **Testado:** em simulação (JSDOM, sem login real): leitura das tarefas, contagem do CRM e gaveta de CRM; envio e gravação bloqueados. **Não testado com login real na Dash** (conferir após publicar).
+
 ## 09/12/2026 — Painel único (funil + ações + membros + plano) e correções
 - **O que mudou:** o painel passou a ser um só, com abas Funil, Fazer agora, Membros e Plano (conteúdo do dashboard anterior). Cada país fica na coluna da próxima etapa (já enviou 2ª → coluna 3ª tentativa; nova coluna "Próxima opção"; Slovakia em "Em conversa"). Nomes dos países voltaram a aparecer nos cards (cor do texto do botão). Prévia do rascunho de Portugal agora mostra Assunto/Para/Cópia/texto, com avisos, e o botão só registra no Dash/CRM depois do envio pelo Gmail.
 - **Onde:** página publicada "Painel de ação · 50 Federações" (artefato). Nenhum arquivo do repositório nem dado do Dash/CRM alterado nesta etapa.

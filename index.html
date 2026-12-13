@@ -5299,6 +5299,7 @@
   /* ── FORMS (planilha de respostas) — 10/11 (Karina). Prefixo fsh-. Só na WPF.
      Visual igual ao da Projetos (cabeçalho cinza, linhas de 39px, barra da frente). ── */
   html:not(.org-wpf) #nav-fsh, html:not(.org-wpf) #fsh-view { display: none !important; }
+  html:not(.org-wpf) #nav-painel, html:not(.org-wpf) #painel-view { display: none !important; } /* 11/12 */
   #fsh-wrap { padding: 20px 24px 60px; }
   #fsh-wrap .pj-direita { gap: 12px; }
   #fsh-filtro { max-width: 320px; }
@@ -5442,6 +5443,16 @@
       <circle cx="12" cy="12" r="3"/>
     </svg>
   </button>
+  <!-- 11/12 (Isabela): Painel de ação das 50 Federações (painel.html). Etapa 1: só leitura. -->
+  <button class="nav-icon-btn" id="nav-painel" data-tooltip="Painel de ação" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="3" width="16" height="18" rx="2"/>
+      <path d="M8 8l1.5 1.5L12 7"/>
+      <path d="M14 8.5h3"/>
+      <path d="M8 14l1.5 1.5L12 13"/>
+      <path d="M14 14.5h3"/>
+    </svg>
+  </button>
   <!-- 10/11 (Karina): Forms nova — planilha com as respostas de todos os formulários (1ª coluna = Form). -->
   <button class="nav-icon-btn" id="nav-fsh" data-tooltip="Forms" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -5485,6 +5496,11 @@
 <!-- 04/11: Observer dentro da Dash (iframe da mesma origem; usa a sessão já aberta) -->
 <div id="observer-view" class="content-view hidden">
   <iframe id="observer-frame" title="Observer: formulários e respostas" style="width:100%; height:calc(100vh - 40px); border:0; border-radius:8px; background:transparent;"></iframe>
+</div>
+
+<!-- 11/12 (Isabela): Painel de ação das 50 Federações (página painel.html, mesma sessão da Dash). -->
+<div id="painel-view" class="content-view hidden">
+  <iframe id="painel-frame" title="Painel de ação · 50 Federações" style="width:100%; height:calc(100vh - 40px); border:0; border-radius:8px; background:transparent;"></iframe>
 </div>
 
 <!-- 10/11 (Karina): FORMS — planilha de respostas. Cada linha = uma resposta; 1ª coluna sempre "Form". -->
@@ -7208,6 +7224,7 @@ const COLAB_PERMISSIONS_DEFAULT = {
   tabMarketing: true,
   tabSlack: true,
   tabForms: true,
+  tabPainel: true, // 11/12: Painel de ação
   formsDeleteForm: false,
   formsDeleteResponse: false
 };
@@ -7301,7 +7318,8 @@ const NAV_TAB_PERMISSIONS = {
   "nav-marketing": "tabMarketing",
   "nav-forms": "tabForms",
   "nav-social": "socialCalendar", // 28/10
-  "nav-fsh": "fshVer" // 10/11
+  "nav-fsh": "fshVer", // 10/11
+  "nav-painel": "tabPainel" // 11/12
 };
 
 function applyTabVisibility() {
@@ -7546,6 +7564,7 @@ const NAV_VIEWS = {
   "nav-marketing": "marketing-view",
   "nav-forms": "forms-view",
   "nav-observer": "observer-view",
+  "nav-painel": "painel-view", // 11/12
   "nav-fsh": "fsh-view",
   "nav-config": "config-view"
 };
@@ -7562,6 +7581,7 @@ Object.keys(NAV_VIEWS).forEach(btnId => {
     if (btnId === "nav-forms" && typeof loadFormsList === "function") loadFormsList();
     if (btnId === "nav-config" && typeof cfgCarregar === "function") cfgCarregar();
     if (btnId === "nav-observer") { const fr = document.getElementById("observer-frame"); if (fr && !fr.getAttribute("src")) fr.setAttribute("src", "observer.html"); }
+    if (btnId === "nav-painel") { const fp = document.getElementById("painel-frame"); if (fp && !fp.getAttribute("src")) fp.setAttribute("src", "painel.html"); } // 11/12
     if (btnId === "nav-social" && socialBridge) socialBridge.abrir();
     if (btnId === "nav-fsh" && typeof fshCarregar === "function") fshCarregar(); // 10/11
   });
@@ -16994,7 +17014,7 @@ function presencaOnde() {
     const pl = document.getElementById("planilha2-wrap");
     return "CRM › " + (pl && !pl.classList.contains("hidden") ? "Planilha" : "Mapa");
   }
-  return { "slack-view": "Slack", "forms-view": "Forms", "marketing-view": "Marketing", "observer-view": "Observer", "fsh-view": "Forms", "p27-view": "2027" }[id] || "Dash";
+  return { "slack-view": "Slack", "forms-view": "Forms", "marketing-view": "Marketing", "observer-view": "Observer", "painel-view": "Painel de ação", "fsh-view": "Forms", "p27-view": "2027" }[id] || "Dash";
 }
 // Em que célula a pessoa clicou/está editando.
 function presencaFocoDe(el) {
@@ -18003,6 +18023,10 @@ const CATALOGO_PERMISSOES = [
   // 10/11 (Karina): guia Forms nova (planilha de respostas). Todo mundo vê.
   { grupo: "Forms (respostas)", itens: [
     { chave: "fshVer", rotulo: "Ver a guia Forms (planilha com as respostas dos formulários)" }
+  ] },
+  // 11/12 (Isabela): aba Painel de ação (50 Federações).
+  { grupo: "Painel de ação", itens: [
+    { chave: "tabPainel", rotulo: "Ver a aba Painel de ação (50 Federações)" }
   ] },
   { grupo: "Conta", itens: [
     { chave: "google", rotulo: "Conectar o próprio Google (Gmail, Agenda, Drive) ao Carinha" }

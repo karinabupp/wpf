@@ -15,6 +15,7 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Painel de ação na Dash — etapas 2 a 5** — (2) gravar no Dash/CRM pelos botões que só registram, com backup; (3) enviar e-mail pela conta de cada pessoa (rota nova no worker `/google/enviar`, com anexo do Drive e resposta na mesma conversa; confirmar acesso para publicar o worker); (4) Gmail automático 1x ao dia; (5) retirar o painel do Claude depois de validar. Etapa 1 (aba só leitura) feita em 11/12: conferir com login real.
 - [ ] **Portugal: aguardar resposta do Diogo (carta enviada em 10/12)** — pedidos: nomes e funções da equipe, redes sociais; prazo de 6 meses até 10/06/2027 (registro da associação e estatutos reconhecidos). Pontos de situação: 10/02 e 10/04/2027 (criar as tarefas no Dash, se autorizado).
 - [ ] **Portugal: página no site "ainda esta semana" (promessa da carta)** — no Dash as tarefas da página estão em 15/12, 18/12 e 22/12; alinhar com a Karina/Roberto Lifschitz se a promessa vale, ou combinar com o Diogo uma data nova.
 - [ ] **Indonesia: responder ao contato do site (Andreas Junaedy, 10/12)** — não há Indonesia na Dash/CRM; decidir com a Karina/Leonardo se entra no funil e como (poker e jogo de azar são proibidos no país).
