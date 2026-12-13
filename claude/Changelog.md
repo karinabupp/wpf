@@ -12,6 +12,13 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 13/12/2026 — Painel de ação dentro da Dash (etapa 3: enviar e-mail)
+
+- **Worker (`worker/whatsapp-bridge.js`)**: rota nova `POST /google/painel/enviar`, só acrescentada (nenhuma função existente foi alterada; só entraram a rota e os nomes novos no `_teste`). Envia da conta Google da pessoa logada na Dash, com assinatura, anexo PDF buscado no Drive pelo servidor e resposta na mesma conversa (In-Reply-To/References lidos do Gmail).
+- **Travas no servidor**: login da Dash obrigatório; Karina sempre em cópia (exceto quando ela mesma envia); 1 a 5 destinatários válidos; até 3 anexos PDF (5 MB no total); 20 envios por hora por pessoa; cada envio fica na auditoria (`secao = painel_email`).
+- **`painel.html`**: o botão de enviar e-mail funciona na Dash. Nova tela de confirmação do envio, com prévia completa do e-mail (para, cópia, assunto, texto, anexo) e uma caixa "Conferi…" que precisa ser marcada para liberar o botão "Confirmar e enviar o e-mail". "Já enviei por fora" continua disponível.
+- Testado com chamadas simuladas (24 verificações no worker e o fluxo completo no painel). Primeiro envio real: só para a Isabela, Karina em cópia.
+
 ## 13/12/2026 — Painel de ação dentro da Dash (etapa 2: gravar no Dash/CRM)
 - **O que mudou:** na aba "Painel de ação" da Dash, os botões que só registram agora gravam de verdade: reagendar (+1, +3, +7, +14 dias), anotar no CRM, respostas do candidato, "Contato caiu", "Trocar de candidato". Em e-mails, novo botão "Já enviei por fora: só registrar no Dash e no CRM". O "Modo teste" saiu desta versão (a tela "Confirmar" continua antes de gravar). Enviar e-mail segue desligado na Dash (etapa 3).
 - **Como grava:** 1) backup do `projetos` e do `members2` (`bkp_…_painel_…`); 2) grava a seção só se ninguém a alterou desde a leitura (compara `updated_at`; se mudou, relê e refaz, preservando o que a outra pessoa salvou); 3) confere relendo. Autor no histórico: "Painel de ação (e-mail de quem está logado)". Se o CRM falhar depois do Dash, o painel avisa.

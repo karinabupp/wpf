@@ -135,10 +135,19 @@ async function gravar(q){
  }
  return wrap([]);
 }
+const WORKER="https://wpf-whatsapp-bridge.worldpokerfederation.workers.dev";
+async function enviar(i){
+ const ss=await tok();
+ const r=await fetch(WORKER+"/google/painel/enviar",{method:"POST",headers:{Authorization:"Bearer "+ss.access_token,"Content-Type":"application/json"},body:JSON.stringify({para:i.to,cc:i.cc,assunto:i.subject,corpo:i.body,thread:i.replyThreadId||'',anexos:i.driveAnexos||[]})});
+ let j=null;try{j=await r.json();}catch(e){}
+ if(!r.ok||!j||!j.ok)throw new Error('Envio recusado'+(j&&j.erro?': '+j.erro:' (HTTP '+r.status+')')+'. Nada foi enviado.');
+ return {payload:{threadId:j.threadId,id:j.id}};
+}
 const mcp={
  async listTools(){return {servers:[{server:'Supabase',authStatus:'ok',tools:['execute_sql']}]};},
  async callTool(server,tool,input){
-  if(server!=='Supabase'||tool!=='execute_sql')throw new Error('Disponível só na próxima etapa da Dash');
+  if(server==='Gmail'&&tool==='send_message')return await enviar(input||{});
+  if(server!=='Supabase'||tool!=='execute_sql')throw new Error('Operação não prevista na Dash');
   const q=String((input&&input.query)||'');
   if(/^\s*do \$do\$/.test(q)&&/'bkp_projetos_/.test(q))return await gravar(q);
   if(/DRYRUN_OK|update\s+wpf_dashboard_data|insert\s+into/i.test(q))throw new Error('Operação não prevista na Dash');
@@ -212,7 +221,7 @@ $('teste').addEventListener('change',()=>{$('bn').style.display=teste()?'block':
 (async()=>{
  try{ if(window.claude&&claude.use){mcp=await claude.use('mcp');} }catch(e){mcp=null;}
  const g=$('pg'),s=$('ps');
- if(window.WPF_DASH){$('vg').style.display='none';$('teste').checked=false;$('teste').disabled=true;const lb=$('teste').closest('label');if(lb)lb.style.display='none';$('bn').style.display='block';$('bn').textContent='Painel dentro da Dash: os botões que só registram (reagendar, anotar no CRM, respostas, contato caiu) gravam de verdade no Dash e no CRM, com backup. Enviar e-mail ainda é pelo painel do Claude.';g.textContent='Gmail: em breve (etapa 3)';g.className='pill no';s.textContent='Dash: leitura e gravação';s.className='pill ok';setTimeout(auto,0);return;}
+ if(window.WPF_DASH){$('vg').style.display='none';$('teste').checked=false;$('teste').disabled=true;const lb=$('teste').closest('label');if(lb)lb.style.display='none';$('bn').style.display='block';$('bn').textContent='Painel dentro da Dash: os botões que só registram (reagendar, anotar no CRM, respostas, contato caiu) gravam de verdade no Dash e no CRM, com backup. Enviar e-mail também sai daqui, pela sua conta Google, com a Karina em cópia e uma tela de confirmação antes de enviar.';g.textContent='Gmail: envio pela sua conta';g.className='pill ok';s.textContent='Dash: leitura e gravação';s.className='pill ok';setTimeout(auto,0);return;}
  if(mcp){setTimeout(auto,0);setTimeout(gmailScan,1500);}
  if(!mcp){g.textContent='Gmail: indisponível aqui';g.className='pill no';s.textContent='Dash: indisponível aqui';s.className='pill no';return;}
  try{const l=await mcp.listTools();const f=n=>(l.servers||[]).find(x=>x.server===n);
@@ -477,7 +486,7 @@ function drawer(pais){
    const ck=el('div');c.appendChild(ck);
    if(a.trava){const w=el('label','chk warn');const cb=el('input');cb.type='checkbox';w.append(cb,document.createTextNode(' '+a.trava));c.appendChild(w);trava=cb;}
    var ok=el('button','btn',a.rotulo);
-   const upd=()=>{em.to=to.value.split(/[;,\s]+/).filter(Boolean);em.assunto=su.value;em.corpo=bo.value;const ch=checar(em);ck.replaceChildren();ch.forEach(([t,m])=>ck.appendChild(el('div','chk '+t,m)));ok.disabled=!!window.WPF_DASH||ch.some(x=>x[0]==='err')||(trava&&!trava.checked)||(!teste()&&!mcp);};
+   const upd=()=>{em.to=to.value.split(/[;,\s]+/).filter(Boolean);em.assunto=su.value;em.corpo=bo.value;const ch=checar(em);ck.replaceChildren();ch.forEach(([t,m])=>ck.appendChild(el('div','chk '+t,m)));ok.disabled=ch.some(x=>x[0]==='err')||(trava&&!trava.checked)||(!teste()&&!mcp);};
    [to,su,bo].forEach(x=>x.addEventListener('input',upd));if(trava)trava.addEventListener('change',upd);upd();
    ok.addEventListener('click',()=>confirmar(pais,r,a,em));c.appendChild(ok);
    if(window.WPF_DASH){const nf=el('button','btn g','Já enviei por fora: só registrar no Dash e no CRM');nf.style.marginLeft='8px';nf.addEventListener('click',()=>confirmar(pais,r,Object.assign({},a,{rotulo:'Registrar como enviado'}),null));c.appendChild(nf);}
@@ -596,16 +605,25 @@ function confirmar(pais,r,a,em){
  c.appendChild(el('h3','',teste()?'Simulação (nada será enviado nem gravado)':'Confirmar'));
  const ul=el('ul');
  if(em)ul.appendChild(el('li','','E-mail para '+para+' com Karina em cópia. Assunto: '+em.assunto));
- if(em&&em.anexos&&em.anexos.length)ul.appendChild(el('li','','Anexo: '+em.anexos.map(x=>x.nome).join(', ')+' (buscado no Drive).'));
+ if(em&&em.anexos&&em.anexos.length)ul.appendChild(el('li','','Anexo (PDF do Drive): '+em.anexos.map(x=>x.nome).join(', ')+'.'));
+ 
  const ops=opsDe(A_pj(pais),ef,h,a.titulo);
  Object.keys(ops).forEach(k=>{const o=ops[k];ul.appendChild(el('li','',(o.status==='finalizado'?'Dash: finalizar ':o.status==='cancelado'?'Dash: cancelar ':o.status==='naoiniciado'?'Dash: reabrir com novo prazo ('+br(o.endDate)+') — ':o.endDate?'Dash: novo prazo ('+br(o.endDate)+') em ':'Dash: registrar no histórico de ')+k.replace(A_pj(pais)+'-','')));});
  ul.appendChild(el('li','','CRM: nova interação em '+pais+'.'));
  ul.appendChild(el('li','','Backup do Dash e do CRM antes de gravar.'));
  c.appendChild(ul);
+ let conf=null;
+ if(em&&!teste()){
+  const pv=el('div','fixed');pv.style.cssText='white-space:pre-wrap;max-height:200px;overflow:auto;margin-top:8px;font-size:12px';
+  pv.textContent='Para: '+para+'\nCópia: '+em.cc.join(', ')+'\nAssunto: '+em.assunto+(em.modo==='resposta'?'\n(resposta na conversa já existente)':'')+'\n\n'+em.corpo;
+  c.appendChild(pv);
+  const w=el('label','chk warn');conf=el('input');conf.type='checkbox';w.append(conf,document.createTextNode(' Conferi o destinatário, o assunto, o texto e o anexo. Este envio não pode ser desfeito.'));c.appendChild(w);
+ }
  const out=el('div','res');c.appendChild(out);
  const row=el('div');row.style.cssText='display:flex;gap:8px;margin-top:12px;justify-content:flex-end';
  const no=el('button','btn g','Cancelar');no.addEventListener('click',()=>$('cf').classList.remove('open'));
- const go=el('button','btn',teste()?'Rodar simulação':(em?'Confirmar e enviar':'Confirmar'));
+ const go=el('button','btn',teste()?'Rodar simulação':(em?'Confirmar e enviar o e-mail':'Confirmar'));
+ if(conf){go.disabled=true;conf.addEventListener('change',()=>{go.disabled=!conf.checked;});}
  row.append(no,go);c.appendChild(row);$('cf').classList.add('open');
  go.addEventListener('click',()=>executar(pais,r,a,em,ops,out,go,no));
 }
@@ -622,12 +640,12 @@ async function executar(pais,r,a,em,ops,out,go,no){
   let envio=null;
   if(em){
    const atts=[];
-   if(em.anexos&&em.anexos.length){log(out,'Buscando o anexo no Drive…');
+   if(em.anexos&&em.anexos.length&&!window.WPF_DASH){log(out,'Buscando o anexo no Drive…');
     for(const x of em.anexos){const at=await anexoDrive(x);atts.push(at);log(out,'✔ Anexo '+at.filename+' ('+Math.round(at.content.length*0.75/1024)+' KB).','done');}}
    if(dry){log(out,'Teste: o e-mail NÃO foi enviado.','chk warn');}
    else{
     log(out,'Enviando o e-mail…');
-    const inp={to:em.to,cc:em.cc,subject:em.assunto,body:em.corpo,includeSignature:true};if(atts.length)inp.attachments=atts;if(em.modo==='resposta'&&em.thread)inp.replyThreadId=em.thread;
+    const inp={to:em.to,cc:em.cc,subject:em.assunto,body:em.corpo,includeSignature:true};if(atts.length)inp.attachments=atts;if(window.WPF_DASH&&em.anexos&&em.anexos.length)inp.driveAnexos=em.anexos.map(x=>({drive:x.drive,nome:x.nome}));if(em.modo==='resposta'&&em.thread)inp.replyThreadId=em.thread;
     envio=await mcp.callTool('Gmail','send_message',inp);
     log(out,'✔ E-mail enviado.','done');
    }

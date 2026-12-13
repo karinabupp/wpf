@@ -2103,6 +2103,113 @@ async function rotaGoogleDash(env, request, url) {
   });
 }
 
+// ── Painel de ação dentro da Dash: envio de e-mail (etapa 3, 13/12) ──
+// Só ACRESCENTA: não muda nada do que já existe. A pessoa logada na Dash envia
+// da PRÓPRIA conta Google (a mesma ligação do Carinha). Travas no servidor:
+// Karina sempre em cópia (exceto quando é ela quem envia), destinatários
+// válidos, no máximo 3 anexos PDF do Drive (até 5 MB no total) e 20 envios/hora.
+const PAINEL_EMAIL_CC = "karina@worldpokerfederation.org";
+const PAINEL_MAX_ANEXO = 5 * 1024 * 1024;
+const PAINEL_MAX_HORA = 20;
+const emailOk = e => /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/.test(e) && e.length <= 254;
+function validarEnvioPainel(corpo, remetente) {
+  if (!corpo || typeof corpo !== "object") return "pedido inválido";
+  const lista = v => (Array.isArray(v) ? v : []).map(x => String(x || "").trim().toLowerCase()).filter(Boolean);
+  const para = lista(corpo.para), cc = lista(corpo.cc);
+  if (!para.length || para.length > 5) return "informe de 1 a 5 destinatários";
+  if (cc.length > 5) return "cópias demais";
+  if (![...para, ...cc].every(emailOk)) return "e-mail inválido";
+  if (String(remetente || "").toLowerCase() !== PAINEL_EMAIL_CC && !cc.includes(PAINEL_EMAIL_CC)) return "a Karina precisa estar em cópia";
+  const assunto = String(corpo.assunto || "").trim(), texto = String(corpo.corpo || "").trim();
+  if (!assunto || assunto.length > 300 || /[\r\n]/.test(assunto)) return "assunto inválido";
+  if (!texto || texto.length > 20000) return "texto inválido";
+  const anexos = Array.isArray(corpo.anexos) ? corpo.anexos : [];
+  if (anexos.length > 3) return "anexos demais";
+  for (const x of anexos) {
+    if (!x || !/^[A-Za-z0-9_-]{10,100}$/.test(String(x.drive || ""))) return "anexo inválido";
+    if (!x.nome || /[\r\n"\\\/]/.test(String(x.nome)) || String(x.nome).length > 150) return "nome de anexo inválido";
+  }
+  const thread = corpo.thread ? String(corpo.thread) : "";
+  if (thread && !/^[A-Za-z0-9]{8,40}$/.test(thread)) return "thread inválida";
+  return { para, cc, assunto, texto, anexos: anexos.map(x => ({ drive: String(x.drive), nome: String(x.nome) })), thread };
+}
+function bytesParaB64(bytes) {
+  let s = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+// Monta o e-mail (HTML + anexos PDF) já em base64url, pronto pro Gmail.
+function montarMimePainel(o) {
+  const html = `<div>${escHtml(o.texto).replace(/\n/g, "<br>")}</div>${o.assinatura ? `<br><div>${o.assinatura}</div>` : ""}`;
+  const cab = [`From: ${o.de}`, `To: ${o.para.join(", ")}`, ...(o.cc.length ? [`Cc: ${o.cc.join(", ")}`] : []), `Subject: ${assuntoMime(o.assunto)}`,
+    ...(o.resposta && o.resposta.msgid ? [`In-Reply-To: ${o.resposta.msgid}`, `References: ${o.resposta.refs || o.resposta.msgid}`] : []), "MIME-Version: 1.0"];
+  const quebra = s => s.replace(/.{76}/g, "$&\r\n");
+  const corpoHtml = ["Content-Type: text/html; charset=UTF-8", "Content-Transfer-Encoding: base64", "", quebra(b64Texto(html))];
+  if (!o.anexos || !o.anexos.length) return b64urlTexto([...cab, ...corpoHtml].join("\r\n"));
+  const f = "painel_" + codigoAleatorio();
+  const partes = [...cab, `Content-Type: multipart/mixed; boundary="${f}"`, "", `--${f}`, ...corpoHtml];
+  o.anexos.forEach(x => partes.push(`--${f}`, `Content-Type: application/pdf; name="${assuntoMime(x.nome)}"`, `Content-Disposition: attachment; filename="${assuntoMime(x.nome)}"`, "Content-Transfer-Encoding: base64", "", quebra(x.b64)));
+  partes.push(`--${f}--`, "");
+  return b64urlTexto(partes.join("\r\n"));
+}
+// PDF do Drive: documento do Google é exportado; PDF comum é baixado como está.
+async function pdfDoDrive(env, c, id) {
+  let r = await gApi(env, c, `${G_DRIVE}/files/${encodeURIComponent(id)}/export?mimeType=application%2Fpdf&supportsAllDrives=true`, { cru: true });
+  if (!r.ok) r = await gApi(env, c, `${G_DRIVE}/files/${encodeURIComponent(id)}?alt=media&supportsAllDrives=true`, { cru: true });
+  if (!r.ok) return null;
+  const bytes = new Uint8Array(await r.res.arrayBuffer());
+  if (!bytes.length || String.fromCharCode(...bytes.subarray(0, 4)) !== "%PDF") return null;
+  return bytes;
+}
+async function rotaPainelEnviar(env, request) {
+  if (request.method === "OPTIONS") return new Response(null, { headers: corsChat() });
+  if (request.method !== "POST") return jsonChat({ erro: "método" }, 405);
+  const auth = request.headers.get("Authorization") || "";
+  if (!/^Bearer\s+\S+$/.test(auth)) return jsonChat({ erro: "login necessário" }, 401);
+  const acesso = await acessoDoToken(auth);
+  if (!acesso) return jsonChat({ erro: "sem acesso" }, 403);
+  const rp = await sb(env, `${TAB_PESSOAS}?select=*&nome_tasks=eq.${encodeURIComponent(acesso.nome)}`);
+  const pessoa = rp.ok && rp.dados && rp.dados[0];
+  if (!pessoa || !pessoa.email) return jsonChat({ erro: "sem cadastro de e-mail" }, 403);
+  let corpo = null;
+  try { corpo = await request.json(); } catch (e) { corpo = null; }
+  const v = validarEnvioPainel(corpo, pessoa.email);
+  if (typeof v === "string") return jsonChat({ erro: v }, 400);
+  const c = await conexaoGoogle(env, pessoa.email, true);
+  if (!c) return jsonChat({ erro: "seu Google não está conectado" }, 409);
+  if (!temEscopo(c, "gmail_enviar") || (v.anexos.length && !temEscopo(c, "drive"))) return jsonChat({ erro: "faltam permissões do Google; reconecte pelo Carinha" }, 409);
+  const desde = new Date(Date.now() - 3600 * 1000).toISOString();
+  const rl = await sb(env, `${TAB_AUDIT}?select=id&secao=eq.painel_email&pessoa=eq.${encodeURIComponent(pessoa.nome_tasks)}&criado_em=gte.${encodeURIComponent(desde)}`);
+  if (rl.ok && Array.isArray(rl.dados) && rl.dados.length >= PAINEL_MAX_HORA) return jsonChat({ erro: "limite de envios por hora atingido" }, 429);
+  const anexos = [];
+  let total = 0;
+  for (const x of v.anexos) {
+    const b = await pdfDoDrive(env, c, x.drive);
+    if (!b) return jsonChat({ erro: `não consegui ler o PDF "${x.nome}" no Drive; nada foi enviado` }, 502);
+    total += b.length;
+    if (total > PAINEL_MAX_ANEXO) return jsonChat({ erro: "anexos acima de 5 MB; nada foi enviado" }, 413);
+    anexos.push({ nome: x.nome, b64: bytesParaB64(b) });
+  }
+  let resposta = null;
+  if (v.thread) {
+    const t = await gApi(env, c, `${G_GMAIL}/threads/${encodeURIComponent(v.thread)}?format=metadata&metadataHeaders=Message-ID&metadataHeaders=References`);
+    const ms = t.ok && t.dados && t.dados.messages;
+    if (!ms || !ms.length) return jsonChat({ erro: "não achei a conversa no seu Gmail; nada foi enviado" }, 404);
+    const h = {};
+    ((ms[ms.length - 1].payload && ms[ms.length - 1].payload.headers) || []).forEach(x => { h[String(x.name).toLowerCase()] = x.value; });
+    if (h["message-id"]) resposta = { msgid: h["message-id"], refs: ((h.references ? h.references + " " : "") + h["message-id"]).replace(/[\r\n]+/g, " ").trim() };
+  }
+  const sa = await gApi(env, c, `${G_GMAIL}/settings/sendAs`);
+  const lista = (sa.ok && sa.dados && sa.dados.sendAs) || [];
+  const conta = lista.find(x => x.isDefault) || lista.find(x => x.isPrimary) || {};
+  const de = conta.displayName ? `${assuntoMime(conta.displayName)} <${conta.sendAsEmail || c.email}>` : (conta.sendAsEmail || c.email);
+  const raw = montarMimePainel({ de, para: v.para, cc: v.cc, assunto: v.assunto, texto: v.texto, assinatura: conta.signature, resposta, anexos });
+  const env2 = await gApi(env, c, `${G_GMAIL}/messages/send`, { method: "POST", json: { raw, ...(v.thread ? { threadId: v.thread } : {}) } });
+  if (!env2.ok) return jsonChat({ erro: "o Gmail recusou o envio; nada foi enviado" }, 502);
+  await sb(env, TAB_AUDIT, { method: "POST", prefer: "return=minimal", body: [{ pessoa: pessoa.nome_tasks, secao: "painel_email", acao: "enviar", depois: { para: v.para, cc: v.cc, assunto: v.assunto, anexos: v.anexos.map(x => x.nome), thread: env2.dados && env2.dados.threadId, id: env2.dados && env2.dados.id } }] });
+  return jsonChat({ ok: true, id: env2.dados && env2.dados.id, threadId: env2.dados && env2.dados.threadId, de: conta.sendAsEmail || c.email });
+}
+
 // ── Chamadas à API do Google em nome da pessoa ──
 async function googleAcesso(env, conexao) {
   const c = _gToken.get(conexao.email);
@@ -4877,6 +4984,7 @@ export default {
       catch (e) { console.log("google retorno:", e && e.message); return paginaGoogle("Algo deu errado", `<p class="erro">Algo deu errado. Tente de novo em instantes.</p>`); }
     }
     if (url.pathname === "/google/status" || url.pathname === "/google/desconectar") return rotaGoogleDash(env, request, url);
+    if (url.pathname === "/google/painel/enviar") return rotaPainelEnviar(env, request);
     if (url.pathname.startsWith("/admin/")) return rotaAdmin(env, request, url);
 
     if (url.pathname === "/readai/conectar" && (request.method === "GET" || request.method === "POST")) {
@@ -4900,5 +5008,5 @@ export default {
 };
 
 // Exportado só pros testes.
-export const _teste = { pjEntregarSistema, fimDoConvite, avisoEmailVencido, pendentesDe, aplicarAvisosEmail, passarPraKarina, pjJuntarSlack, pjMsgVenceHoje, pjGrupoContexto, pjOrdenarPorGrupo, pjTiraContexto, pjRodada, pjDespachar, pjPlanejarDia, pjTratarConversa, pjRevisar, pjMsgTarefa, pjMsgResumo, pjTrava, pjEstado, pjOrdenar, pjManutencao, somenteEmail, ehAvisoEmail, _gToken, googleRodada, gmailNovos, gmailSemResposta, rotaGoogleConectar, rotaGoogleRetorno, rotaGoogleDash, googleStateOk, googleState, usarFerramentaGoogle, executarGoogle, ferramentasGoogle, montarEmail, emailAutomatico, diasUteisEntre, tratarMensagem, desconectarGoogle, gmailLote, CRON_GOOGLE, janelaAberta, rotaChatDash, rotaAdmin, senhaProvisoria, formatoOpcoes, encurtarOpcao, validarCriacao, terminaEmPergunta, opcoesParaPergunta, buscarTasks, condensarEntregaveis, avisosDoSlack, textoMensagensSlack, resumoSimples, resumoAlertas, instrucoes, donosTexto, paraWhats, agruparAvisos, opcoesDoAviso, textoDetalhes, descricaoGrupo, escreverAvisos, mandarAvisos, sincronizarAvisos, prefixoNo, diasUteisAtras, alvoDaChave, donosDoAlvo, assinaturaMetaOk, limpo, processarEmails, extrairEmails, extrairCodigo, candidatosDoItem, readaiRodada, tokenReadAI, buscarReunioes, compararReuniao, detectarAvisos, rodadaProativa, CRON_HORA_FIXA, formatoOpcoes, corpoInterativo, separarOpcoes, ehSim, ehNao, normalizar, indexar, retratar, mudancasDesde, resumoAlertas, quadroCompleto, buscarTasks, buscarMembers,
+export const _teste = { validarEnvioPainel, montarMimePainel, rotaPainelEnviar, pjEntregarSistema, fimDoConvite, avisoEmailVencido, pendentesDe, aplicarAvisosEmail, passarPraKarina, pjJuntarSlack, pjMsgVenceHoje, pjGrupoContexto, pjOrdenarPorGrupo, pjTiraContexto, pjRodada, pjDespachar, pjPlanejarDia, pjTratarConversa, pjRevisar, pjMsgTarefa, pjMsgResumo, pjTrava, pjEstado, pjOrdenar, pjManutencao, somenteEmail, ehAvisoEmail, _gToken, googleRodada, gmailNovos, gmailSemResposta, rotaGoogleConectar, rotaGoogleRetorno, rotaGoogleDash, googleStateOk, googleState, usarFerramentaGoogle, executarGoogle, ferramentasGoogle, montarEmail, emailAutomatico, diasUteisEntre, tratarMensagem, desconectarGoogle, gmailLote, CRON_GOOGLE, janelaAberta, rotaChatDash, rotaAdmin, senhaProvisoria, formatoOpcoes, encurtarOpcao, validarCriacao, terminaEmPergunta, opcoesParaPergunta, buscarTasks, condensarEntregaveis, avisosDoSlack, textoMensagensSlack, resumoSimples, resumoAlertas, instrucoes, donosTexto, paraWhats, agruparAvisos, opcoesDoAviso, textoDetalhes, descricaoGrupo, escreverAvisos, mandarAvisos, sincronizarAvisos, prefixoNo, diasUteisAtras, alvoDaChave, donosDoAlvo, assinaturaMetaOk, limpo, processarEmails, extrairEmails, extrairCodigo, candidatosDoItem, readaiRodada, tokenReadAI, buscarReunioes, compararReuniao, detectarAvisos, rodadaProativa, CRON_HORA_FIXA, formatoOpcoes, corpoInterativo, separarOpcoes, ehSim, ehNao, normalizar, indexar, retratar, mudancasDesde, resumoAlertas, quadroCompleto, buscarTasks, buscarMembers,
   validarMudanca, validarCriacao, validarMembers, validarContexto, contextoDe, aplicarAcao, nomeEmpresa, hojeSP, instrucoes, HAIKU, SONNET };
