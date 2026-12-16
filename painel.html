@@ -145,7 +145,7 @@ window.dashWorker=async function(path,met,body){
 const WORKER="https://wpf-whatsapp-bridge.worldpokerfederation.workers.dev";
 async function enviar(i){
  const ss=await tok();
- const r=await fetch(WORKER+"/google/painel/enviar",{method:"POST",headers:{Authorization:"Bearer "+ss.access_token,"Content-Type":"application/json"},body:JSON.stringify({para:i.to,cc:i.cc,assunto:i.subject,corpo:i.body,thread:i.replyThreadId||'',anexos:i.driveAnexos||[]})});
+ const r=await fetch(WORKER+"/google/painel/enviar",{method:"POST",headers:{Authorization:"Bearer "+ss.access_token,"Content-Type":"application/json"},body:JSON.stringify({para:i.teste?[(ss.user&&ss.user.email)||'']:i.to,cc:i.cc,assunto:i.subject,corpo:i.body,thread:i.replyThreadId||'',anexos:i.driveAnexos||[],teste:i.teste===true})});
  let j=null;try{j=await r.json();}catch(e){}
  if(!r.ok||!j||!j.ok)throw new Error('Envio recusado'+(j&&j.erro?': '+j.erro:' (HTTP '+r.status+')')+'. Nada foi enviado.');
  return {payload:{threadId:j.threadId,id:j.id}};
@@ -685,6 +685,16 @@ function confirmar(pais,r,a,em){
  const no=el('button','btn g','Cancelar');no.addEventListener('click',()=>$('cf').classList.remove('open'));
  const go=el('button','btn',teste()?'Rodar simulação':(em?'Confirmar e enviar o e-mail':'Confirmar'));
  if(conf){go.disabled=true;conf.addEventListener('change',()=>{go.disabled=!conf.checked;});}
+ if(conf){
+  const tb=el('button','btn g','Enviar teste para mim');tb.title='Manda este e-mail só para você, com a Karina em cópia e [TESTE] no assunto. Não grava nada no Dash nem no CRM.';
+  tb.addEventListener('click',async()=>{tb.disabled=true;out.replaceChildren();log(out,'Enviando o teste para você…');
+   try{const inp={to:[],cc:em.cc,subject:em.assunto,body:em.corpo,includeSignature:true,teste:true};
+    if(em.anexos&&em.anexos.length)inp.driveAnexos=em.anexos.map(x=>({drive:x.drive,nome:x.nome}));
+    await mcp.callTool('Gmail','send_message',inp);log(out,'✔ Teste enviado para o seu e-mail (Karina em cópia). Nada foi gravado no Dash nem no CRM. Confira a caixa de entrada e o anexo.','done');}
+   catch(e){log(out,'Não enviou o teste: '+((e&&e.message)||e),'chk err');}
+   tb.disabled=false;});
+  row.append(tb);
+ }
  row.append(no,go);c.appendChild(row);$('cf').classList.add('open');
  go.addEventListener('click',()=>executar(pais,r,a,em,ops,out,go,no));
 }

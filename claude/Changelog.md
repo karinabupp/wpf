@@ -12,6 +12,12 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 16/12/2026 — Painel de ação na Dash: botão "Enviar teste para mim"
+
+- Na tela de confirmação do envio, novo botão **"Enviar teste para mim"**: manda o mesmo e-mail (com anexo) só para o e-mail de quem está logada, com a Karina em cópia e `[TESTE]` no assunto. Não grava nada no Dash nem no CRM, não marca a ação como feita e não entra na conversa real (ignora a thread).
+- **Worker:** `validarEnvioPainel` aceita `teste: true` somente quando o destinatário é o próprio e-mail da pessoa logada; a trava da Karina em cópia continua valendo; auditoria registra `enviar_teste`. Nenhuma outra função alterada.
+- Testado com Gmail simulado (31 verificações no worker e o fluxo no painel).
+
 ## 14/12/2026 — Painel de ação dentro da Dash (etapa 4: Gmail diário, meio-termo)
 
 - **Como funciona:** o worker lê o Gmail da Isabela uma vez por dia útil (a partir das 9h, dentro da rodada do Google que já existia) e guarda só fatos (datas de último e-mail do contato e do nosso, quantidade de envios na conversa principal, link), nunca o texto. **O worker não grava nada no Dash nem no CRM.** O painel mostra a caixa "Novidades do Gmail" com um botão "Registrar no Dash e no CRM" por item; o registro usa a gravação de sempre (backup, conferência de conflito) e não repete o que já foi registrado.

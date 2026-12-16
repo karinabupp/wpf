@@ -2116,11 +2116,13 @@ function validarEnvioPainel(corpo, remetente) {
   if (!corpo || typeof corpo !== "object") return "pedido inválido";
   const lista = v => (Array.isArray(v) ? v : []).map(x => String(x || "").trim().toLowerCase()).filter(Boolean);
   const para = lista(corpo.para), cc = lista(corpo.cc);
+  const teste = corpo.teste === true;
+  if (teste && !(para.length === 1 && para[0] === String(remetente || "").toLowerCase())) return "o teste só pode ser enviado para você mesma";
   if (!para.length || para.length > 5) return "informe de 1 a 5 destinatários";
   if (cc.length > 5) return "cópias demais";
   if (![...para, ...cc].every(emailOk)) return "e-mail inválido";
   if (String(remetente || "").toLowerCase() !== PAINEL_EMAIL_CC && !cc.includes(PAINEL_EMAIL_CC)) return "a Karina precisa estar em cópia";
-  const assunto = String(corpo.assunto || "").trim(), texto = String(corpo.corpo || "").trim();
+  const assunto = (teste ? "[TESTE] " : "") + String(corpo.assunto || "").trim(), texto = String(corpo.corpo || "").trim();
   if (!assunto || assunto.length > 300 || /[\r\n]/.test(assunto)) return "assunto inválido";
   if (!texto || texto.length > 20000) return "texto inválido";
   const anexos = Array.isArray(corpo.anexos) ? corpo.anexos : [];
@@ -2129,9 +2131,9 @@ function validarEnvioPainel(corpo, remetente) {
     if (!x || !/^[A-Za-z0-9_-]{10,100}$/.test(String(x.drive || ""))) return "anexo inválido";
     if (!x.nome || /[\r\n"\\\/]/.test(String(x.nome)) || String(x.nome).length > 150) return "nome de anexo inválido";
   }
-  const thread = corpo.thread ? String(corpo.thread) : "";
+  const thread = corpo.thread && !teste ? String(corpo.thread) : "";
   if (thread && !/^[A-Za-z0-9]{8,40}$/.test(thread)) return "thread inválida";
-  return { para, cc, assunto, texto, anexos: anexos.map(x => ({ drive: String(x.drive), nome: String(x.nome) })), thread };
+  return { para, cc, assunto, texto, anexos: anexos.map(x => ({ drive: String(x.drive), nome: String(x.nome) })), thread, teste };
 }
 function bytesParaB64(bytes) {
   let s = "";
@@ -2206,7 +2208,7 @@ async function rotaPainelEnviar(env, request) {
   const raw = montarMimePainel({ de, para: v.para, cc: v.cc, assunto: v.assunto, texto: v.texto, assinatura: conta.signature, resposta, anexos });
   const env2 = await gApi(env, c, `${G_GMAIL}/messages/send`, { method: "POST", json: { raw, ...(v.thread ? { threadId: v.thread } : {}) } });
   if (!env2.ok) return jsonChat({ erro: "o Gmail recusou o envio; nada foi enviado" }, 502);
-  await sb(env, TAB_AUDIT, { method: "POST", prefer: "return=minimal", body: [{ pessoa: pessoa.nome_tasks, secao: "painel_email", acao: "enviar", depois: { para: v.para, cc: v.cc, assunto: v.assunto, anexos: v.anexos.map(x => x.nome), thread: env2.dados && env2.dados.threadId, id: env2.dados && env2.dados.id } }] });
+  await sb(env, TAB_AUDIT, { method: "POST", prefer: "return=minimal", body: [{ pessoa: pessoa.nome_tasks, secao: "painel_email", acao: v.teste ? "enviar_teste" : "enviar", depois: { para: v.para, cc: v.cc, assunto: v.assunto, anexos: v.anexos.map(x => x.nome), thread: env2.dados && env2.dados.threadId, id: env2.dados && env2.dados.id } }] });
   return jsonChat({ ok: true, id: env2.dados && env2.dados.id, threadId: env2.dados && env2.dados.threadId, de: conta.sendAsEmail || c.email });
 }
 
