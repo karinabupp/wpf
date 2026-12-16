@@ -25,3 +25,4 @@ insert into wpf_forms (id, title, status, description, questions) values (
 -- update wpf_forms set questions = (select jsonb_agg(case when q->>'id'='pagamento' then q - 'show_if' else q end order by o)
 --   from jsonb_array_elements(questions) with ordinality t(q,o)), updated_at = now() where id='cbth-cbpe-2027-confirmacao';
 -- 16/12 (15:12): rótulo da pergunta "pagamento" encurtado para "Forma de pagamento" (jsonb_set no label).
+-- 16/12 (15:12): pergunta "atletas" retirada a pedido da Isabela (nenhuma resposta existia).
