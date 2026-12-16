@@ -12,6 +12,13 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 16/12/2026 — Painel de ação na Dash: remetentes novos (triagem do Gmail)
+
+- **Leitura diária:** além dos países vigiados, o worker lista e-mails recebidos pela Isabela nos últimos 14 dias de endereços que o painel não vigia (sem colegas `@worldpokerfederation.org`, sem automáticos/newsletters, sem promoções/social/atualizações). Guarda só nome, e-mail, assunto (80 caracteres), data e link; nunca o texto. Máximo de 30 itens.
+- **Painel:** seção "Remetentes novos" na caixa de novidades, com **Associar a este país** (escolher o país da lista ou digitar outro) e **Ignorar**. Associar passa a vigiar o remetente e a conversa a partir da próxima leitura. **Não cria card de país nem grava no Dash/CRM.**
+- **Worker:** rota nova `POST /google/painel/triagem` (ignorar/associar, com login da Dash, auditoria `painel_triagem`); `GET /google/painel/novidades` devolve também ignorados e associados. Usa a mesma tabela `wpf_painel_gmail` (chaves `triagem` e `novidades.remetentes`); nenhuma tabela nova.
+- Testado com Gmail simulado (29 verificações no worker e o fluxo no painel).
+
 ## 16/12/2026 — Painel de ação na Dash: botão "Enviar teste para mim"
 
 - Na tela de confirmação do envio, novo botão **"Enviar teste para mim"**: manda o mesmo e-mail (com anexo) só para o e-mail de quem está logada, com a Karina em cópia e `[TESTE]` no assunto. Não grava nada no Dash nem no CRM, não marca a ação como feita e não entra na conversa real (ignora a thread).
