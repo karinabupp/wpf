@@ -5298,7 +5298,7 @@
   }
   /* ── FORMS (planilha de respostas) — 10/11 (Karina). Prefixo fsh-. Só na WPF.
      Visual igual ao da Projetos (cabeçalho cinza, linhas de 39px, barra da frente). ── */
-  html:not(.org-wpf) #nav-fsh, html:not(.org-wpf) #fsh-view { display: none !important; }
+  html:not(.org-wpf):not(.org-cbth) #nav-fsh, html:not(.org-wpf):not(.org-cbth) #fsh-view { display: none !important; } /* 16/12: Forms também na CBTH */
   html:not(.org-wpf) #nav-painel, html:not(.org-wpf) #painel-view { display: none !important; } /* 11/12 */
   #fsh-wrap { padding: 20px 24px 60px; }
   #fsh-wrap .pj-direita { gap: 12px; }
@@ -18424,10 +18424,17 @@ async function cfgCriarPessoa() {
 // na planilha = acrescentar uma linha aqui (e registrar no Changelog).
 // Perguntas com "section" no wpf_forms viram grupos no detalhe da resposta.
 // ═══════════════════════════════════════════════════════════
-const FSH_FORMS = {
-  "wc-2027-guidelines-projects": "womens-committee.html",
-  "wip-2027-women-in-poker": "women-in-poker.html"
+// 16/12: cada empresa vê só os seus formulários (a WPF segue com os mesmos dois).
+const FSH_FORMS_POR_ORG = {
+  wpf: {
+    "wc-2027-guidelines-projects": "womens-committee.html",
+    "wip-2027-women-in-poker": "women-in-poker.html"
+  },
+  cbth: {
+    "cbth-cbpe-2027-confirmacao": "cbpe-2027.html"
+  }
 };
+const FSH_FORMS = FSH_FORMS_POR_ORG[ORG_ATUAL] || {};
 let fshForms = [];      // linhas de wpf_forms (só as de FSH_FORMS), na ordem de FSH_FORMS
 let fshRespostas = [];  // linhas de wpf_form_responses, mais nova primeiro
 let fshCarregando = false;

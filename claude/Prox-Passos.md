@@ -15,6 +15,21 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **CBTH: respostas do formulário do CBPE 2027 (até 15/01/2027)**
+  - *Contexto:* link `cbpe-2027.html` (enviado no grupo das federações pela Isabela). Respostas na guia Forms da CBTH. Pagamento total ou 1ª parcela até 31/01/2027. Depois do prazo, cobrar quem não respondeu e passar a lista para a agência escolhida (a Copastur pede a lista até 25/02).
+  - *Onde:* Dash CBTH › Forms; Supabase `wpf_form_responses` (form `cbth-cbpe-2027-confirmacao`).
+  - *Aberto em:* 16/12/2026
+
+- [ ] **CBTH: cobrança individual de estatuto e 3 últimas atas (02/12 a 18/12)**
+  - *Contexto:* 21 federações membro, em 5 ondas (ver Changelog, entrada de 01/12). Ao receber, marcar "Estatuto atualizado" e as subtarefas de cobrança como Finalizado. Em 21/12, consolidar quem entregou e quem ficou pendente.
+  - *Onde:* Dash CBTH › Projetos › Feds em Regularização › Fed <Estado> › Estatuto atualizado.
+  - *Aberto em:* 01/12/2026
+
+- [ ] **Supabase: 8 tabelas de backup sem RLS**
+  - *Contexto:* aviso do Supabase em 01/12: `bkp_socialcalendar_2026_10_29_antes_descartar` e 7 `bkp_projetos_2027_2026_12_01_antes_*` ficam abertas à chave anon. Correção: `alter table … enable row level security;` (ou apagar os backups). Aguarda decisão.
+  - *Onde:* Supabase "operation dashboard", schema public.
+  - *Aberto em:* 01/12/2026
+
 - [ ] **Painel de ação na Dash — etapas 2 a 5** — (2) gravar no Dash/CRM pelos botões que só registram, com backup; (3) enviar e-mail pela conta de cada pessoa (rota nova no worker `/google/painel/enviar`, com anexo do Drive e resposta na mesma conversa); (4) Gmail diário (feita em 14/12, falta conferir a 1ª leitura real); (5) retirar o painel do Claude depois de validar. Etapa 1 (aba só leitura) feita em 11/12; etapa 2 (gravar no Dash/CRM) pronta em 13/12, falta o primeiro teste real (anotação de CRM) e conferir permissão de gravação do usuário. Etapa 3 (enviar e-mail pela Dash) pronta em 13/12: falta o primeiro envio real de teste: usar o botão "Enviar teste para mim" (16/12) e conferir no Gmail se chegou com anexo e assinatura. Depois, o primeiro envio real a uma federação. Resta a etapa 5.
 - [ ] **Portugal: aguardar resposta do Diogo (carta enviada em 10/12)** — pedidos: nomes e funções da equipe, redes sociais; prazo de 6 meses até 10/06/2027 (registro da associação e estatutos reconhecidos). Pontos de situação: 10/02 e 10/04/2027 (criar as tarefas no Dash, se autorizado).
 - [ ] **Portugal: página no site "ainda esta semana" (promessa da carta)** — no Dash as tarefas da página estão em 15/12, 18/12 e 22/12; alinhar com a Karina/Roberto Lifschitz se a promessa vale, ou combinar com o Diogo uma data nova.

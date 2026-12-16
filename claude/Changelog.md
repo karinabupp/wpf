@@ -12,6 +12,17 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 16/12/2026 — CBTH: formulário de confirmação do CBPE 2027 e guia Forms na CBTH
+
+Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado existente, só uma linha nova.
+
+- **`cbpe-2027.html` (novo):** página pública do formulário, com a logo da CBTH (a mesma de `CBTH_LOGO_SRC`) e o mesmo motor de `women-in-poker.html` (lê `wpf_forms`, grava em `wpf_form_responses`), em português. Prazo de resposta 15/01/2027.
+- **Supabase (`wpf_forms`):** linha nova `cbth-cbpe-2027-confirmacao`, publicada, 7 perguntas: federação (27 estados), responsável, WhatsApp, confirma participação (Sim / Não / Ainda não sei), atletas e forma de pagamento (à vista ou até 6x, com o aviso de que o total ou a 1ª parcela vence em 31/01/2027) só para quem responde Sim, e observações. Script: `sql/2026-12-16_form_cbpe_2027_confirmacao.sql`.
+- **`index.html`:** a guia Forms (planilha de respostas) passa a aparecer também na CBTH. `FSH_FORMS` virou `FSH_FORMS_POR_ORG`: a WPF continua com os mesmos dois formulários; a CBTH vê só o do CBPE 2027. Nada mais mudou (11 linhas novas, 4 alteradas). Checagem de sintaxe dos scripts com o mesmo resultado antes e depois (o único alerta é o trecho com `<script>` dentro de texto, já existente).
+- **Permissão:** usa a já existente `fshVer` (sem função nova).
+
+---
+
 ## 16/12/2026 — Insight automático ao ler o Gmail
 
 - **Worker (só adições):** depois de "Ler Gmail agora" (e da leitura diária das 9h), os países com e-mail mais novo que o insight (máx. 5 por rodada) são resumidos pela IA (Haiku, a mesma chave `ANTHROPIC_API_KEY` já usada pelo Carinha) e gravados em `wpf_painel_gmail`/`insights`. Só o texto da conversa vai à API (sem anexos, sem trechos citados); o resumo sai sem links, e-mails, valores ou telefones.
@@ -523,6 +534,16 @@ Pedido e OK da Karina. Só código (`index.html`, bloco 2027).
   conta; respeita os filtros); "Sem responsável" no fim. Passar o mouse
   mostra a lista de projetos da pessoa.
 - Conferido num print de teste da faixa.
+
+---
+## 2026-12-01 (40ª entrada) — CBTH: cronograma de cobrança individual de estatuto e atas
+
+Pedido da Karina (o pedido no grupo já foi enviado; começam as cobranças individuais). Só dados (Supabase); nenhum arquivo de código mudou. Script: `sql/2026-12-01_cbth_cobranca_estatutos.sql`. Backup antes: `bkp_2026_12_01_antes_cbth_cobranca` (revision 20954 → 20955).
+
+- **Dash CBTH › Projetos (`projetos__cbth`):** em "Estatuto atualizado" das 21 federações membro com essa tarefa Não iniciada, 3 subtarefas novas (Isabela Castro, Não iniciado): "Cobrar estatuto e 3 últimas atas" (1º contato), "Reforçar cobrança" (+3 dias úteis) e "Ligar para cobrar" (+5 dias úteis).
+- **Ondas:** Norte (AC, AM, PA, RO, RR) 02/12 · 07/12 · 14/12; Nordeste I (AL, BA, CE, MA) 03/12 · 08/12 · 15/12; Nordeste II (PB, PE, RN, SE) 04/12 · 09/12 · 16/12; Centro-Oeste/PR (DF, GO, MT, PR) 07/12 · 10/12 · 17/12; Sudeste/RS (MG, RJ, SP, RS) 08/12 · 11/12 · 18/12. Prazo final 18/12.
+- **Fora:** SC e TO (estatuto já Finalizado); PI e MS (Troca), AP e ES (Lead).
+- **Não mexido:** nenhuma tarefa existente (conferido: 974 itens antes, 1037 depois, 63 novos, 0 alterados, 0 removidos); datas da tarefa-mãe "Estatuto atualizado" seguem 01/06/2027. *(Registrado em 16/12: a entrada ficou pendente de envio ao repositório em 01/12.)*
 
 ---
 ## 2026-12-01 (39ª entrada) — Slack: item da mensagem à Kathy retirado do Próximos Passos
