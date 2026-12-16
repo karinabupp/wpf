@@ -12,6 +12,15 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 16/12/2026 — Insight automático ao ler o Gmail
+
+- **Worker (só adições):** depois de "Ler Gmail agora" (e da leitura diária das 9h), os países com e-mail mais novo que o insight (máx. 5 por rodada) são resumidos pela IA (Haiku, a mesma chave `ANTHROPIC_API_KEY` já usada pelo Carinha) e gravados em `wpf_painel_gmail`/`insights`. Só o texto da conversa vai à API (sem anexos, sem trechos citados); o resumo sai sem links, e-mails, valores ou telefones.
+- Se a IA falhar, o insight antigo é mantido e o aviso "há e-mail mais novo" continua. Sem e-mail novo, não há chamada (sem custo).
+- Painel: sem mudança (já mostra o que o worker devolve).
+- Testado: 49 verificações no worker (inclui IA simulada, falha da IA, limite de 5, remoção de links) e 31 de envio.
+
+---
+
 ## 16/12/2026 — Insight do último contato (Gmail)
 
 - **Dados:** 18 insights (resumo de 2–3 frases, sem links, valores, documentos ou telefones) gravados em `wpf_painel_gmail`, chave `insights` (tabela própria do painel; nada do CRM/Dash foi alterado). Países: Eslováquia, Quirguistão, Lituânia, Vietnã, Holanda, Áustria, Portugal, Bulgária (SPT e Hristina) e 9 só com envio.
