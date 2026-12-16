@@ -314,7 +314,6 @@ function drawerM(pais){
  kv('Torneio',m.tn?m.tn+(m.ini?' · '+br(m.ini)+(m.fim?' a '+br(m.fim):''):''):'Sem torneio registrado');
  if(m.nota)kv('Nota',m.nota);
  kv('Último contato (Gmail)',ucView(pais));
- if(INSIGHTS[pais]&&INSIGHTS[pais].texto)kv('Insight',INSIGHTS[pais].texto+(INSIGHTS[pais].em?' ('+br(String(INSIGHTS[pais].em).slice(0,10))+')':''));
  const crm=el('div','fixed','Buscando no CRM…');kv('CRM',crm);
  $('ov').classList.add('open');$('dr').classList.add('open');$('dr').setAttribute('aria-hidden','false');
  (async()=>{try{
@@ -423,10 +422,9 @@ function nvRender(){
  NOV.forEach(it=>{
   const row=el('div','');row.style.cssText='margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap';
   row.appendChild(el('span','',it.pais+': '+it.txt));
-  if(it.link){const l=el('a','','abrir o e-mail');l.href=it.link;l.target='_blank';l.rel='noopener noreferrer';row.appendChild(l);}
   if(it.grava){const b=el('button','btn',it.rotulo);b.addEventListener('click',async()=>{b.disabled=true;b.textContent='Registrando…';
     try{await gravaAuto(it.grava);await auto();NOV=NOV.filter(x=>x!==it);funil();nvRender();}catch(e){b.disabled=false;b.textContent=it.rotulo;row.appendChild(el('span','chk err','Não registrou: '+((e&&e.message)||e)));}});row.appendChild(b);}
-  box.appendChild(row);});
+  box.appendChild(row);const ie=insightEl(it.pais);if(ie)box.appendChild(ie);});
  if(REM.length){
   const h=el('div','');h.style.cssText='margin-top:12px';h.appendChild(el('b','','Remetentes novos '));h.appendChild(el('span','fx','· e-mails recebidos nos últimos 14 dias de endereços que o painel não vigia (sem colegas e sem automáticos). Só nome, assunto e data são guardados.'));box.appendChild(h);
   REM.forEach(x=>{
@@ -446,6 +444,16 @@ function nvRender(){
  }
 }
 async function nvFatos(){try{const j=await window.dashWorker('/google/painel/novidades','GET');FATOS=(j.novidades&&j.novidades.paises)||{};ASSOCP=j.assocPais||{};INSIGHTS=j.insights||{};}catch(e){}}
+function insightEl(key){
+ const i=INSIGHTS[key];if(!i||!i.texto)return null;
+ const F=FATOS[key]||{},ult=(F.lastIn||'')>(F.lastOut||'')?(F.lastIn||''):(F.lastOut||'');
+ const d=el('div','');d.style.cssText='margin-top:4px;font-size:12px;line-height:1.45';
+ d.appendChild(el('span','',i.texto));
+ const em=i.em?br(String(i.em).slice(0,10)):'';
+ if(ult&&i.ate&&ult>i.ate)d.appendChild(el('span','chk warn',' (Insight de '+em+'; há e-mail mais novo, de '+br(ult.slice(0,10))+'. Peça à Claude para atualizar.)'));
+ else if(em)d.appendChild(el('span','fx',' (insight de '+em+')'));
+ return d;
+}
 function ucLinha(F){
  const dd=x=>br(String(x).slice(0,10)),a=F.lastIn||'',b=F.lastOut||'';
  const de=F.inDe?' de '+F.inDe:'',por=F.outPor?' por '+F.outPor:'';
@@ -454,8 +462,8 @@ function ucLinha(F){
 function ucAbas(pais){
  const ab=[],vistos={};
  (ASSOCP[pais]||[]).forEach(x=>{const g=x.grupo||'Outros';(vistos[g]=vistos[g]||[]).push(x.email);});
- Object.keys(vistos).forEach(g=>{const k=g==='Outros'?pais:pais+'||'+g;const F=FATOS[g==='Outros'?pais:k];ab.push({rot:g,emails:vistos[g],F:F&&(F.lastIn||F.lastOut)?F:null});});
- if(FATOS[pais]&&(FATOS[pais].lastIn||FATOS[pais].lastOut)&&!ab.some(x=>x.rot==='Outros'))ab.unshift({rot:'Contato do funil',emails:[],F:FATOS[pais]});
+ Object.keys(vistos).forEach(g=>{const k=g==='Outros'?pais:pais+'||'+g;const F=FATOS[k];ab.push({rot:g,key:k,emails:vistos[g],F:F&&(F.lastIn||F.lastOut)?F:null});});
+ if(FATOS[pais]&&(FATOS[pais].lastIn||FATOS[pais].lastOut)&&!ab.some(x=>x.rot==='Outros'))ab.unshift({rot:'Contato do funil',key:pais,emails:[],F:FATOS[pais]});
  return ab;
 }
 function ucTexto1(ab){
@@ -466,7 +474,7 @@ function ucView(pais){
  const box=el('div','');const ab=ucAbas(pais);
  if(!ab.length){box.appendChild(el('span','','Nenhum e-mail vinculado a este país. Vincule em "Remetentes novos" (caixa de novidades do funil).'));return box;}
  const txt=el('div','');txt.style.marginTop='6px';
- const show=i=>{[...bar.children].forEach((b,j)=>b.classList.toggle('on',j===i));txt.textContent=(ab.length>1?'':ab[0].rot+': ')+ucTexto1(ab[i]);};
+ const show=i=>{[...bar.children].forEach((b,j)=>b.classList.toggle('on',j===i));txt.replaceChildren(document.createTextNode((ab.length>1?'':ab[0].rot+': ')+ucTexto1(ab[i])));const ie=insightEl(ab[i].key);if(ie)txt.appendChild(ie);};
  const bar=el('div','');bar.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
  if(ab.length>1){ab.forEach((x,i)=>{const b=el('button','chip',x.rot);b.addEventListener('click',()=>show(i));bar.appendChild(b);});box.appendChild(bar);}
  box.appendChild(txt);show(0);return box;
@@ -571,6 +579,8 @@ function drawer(pais){
  const b=$('db');b.replaceChildren();
  const kv=(k,v)=>{const d=el('div','kv');d.appendChild(el('span','k',k));d.appendChild(el('span','',v||'—'));b.appendChild(d);};
  kv('Contato',A.contato||r.candidato);kv('Torneio / org.',r.organizacao);kv('✔ Feito',r.o_que_aconteceu);kv('Falta fazer',(r.proxima_acao||'')+(r.proxima_data?' · '+br(r.proxima_data):''));kv('Atenção',r.ponto_de_atencao);
+ {const F=FATOS[pais],ie=insightEl(pais);
+  if((F&&(F.lastIn||F.lastOut))||ie){const d=el('div','kv');d.appendChild(el('span','k','Último contato (Gmail)'));const v=el('span','');if(F&&(F.lastIn||F.lastOut))v.appendChild(el('div','',ucLinha(F)));if(ie)v.appendChild(ie);d.appendChild(v);b.appendChild(d);}}
  let achouAgora=false;
  A.acoes.forEach(a=>{
   const feito=ST.done[pais+':'+a.id]||a.feitoEm;

@@ -2414,7 +2414,8 @@ async function rotaPainelGmail(env, request, url) {
   const n = await painelLer(env, "novidades");
   const v = await painelLer(env, "vigiar");
   const tri = await painelTriagem(env);
-  return jsonChat({ novidades: (n && n.dados) || null, vigiados: v && v.dados && v.dados.paises ? v.dados.paises.length : 0, ignorados: tri.ignorados, associados: Object.keys(tri.associados), assocPais: Object.entries(tri.associados).reduce((o, [e, x]) => { if (x && x.pais) (o[x.pais] = o[x.pais] || []).push({ email: e, grupo: x.grupo || "" }); return o; }, {}) });
+  const ins = await painelLer(env, "insights");
+  return jsonChat({ insights: (ins && ins.dados && typeof ins.dados === "object") ? ins.dados : {}, novidades: (n && n.dados) || null, vigiados: v && v.dados && v.dados.paises ? v.dados.paises.length : 0, ignorados: tri.ignorados, associados: Object.keys(tri.associados), assocPais: Object.entries(tri.associados).reduce((o, [e, x]) => { if (x && x.pais) (o[x.pais] = o[x.pais] || []).push({ email: e, grupo: x.grupo || "" }); return o; }, {}) });
 }
 
 // ── Chamadas à API do Google em nome da pessoa ──

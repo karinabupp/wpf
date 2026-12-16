@@ -12,6 +12,15 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 16/12/2026 — Insight do último contato (Gmail)
+
+- **Dados:** 18 insights (resumo de 2–3 frases, sem links, valores, documentos ou telefones) gravados em `wpf_painel_gmail`, chave `insights` (tabela própria do painel; nada do CRM/Dash foi alterado). Países: Eslováquia, Quirguistão, Lituânia, Vietnã, Holanda, Áustria, Portugal, Bulgária (SPT e Hristina) e 9 só com envio.
+- **Worker:** `GET /google/painel/novidades` passa a devolver também `insights` (mudança aditiva de 1 linha).
+- **Painel:** a caixa "Novidades do Gmail" mostra o insight no lugar do link "abrir o e-mail"; o mesmo aparece em "Último contato" no card do país e, nos membros, por botão de contato. Se chegou e-mail mais novo que o insight, aparece o aviso para pedir atualização.
+- Testado: 40 verificações no worker, 31 de envio e os fluxos do painel (t18–t25).
+
+---
+
 ## 16/12/2026 — Bulgária no CRM e "Último contato" por contato (menu no card)
 
 - **CRM (members2, gravado 16/12 com backup `bkp_members2_2026-12-16_bulgaria_contatos`, revisão 59 → 60):** Bulgária ganhou as organizações **Smart Poker Tour** (tipo Federação; membro; presidente Simeon Tsonev, contato Mariya Arabadzhieva) e **National Federation of Tournament Poker of Bulgaria (em contato)** (tipo Outros; Hristina Nikolova, fundadora, só em contato, não é membro e não tem relação com o SPT), 3 contatos, `partner` = Smart Poker Tour e a interação `int_cl_bg01` (16/12). Status "Membro" e todo o resto preservados (conferido contra o backup).
