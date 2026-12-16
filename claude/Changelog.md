@@ -21,6 +21,7 @@ Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado exis
 - **`index.html`:** a guia Forms (planilha de respostas) passa a aparecer também na CBTH. `FSH_FORMS` virou `FSH_FORMS_POR_ORG`: a WPF continua com os mesmos dois formulários; a CBTH vê só o do CBPE 2027. Nada mais mudou (11 linhas novas, 4 alteradas). Checagem de sintaxe dos scripts com o mesmo resultado antes e depois (o único alerta é o trecho com `<script>` dentro de texto, já existente).
 - **Permissão:** usa a já existente `fshVer` (sem função nova).
 - **Ajuste (15:10):** a pergunta de forma de pagamento passa a aparecer para todas as federações, não só para quem responde Sim (só dado em `wpf_forms`; a de atletas continua só para Sim).
+- **Ajuste (15:12):** rótulo da pergunta encurtado para "Forma de pagamento".
 
 ---
 

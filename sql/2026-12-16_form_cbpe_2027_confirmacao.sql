@@ -13,7 +13,7 @@ insert into wpf_forms (id, title, status, description, questions) values (
     {"id":"confirma","type":"multiple_choice","label":"A federação confirma participação no CBPE 2027 (19 a 22 de julho, em São Paulo)?","section":"Participação","required":true,
      "options":["Sim","Não","Ainda não sei"]},
     {"id":"atletas","type":"text","short":true,"label":"Quantos atletas a federação pretende levar?","section":"Participação","required":true,"show_if":{"q":"confirma","eq":"Sim"}},
-    {"id":"pagamento","type":"multiple_choice","label":"Forma de pagamento da cota","section":"Participação","required":true,
+    {"id":"pagamento","type":"multiple_choice","label":"Forma de pagamento","section":"Participação","required":true,
      "options":["À vista","Parcelado em até 6x"],
      "description":"O pagamento total, ou a primeira parcela, deve ser feito até 31/01/2027."},
     {"id":"observacoes","type":"text","label":"Observações","section":"Observações","required":false}
@@ -24,3 +24,4 @@ insert into wpf_forms (id, title, status, description, questions) values (
 -- (sem show_if). Aplicado com:
 -- update wpf_forms set questions = (select jsonb_agg(case when q->>'id'='pagamento' then q - 'show_if' else q end order by o)
 --   from jsonb_array_elements(questions) with ordinality t(q,o)), updated_at = now() where id='cbth-cbpe-2027-confirmacao';
+-- 16/12 (15:12): rótulo da pergunta "pagamento" encurtado para "Forma de pagamento" (jsonb_set no label).
