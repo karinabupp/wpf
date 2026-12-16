@@ -26,3 +26,4 @@ insert into wpf_forms (id, title, status, description, questions) values (
 --   from jsonb_array_elements(questions) with ordinality t(q,o)), updated_at = now() where id='cbth-cbpe-2027-confirmacao';
 -- 16/12 (15:12): rótulo da pergunta "pagamento" encurtado para "Forma de pagamento" (jsonb_set no label).
 -- 16/12 (15:12): pergunta "atletas" retirada a pedido da Isabela (nenhuma resposta existia).
+-- 16/12 (15:14): aviso "pagamento total ou 1ª parcela até 31/01/2027" retirado da pergunta "pagamento" (q - 'description').

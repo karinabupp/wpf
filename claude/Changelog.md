@@ -23,6 +23,7 @@ Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado exis
 - **Ajuste (15:10):** a pergunta de forma de pagamento passa a aparecer para todas as federações, não só para quem responde Sim (só dado em `wpf_forms`; a de atletas continua só para Sim).
 - **Ajuste (15:12):** rótulo da pergunta encurtado para "Forma de pagamento".
 - **Ajuste (15:12):** pergunta de quantidade de atletas retirada; o formulário fica com 6 perguntas (nenhuma resposta tinha sido enviada).
+- **Ajuste (15:14):** retirado da pergunta de pagamento o aviso "o pagamento total, ou a primeira parcela, deve ser feito até 31/01/2027".
 
 ---
 
