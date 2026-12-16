@@ -12,6 +12,14 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 16/12/2026 — Bulgária no CRM e "Último contato" por contato (menu no card)
+
+- **CRM (members2, gravado 16/12 com backup `bkp_members2_2026-12-16_bulgaria_contatos`, revisão 59 → 60):** Bulgária ganhou as organizações **Smart Poker Tour** (tipo Federação; membro; presidente Simeon Tsonev, contato Mariya Arabadzhieva) e **National Federation of Tournament Poker of Bulgaria (em contato)** (tipo Outros; Hristina Nikolova, fundadora, só em contato, não é membro e não tem relação com o SPT), 3 contatos, `partner` = Smart Poker Tour e a interação `int_cl_bg01` (16/12). Status "Membro" e todo o resto preservados (conferido contra o backup).
+- **Painel, aba Membros:** card da Bulgária mostra o Smart Poker Tour como membro (presidente e contato) e a Hristina como "Em contato". **Último contato (Gmail)** agora tem **botões de menu, um por contato ou organização**; cada um mostra "Recebido de Fulano em dd/mm · nosso último envio por Beltrana: dd/mm".
+- **Triagem:** ao associar um e-mail, campo opcional **"contato ou organização"**; sem nome vai para "Outros". Vínculos da Bulgária já gravados (Mariya → Smart Poker Tour; Hristina → Hristina Nikolova).
+- **Worker:** o último envio passa a contar também e-mails de outros membros da equipe (ex.: resposta da Karina), com nome de quem enviou/recebeu; a contagem de tentativas segue só da Isabela. `assocPais` agora devolve `{email, grupo}`.
+- Testado com Gmail simulado (38 verificações no worker e o fluxo do painel).
+
 ## 16/12/2026 — Painel de ação na Dash: membros na triagem e "Último contato"
 
 - **Associar a este país** agora lista o funil e também todos os países da aba Membros (sem repetir nomes), além do campo "ou outro país".

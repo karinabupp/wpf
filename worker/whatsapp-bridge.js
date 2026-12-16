@@ -2251,7 +2251,7 @@ function fatosDoPainel(vigiar, threads, minhaConta, linkDe) {
   (threads || []).forEach(t => (t.messages || []).forEach(m => {
     const h = {};
     ((m.payload && m.payload.headers) || []).forEach(x => { h[String(x.name).toLowerCase()] = x.value; });
-    linhas.push({ t: t.id, from: painelEmailDe(h.from), to: String(h.to || "").split(",").map(painelEmailDe).filter(Boolean), d: new Date(Number(m.internalDate) || 0).toISOString() });
+    linhas.push({ t: t.id, nome: String(h.from || "").replace(/<[^>]*>/g, "").replace(/["\r\n]/g, "").trim(), from: painelEmailDe(h.from), to: String(h.to || "").split(",").map(painelEmailDe).filter(Boolean), d: new Date(Number(m.internalDate) || 0).toISOString() });
   }));
   const fatos = {};
   for (const p of vigiar) {
@@ -2261,11 +2261,14 @@ function fatosDoPainel(vigiar, threads, minhaConta, linkDe) {
     const msgs = linhas.filter(m => ths.has(m.t));
     const ext = msgs.filter(m => m.from && !painelInterno(m.from) && !painelAuto(m.from));
     const mine = msgs.filter(m => m.from === minhaConta && m.to.some(x => x && !painelInterno(x)));
-    if (!ext.length && !mine.length) continue;
+    const equipe = msgs.filter(m => m.from && painelInterno(m.from) && !painelAuto(m.from) && m.to.some(x => x && !painelInterno(x)));
+    if (!ext.length && !equipe.length) continue;
     const ultimo = a => a.map(m => m.d).sort().pop() || "";
     const ultimaExt = ext.slice().sort((a, b) => (a.d < b.d ? -1 : 1)).pop();
     const daPrincipal = p.principal ? mine.filter(m => m.t === p.principal) : [];
-    fatos[p.pais] = { lastIn: ultimo(ext), lastOut: ultimo(mine), link: ultimaExt ? linkDe(ultimaExt.t) : "", nPrincipal: daPrincipal.length, quandoPrincipal: ultimo(daPrincipal) };
+    const ultimaEq = equipe.slice().sort((a, b) => (a.d < b.d ? -1 : 1)).pop();
+    const nomeDe = x => (x && x.nome ? x.nome : "").split(/\s+/)[0].slice(0, 20);
+    fatos[p.pais] = { lastIn: ultimo(ext), lastOut: ultimo(equipe), inDe: nomeDe(ultimaExt), outPor: nomeDe(ultimaEq), link: ultimaExt ? linkDe(ultimaExt.t) : "", nPrincipal: daPrincipal.length, quandoPrincipal: ultimo(daPrincipal) };
   }
   return fatos;
 }
@@ -2300,8 +2303,9 @@ async function painelGmailRodada(env, forcar) {
   const tri = await painelTriagem(env);
   Object.entries(tri.associados).forEach(([email, a]) => {
     if (!a || !a.pais) return;
-    let p = vigiar.find(x => x.pais === a.pais);
-    if (!p) { p = { pais: a.pais, enderecos: [], threads: [], principal: "" }; vigiar.push(p); }
+    const chave = a.grupo ? `${a.pais}||${a.grupo}` : a.pais;
+    let p = vigiar.find(x => x.pais === chave);
+    if (!p) { p = { pais: chave, enderecos: [], threads: [], principal: "" }; vigiar.push(p); }
     if (!p.enderecos.includes(email)) p.enderecos.push(email);
     if (a.thread && !p.threads.includes(a.thread)) p.threads.push(a.thread);
   });
@@ -2378,7 +2382,9 @@ async function rotaPainelGmail(env, request, url) {
       if (!pais || pais.length > 60) return jsonChat({ erro: "país inválido" }, 400);
       if (thread && !/^[A-Za-z0-9]{8,40}$/.test(thread)) return jsonChat({ erro: "conversa inválida" }, 400);
       if (Object.keys(tri.associados).length >= 200) return jsonChat({ erro: "associações demais" }, 400);
-      tri.associados[email] = { pais, thread, por: a.pessoa.nome_tasks, em: new Date().toISOString() };
+      const grupo = String(corpo.grupo || "").replace(/[\r\n|]/g, " ").trim();
+      if (grupo.length > 60) return jsonChat({ erro: "nome do contato muito longo" }, 400);
+      tri.associados[email] = { pais, thread, ...(grupo ? { grupo } : {}), por: a.pessoa.nome_tasks, em: new Date().toISOString() };
     } else return jsonChat({ erro: "ação inválida" }, 400);
     tri.ignorados = tri.ignorados.slice(-300);
     const g = await painelGuardar(env, "triagem", tri);
@@ -2408,7 +2414,7 @@ async function rotaPainelGmail(env, request, url) {
   const n = await painelLer(env, "novidades");
   const v = await painelLer(env, "vigiar");
   const tri = await painelTriagem(env);
-  return jsonChat({ novidades: (n && n.dados) || null, vigiados: v && v.dados && v.dados.paises ? v.dados.paises.length : 0, ignorados: tri.ignorados, associados: Object.keys(tri.associados), assocPais: Object.entries(tri.associados).reduce((o, [e, x]) => { if (x && x.pais) (o[x.pais] = o[x.pais] || []).push(e); return o; }, {}) });
+  return jsonChat({ novidades: (n && n.dados) || null, vigiados: v && v.dados && v.dados.paises ? v.dados.paises.length : 0, ignorados: tri.ignorados, associados: Object.keys(tri.associados), assocPais: Object.entries(tri.associados).reduce((o, [e, x]) => { if (x && x.pais) (o[x.pais] = o[x.pais] || []).push({ email: e, grupo: x.grupo || "" }); return o; }, {}) });
 }
 
 // ── Chamadas à API do Google em nome da pessoa ──
