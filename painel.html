@@ -313,6 +313,8 @@ function drawerM(pais){
  kv('Eventos',Object.keys(LEG).filter(k=>m.fl.includes(k)).map(k=>LEG[k]).join(' · ')||'Nenhum registrado');
  kv('Torneio',m.tn?m.tn+(m.ini?' · '+br(m.ini)+(m.fim?' a '+br(m.fim):''):''):'Sem torneio registrado');
  if(m.nota)kv('Nota',m.nota);
+ kv('Último contato (Gmail)',ucTexto(pais));
+ if(INSIGHTS[pais]&&INSIGHTS[pais].texto)kv('Insight',INSIGHTS[pais].texto+(INSIGHTS[pais].em?' ('+br(String(INSIGHTS[pais].em).slice(0,10))+')':''));
  const crm=el('div','fixed','Buscando no CRM…');kv('CRM',crm);
  $('ov').classList.add('open');$('dr').classList.add('open');$('dr').setAttribute('aria-hidden','false');
  (async()=>{try{
@@ -413,7 +415,7 @@ async function gmailScan(forcar){
 
 // ---- Gmail na Dash (etapa 4): o worker lê todo dia útil às 9h; aqui só mostramos e registramos com um clique
 const EMAIL_OK=x=>/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/.test(x);
-let NOV=[],NOVINFO='',REM=[];
+let NOV=[],NOVINFO='',REM=[],FATOS={},ASSOCP={},INSIGHTS={};
 function nvRender(){
  const box=$('nvg');if(!box)return;box.style.display='block';box.replaceChildren();
  box.appendChild(el('b','','Novidades do Gmail ')) ;box.appendChild(el('span','fx',NOVINFO));
@@ -432,15 +434,24 @@ function nvRender(){
    row.appendChild(el('span','',x.nome+' <'+x.email+'> · "'+x.assunto+'" · '+br(x.data)));
    if(x.link){const l=el('a','','abrir o e-mail');l.href=x.link;l.target='_blank';l.rel='noopener noreferrer';row.appendChild(l);}
    const sel=el('select','');const o0=el('option','','País…');o0.value='';sel.appendChild(o0);
-   PIPE.map(r=>r.pais).sort().forEach(pn=>{const o=el('option','',pn);o.value=pn;sel.appendChild(o);});
+   [...new Set(PIPE.map(r=>r.pais).concat((D.membros||[]).map(m=>m.pais)))].sort().forEach(pn=>{const o=el('option','',pn);o.value=pn;sel.appendChild(o);});
    const outro=el('input','');outro.placeholder='ou outro país';outro.style.width='110px';
    const ba=el('button','btn','Associar a este país'),bi=el('button','btn g','Ignorar');
    const fim=txt=>{REM=REM.filter(y=>y!==x);nvRender();if(txt){const m=el('div','fx',txt);$('nvg').appendChild(m);}};
-   const post=async(corpo,txt,b)=>{ba.disabled=true;bi.disabled=true;try{await window.dashWorker('/google/painel/triagem','POST',corpo);fim(txt);}catch(e){ba.disabled=false;bi.disabled=false;row.appendChild(el('span','chk err','Não salvou: '+((e&&e.message)||e)));}};
+   const post=async(corpo,txt,b)=>{ba.disabled=true;bi.disabled=true;try{await window.dashWorker('/google/painel/triagem','POST',corpo);if(corpo.acao==='associar')await nvFatos();fim(txt);}catch(e){ba.disabled=false;bi.disabled=false;row.appendChild(el('span','chk err','Não salvou: '+((e&&e.message)||e)));}};
    ba.addEventListener('click',()=>{const pais=(outro.value.trim()||sel.value);if(!pais){row.appendChild(el('span','chk err','Escolha o país.'));return;}post({acao:'associar',email:x.email,pais,thread:x.thread||''},x.nome+' ficou associado a '+pais+'. Passa a ser vigiado na próxima leitura (amanhã às 9h, ou "Ler Gmail agora"). O card do país não é criado por aqui.');});
    bi.addEventListener('click',()=>post({acao:'ignorar',email:x.email},''));
    row.append(sel,outro,ba,bi);box.appendChild(row);});
  }
+}
+async function nvFatos(){try{const j=await window.dashWorker('/google/painel/novidades','GET');FATOS=(j.novidades&&j.novidades.paises)||{};ASSOCP=j.assocPais||{};INSIGHTS=j.insights||{};}catch(e){}}
+function ucTexto(pais){
+ const F=FATOS[pais],dd=x=>br(String(x).slice(0,10));
+ if(F&&(F.lastIn||F.lastOut)){
+  const a=F.lastIn||'',b=F.lastOut||'';
+  return a>=b?'Recebido do contato em '+dd(a)+(b?' · nosso último envio: '+dd(b):''):'Enviado por nós em '+dd(b)+(a?' · último do contato: '+dd(a):'');}
+ if((ASSOCP[pais]||[]).length)return 'E-mail vinculado ('+ASSOCP[pais].join(', ')+'). Aparece após a próxima leitura do Gmail.';
+ return 'Nenhum e-mail vinculado a este país. Vincule em "Remetentes novos" (caixa de novidades do funil).';
 }
 async function gmailDash(agora){
  const box=$('nvg');if(!box||!window.dashWorker)return;
@@ -452,7 +463,7 @@ async function gmailDash(agora){
   let j,aviso='';
   if(agora===true){try{j=await window.dashWorker('/google/painel/novidades','POST',{agora:true});}catch(e){aviso=' ('+e.message+')';j=await window.dashWorker('/google/painel/novidades','GET');}}
   else j=await window.dashWorker('/google/painel/novidades','GET');
-  const n=j&&j.novidades;NOV=[];REM=((n&&n.remetentes)||[]).filter(x=>!(j.ignorados||[]).includes(x.email)&&!(j.associados||[]).includes(x.email));
+  const n=j&&j.novidades;FATOS=(n&&n.paises)||{};ASSOCP=j.assocPais||{};INSIGHTS=j.insights||{};NOV=[];REM=((n&&n.remetentes)||[]).filter(x=>!(j.ignorados||[]).includes(x.email)&&!(j.associados||[]).includes(x.email));
   if(!n){NOVINFO='· ainda não foi lido; a primeira leitura é no próximo dia útil às 9h, ou clique em "Ler Gmail agora" (conta da Isabela).'+aviso;nvRender();return;}
   const d=new Date(n.lidoEm);NOVINFO='· lido em '+br(n.dia)+' às '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' (conta da Isabela)'+aviso;
   const dd=x=>String(x).slice(0,10);const recente=x=>x&&(Date.now()-new Date(x).getTime())<45*864e5;

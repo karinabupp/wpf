@@ -2383,6 +2383,13 @@ async function rotaPainelGmail(env, request, url) {
     tri.ignorados = tri.ignorados.slice(-300);
     const g = await painelGuardar(env, "triagem", tri);
     if (!g.ok) return jsonChat({ erro: "não consegui guardar" }, 502);
+    if (corpo.acao === "associar") {
+      // Lê o Gmail já, para o "último contato" do país não ficar vazio até amanhã (no máximo a cada 2 min).
+      try {
+        const ant = await painelLer(env, "novidades");
+        if (!(ant && ant.dados && ant.dados.lidoEm && Date.now() - new Date(ant.dados.lidoEm).getTime() < 2 * 60000)) await painelGmailRodada(env, true);
+      } catch (e) { console.log("painel leitura após associar:", e && e.message); }
+    }
     await sb(env, TAB_AUDIT, { method: "POST", prefer: "return=minimal", body: [{ pessoa: a.pessoa.nome_tasks, secao: "painel_triagem", acao: corpo.acao, depois: { email, pais: corpo.pais || null } }] });
     return jsonChat({ ok: true });
   }
@@ -2401,7 +2408,7 @@ async function rotaPainelGmail(env, request, url) {
   const n = await painelLer(env, "novidades");
   const v = await painelLer(env, "vigiar");
   const tri = await painelTriagem(env);
-  return jsonChat({ novidades: (n && n.dados) || null, vigiados: v && v.dados && v.dados.paises ? v.dados.paises.length : 0, ignorados: tri.ignorados, associados: Object.keys(tri.associados) });
+  return jsonChat({ novidades: (n && n.dados) || null, vigiados: v && v.dados && v.dados.paises ? v.dados.paises.length : 0, ignorados: tri.ignorados, associados: Object.keys(tri.associados), assocPais: Object.entries(tri.associados).reduce((o, [e, x]) => { if (x && x.pais) (o[x.pais] = o[x.pais] || []).push(e); return o; }, {}) });
 }
 
 // ── Chamadas à API do Google em nome da pessoa ──

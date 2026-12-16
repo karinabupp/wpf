@@ -12,6 +12,13 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 16/12/2026 — Painel de ação na Dash: membros na triagem e "Último contato"
+
+- **Associar a este país** agora lista o funil e também todos os países da aba Membros (sem repetir nomes), além do campo "ou outro país".
+- **Aba Membros:** nova linha **"Último contato (Gmail)"** no card do país, a partir da leitura diária (sem link): "Recebido do contato em dd/mm · nosso último envio: dd/mm" (ou o inverso). Se o e-mail foi vinculado e ainda não lido, mostra "E-mail vinculado… aparece após a próxima leitura"; sem vínculo, orienta a vincular em "Remetentes novos". Espaço do "Insight" já reservado (aparece quando houver texto salvo; ainda não é gerado).
+- **Worker:** ao associar, a leitura do Gmail roda na hora (no máximo a cada 2 min); `GET /google/painel/novidades` devolve também os e-mails vinculados por país (`assocPais`). Nenhuma tabela nova nem gravação no Dash/CRM.
+- Testado com Gmail simulado (32 verificações no worker e o fluxo do painel).
+
 ## 16/12/2026 — Painel de ação na Dash: remetentes novos (triagem do Gmail)
 
 - **Leitura diária:** além dos países vigiados, o worker lista e-mails recebidos pela Isabela nos últimos 14 dias de endereços que o painel não vigia (sem colegas `@worldpokerfederation.org`, sem automáticos/newsletters, sem promoções/social/atualizações). Guarda só nome, e-mail, assunto (80 caracteres), data e link; nunca o texto. Máximo de 30 itens.
