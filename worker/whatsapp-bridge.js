@@ -2210,6 +2210,135 @@ async function rotaPainelEnviar(env, request) {
   return jsonChat({ ok: true, id: env2.dados && env2.dados.id, threadId: env2.dados && env2.dados.threadId, de: conta.sendAsEmail || c.email });
 }
 
+// ── Painel de ação na Dash: Gmail diário (etapa 4, 14/12) ──
+// Meio-termo: o worker LÊ o Gmail da Isabela uma vez por dia útil (a partir das
+// 9h, na rodada do Google) e guarda só os FATOS (datas e link, nunca o texto).
+// Quem decide e REGISTRA no Dash/CRM é o painel, com um clique e com backup.
+// O worker não grava nada no Dash nem no CRM. Só acrescenta; não muda o resto.
+const TAB_PAINEL_GMAIL = "wpf_painel_gmail";
+const PAINEL_GMAIL_CONTA = "isabela@worldpokerfederation.org";
+const painelInterno = a => /@worldpokerfederation\.org$/.test(a);
+const painelAuto = a => /(no-?reply|mailer-daemon|calendar|read\.ai|notification|invitations?@|mailsuite|mailtrack)/i.test(a);
+const painelEmailDe = s => { const m = String(s || "").match(/[\w.+'-]+@[\w.-]+\.[a-z]{2,}/i); return m ? m[0].toLowerCase() : ""; };
+function validarVigiar(corpo) {
+  const lista = corpo && Array.isArray(corpo.paises) ? corpo.paises : null;
+  if (!lista || !lista.length || lista.length > 120) return "lista inválida";
+  const out = [];
+  for (const p of lista) {
+    if (!p || typeof p.pais !== "string" || !p.pais.trim() || p.pais.length > 60) return "país inválido";
+    const enderecos = (Array.isArray(p.enderecos) ? p.enderecos : []).map(x => String(x || "").trim().toLowerCase()).filter(Boolean);
+    const threads = (Array.isArray(p.threads) ? p.threads : []).map(x => String(x || "").trim()).filter(Boolean);
+    if (enderecos.length > 8 || threads.length > 8) return "itens demais";
+    if (!enderecos.every(emailOk) || !threads.every(t => /^[A-Za-z0-9]{8,40}$/.test(t))) return "endereço ou conversa inválido";
+    const principal = p.principal ? String(p.principal) : "";
+    if (principal && !/^[A-Za-z0-9]{8,40}$/.test(principal)) return "conversa principal inválida";
+    out.push({ pais: p.pais.trim(), enderecos, threads, principal });
+  }
+  return out;
+}
+async function painelLer(env, chave) {
+  const r = await sb(env, `${TAB_PAINEL_GMAIL}?select=dados,atualizado_em&chave=eq.${encodeURIComponent(chave)}`);
+  return (r.ok && Array.isArray(r.dados) && r.dados[0]) || null;
+}
+async function painelGuardar(env, chave, dados) {
+  return sb(env, `${TAB_PAINEL_GMAIL}?on_conflict=chave`, { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: [{ chave, dados, atualizado_em: new Date().toISOString() }] });
+}
+// Reduz os fatos de cada país a partir das conversas lidas (puro, sem rede).
+function fatosDoPainel(vigiar, threads, minhaConta, linkDe) {
+  const linhas = [];
+  (threads || []).forEach(t => (t.messages || []).forEach(m => {
+    const h = {};
+    ((m.payload && m.payload.headers) || []).forEach(x => { h[String(x.name).toLowerCase()] = x.value; });
+    linhas.push({ t: t.id, from: painelEmailDe(h.from), to: String(h.to || "").split(",").map(painelEmailDe).filter(Boolean), d: new Date(Number(m.internalDate) || 0).toISOString() });
+  }));
+  const fatos = {};
+  for (const p of vigiar) {
+    const addrs = new Set(p.enderecos);
+    const ths = new Set(p.threads.concat(p.principal ? [p.principal] : []));
+    linhas.forEach(m => { if (addrs.has(m.from) || m.to.some(x => addrs.has(x))) ths.add(m.t); });
+    const msgs = linhas.filter(m => ths.has(m.t));
+    const ext = msgs.filter(m => m.from && !painelInterno(m.from) && !painelAuto(m.from));
+    const mine = msgs.filter(m => m.from === minhaConta && m.to.some(x => x && !painelInterno(x)));
+    if (!ext.length && !mine.length) continue;
+    const ultimo = a => a.map(m => m.d).sort().pop() || "";
+    const ultimaExt = ext.slice().sort((a, b) => (a.d < b.d ? -1 : 1)).pop();
+    const daPrincipal = p.principal ? mine.filter(m => m.t === p.principal) : [];
+    fatos[p.pais] = { lastIn: ultimo(ext), lastOut: ultimo(mine), link: ultimaExt ? linkDe(ultimaExt.t) : "", nPrincipal: daPrincipal.length, quandoPrincipal: ultimo(daPrincipal) };
+  }
+  return fatos;
+}
+async function painelGmailRodada(env, forcar) {
+  const c = await conexaoGoogle(env, PAINEL_GMAIL_CONTA, true);
+  if (!c || !temEscopo(c, "gmail_ler")) return { erro: "Gmail da Isabela não está conectado" };
+  const vig = await painelLer(env, "vigiar");
+  const vigiar = vig && vig.dados && Array.isArray(vig.dados.paises) ? vig.dados.paises : [];
+  if (!vigiar.length) return { erro: "ainda não há lista de vigilância (abra o painel na Dash)" };
+  const dia = hojeSP();
+  if (!forcar) {
+    const sp = new Date(Date.now() - 3 * 3600000);
+    if (sp.getUTCHours() < 9) return { adiado: true };
+    const ant = await painelLer(env, "novidades");
+    if (ant && ant.dados && ant.dados.dia === dia) return { jaLido: true };
+  }
+  // Busca agrupada (poucas chamadas): endereços em blocos de 20.
+  const enderecos = [...new Set(vigiar.flatMap(p => p.enderecos))];
+  const ids = new Set(vigiar.flatMap(p => p.threads.concat(p.principal ? [p.principal] : [])));
+  for (let i = 0; i < enderecos.length; i += 20) {
+    const q = "(" + enderecos.slice(i, i + 20).map(x => `from:${x} OR to:${x}`).join(" OR ") + ") newer_than:60d";
+    const r = await gApi(env, c, `${G_GMAIL}/threads?q=${encodeURIComponent(q)}&maxResults=100`);
+    if (r.ok && r.dados && Array.isArray(r.dados.threads)) r.dados.threads.forEach(t => ids.add(t.id));
+  }
+  const lista = [...ids].slice(0, 200);
+  const lidos = [];
+  for (let i = 0; i < lista.length; i += 50) {
+    const lote = await gmailLote(env, c, lista.slice(i, i + 50).map(id => `threads/${encodeURIComponent(id)}?format=metadata&metadataHeaders=From&metadataHeaders=To&metadataHeaders=Date`));
+    lidos.push(...lote);
+  }
+  if (lista.length && !lidos.length) return { erro: "não consegui ler as conversas" };
+  const paises = fatosDoPainel(vigiar, lidos, c.email.toLowerCase(), t => linkGmail(c.email, t));
+  await painelGuardar(env, "novidades", { dia, lidoEm: new Date().toISOString(), conversas: lidos.length, paises });
+  return { ok: true, paises: Object.keys(paises).length };
+}
+async function painelAcessoLogada(env, request) {
+  const auth = request.headers.get("Authorization") || "";
+  if (!/^Bearer\s+\S+$/.test(auth)) return { resp: jsonChat({ erro: "login necessário" }, 401) };
+  const acesso = await acessoDoToken(auth);
+  if (!acesso) return { resp: jsonChat({ erro: "sem acesso" }, 403) };
+  const rp = await sb(env, `${TAB_PESSOAS}?select=*&nome_tasks=eq.${encodeURIComponent(acesso.nome)}`);
+  const pessoa = rp.ok && rp.dados && rp.dados[0];
+  if (!pessoa) return { resp: jsonChat({ erro: "sem cadastro" }, 403) };
+  return { pessoa };
+}
+async function rotaPainelGmail(env, request, url) {
+  if (request.method === "OPTIONS") return new Response(null, { headers: corsChat() });
+  const a = await painelAcessoLogada(env, request);
+  if (a.resp) return a.resp;
+  if (url.pathname === "/google/painel/vigiar") {
+    if (request.method !== "POST") return jsonChat({ erro: "método" }, 405);
+    let corpo = null;
+    try { corpo = await request.json(); } catch (e) { corpo = null; }
+    const v = validarVigiar(corpo);
+    if (typeof v === "string") return jsonChat({ erro: v }, 400);
+    const r = await painelGuardar(env, "vigiar", { paises: v, por: a.pessoa.nome_tasks, em: new Date().toISOString() });
+    return r.ok ? jsonChat({ ok: true, paises: v.length }) : jsonChat({ erro: "não consegui guardar a lista" }, 502);
+  }
+  if (request.method === "POST") {
+    // "Ler agora": só a Isabela (é o Gmail dela), no máximo a cada 10 minutos.
+    let corpo = null;
+    try { corpo = await request.json(); } catch (e) { corpo = null; }
+    if (!corpo || corpo.agora !== true) return jsonChat({ erro: "pedido inválido" }, 400);
+    if (String(a.pessoa.email || "").toLowerCase() !== PAINEL_GMAIL_CONTA) return jsonChat({ erro: "só a Isabela pode pedir a leitura do Gmail dela" }, 403);
+    const ant = await painelLer(env, "novidades");
+    if (ant && ant.dados && ant.dados.lidoEm && Date.now() - new Date(ant.dados.lidoEm).getTime() < 10 * 60000) return jsonChat({ erro: "lido há menos de 10 minutos" }, 429);
+    const r = await painelGmailRodada(env, true).catch(e => ({ erro: String(e && e.message || e) }));
+    if (r.erro) return jsonChat({ erro: r.erro }, 502);
+  }
+  if (request.method !== "GET" && request.method !== "POST") return jsonChat({ erro: "método" }, 405);
+  const n = await painelLer(env, "novidades");
+  const v = await painelLer(env, "vigiar");
+  return jsonChat({ novidades: (n && n.dados) || null, vigiados: v && v.dados && v.dados.paises ? v.dados.paises.length : 0 });
+}
+
 // ── Chamadas à API do Google em nome da pessoa ──
 async function googleAcesso(env, conexao) {
   const c = _gToken.get(conexao.email);
@@ -4926,7 +5055,12 @@ export default {
       // A pergunta "é proposital?" de prazo no fds sai nos dias úteis antes.
       if (pjEhFds(Date.now())) return;
       // Google tem a rodada dele (meia hora depois), pra não somar chamadas com as outras.
-      if (event.cron === CRON_GOOGLE) { await googleRodada(env); return; }
+      if (event.cron === CRON_GOOGLE) {
+        await googleRodada(env);
+        // Painel na Dash (etapa 4): leitura diária do Gmail; depois da rodada existente e isolada dela.
+        try { await painelGmailRodada(env, false); } catch (e) { console.log("painel gmail:", e && e.message); }
+        return;
+      }
       if (event.cron !== CRON_HORA_FIXA) { try { await readaiRodada(env); } catch (e) { console.log("erro no Read AI:", e && e.message); } }
       await rodadaProativa(env, event.cron);
     })().catch(e => console.log("erro na rodada:", e && e.message));
@@ -4985,6 +5119,7 @@ export default {
     }
     if (url.pathname === "/google/status" || url.pathname === "/google/desconectar") return rotaGoogleDash(env, request, url);
     if (url.pathname === "/google/painel/enviar") return rotaPainelEnviar(env, request);
+    if (url.pathname === "/google/painel/vigiar" || url.pathname === "/google/painel/novidades") return rotaPainelGmail(env, request, url);
     if (url.pathname.startsWith("/admin/")) return rotaAdmin(env, request, url);
 
     if (url.pathname === "/readai/conectar" && (request.method === "GET" || request.method === "POST")) {
@@ -5008,5 +5143,5 @@ export default {
 };
 
 // Exportado só pros testes.
-export const _teste = { validarEnvioPainel, montarMimePainel, rotaPainelEnviar, pjEntregarSistema, fimDoConvite, avisoEmailVencido, pendentesDe, aplicarAvisosEmail, passarPraKarina, pjJuntarSlack, pjMsgVenceHoje, pjGrupoContexto, pjOrdenarPorGrupo, pjTiraContexto, pjRodada, pjDespachar, pjPlanejarDia, pjTratarConversa, pjRevisar, pjMsgTarefa, pjMsgResumo, pjTrava, pjEstado, pjOrdenar, pjManutencao, somenteEmail, ehAvisoEmail, _gToken, googleRodada, gmailNovos, gmailSemResposta, rotaGoogleConectar, rotaGoogleRetorno, rotaGoogleDash, googleStateOk, googleState, usarFerramentaGoogle, executarGoogle, ferramentasGoogle, montarEmail, emailAutomatico, diasUteisEntre, tratarMensagem, desconectarGoogle, gmailLote, CRON_GOOGLE, janelaAberta, rotaChatDash, rotaAdmin, senhaProvisoria, formatoOpcoes, encurtarOpcao, validarCriacao, terminaEmPergunta, opcoesParaPergunta, buscarTasks, condensarEntregaveis, avisosDoSlack, textoMensagensSlack, resumoSimples, resumoAlertas, instrucoes, donosTexto, paraWhats, agruparAvisos, opcoesDoAviso, textoDetalhes, descricaoGrupo, escreverAvisos, mandarAvisos, sincronizarAvisos, prefixoNo, diasUteisAtras, alvoDaChave, donosDoAlvo, assinaturaMetaOk, limpo, processarEmails, extrairEmails, extrairCodigo, candidatosDoItem, readaiRodada, tokenReadAI, buscarReunioes, compararReuniao, detectarAvisos, rodadaProativa, CRON_HORA_FIXA, formatoOpcoes, corpoInterativo, separarOpcoes, ehSim, ehNao, normalizar, indexar, retratar, mudancasDesde, resumoAlertas, quadroCompleto, buscarTasks, buscarMembers,
+export const _teste = { validarVigiar, fatosDoPainel, painelGmailRodada, rotaPainelGmail, validarEnvioPainel, montarMimePainel, rotaPainelEnviar, pjEntregarSistema, fimDoConvite, avisoEmailVencido, pendentesDe, aplicarAvisosEmail, passarPraKarina, pjJuntarSlack, pjMsgVenceHoje, pjGrupoContexto, pjOrdenarPorGrupo, pjTiraContexto, pjRodada, pjDespachar, pjPlanejarDia, pjTratarConversa, pjRevisar, pjMsgTarefa, pjMsgResumo, pjTrava, pjEstado, pjOrdenar, pjManutencao, somenteEmail, ehAvisoEmail, _gToken, googleRodada, gmailNovos, gmailSemResposta, rotaGoogleConectar, rotaGoogleRetorno, rotaGoogleDash, googleStateOk, googleState, usarFerramentaGoogle, executarGoogle, ferramentasGoogle, montarEmail, emailAutomatico, diasUteisEntre, tratarMensagem, desconectarGoogle, gmailLote, CRON_GOOGLE, janelaAberta, rotaChatDash, rotaAdmin, senhaProvisoria, formatoOpcoes, encurtarOpcao, validarCriacao, terminaEmPergunta, opcoesParaPergunta, buscarTasks, condensarEntregaveis, avisosDoSlack, textoMensagensSlack, resumoSimples, resumoAlertas, instrucoes, donosTexto, paraWhats, agruparAvisos, opcoesDoAviso, textoDetalhes, descricaoGrupo, escreverAvisos, mandarAvisos, sincronizarAvisos, prefixoNo, diasUteisAtras, alvoDaChave, donosDoAlvo, assinaturaMetaOk, limpo, processarEmails, extrairEmails, extrairCodigo, candidatosDoItem, readaiRodada, tokenReadAI, buscarReunioes, compararReuniao, detectarAvisos, rodadaProativa, CRON_HORA_FIXA, formatoOpcoes, corpoInterativo, separarOpcoes, ehSim, ehNao, normalizar, indexar, retratar, mudancasDesde, resumoAlertas, quadroCompleto, buscarTasks, buscarMembers,
   validarMudanca, validarCriacao, validarMembers, validarContexto, contextoDe, aplicarAcao, nomeEmpresa, hojeSP, instrucoes, HAIKU, SONNET };

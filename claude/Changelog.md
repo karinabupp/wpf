@@ -12,6 +12,15 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 14/12/2026 — Painel de ação dentro da Dash (etapa 4: Gmail diário, meio-termo)
+
+- **Como funciona:** o worker lê o Gmail da Isabela uma vez por dia útil (a partir das 9h, dentro da rodada do Google que já existia) e guarda só fatos (datas de último e-mail do contato e do nosso, quantidade de envios na conversa principal, link), nunca o texto. **O worker não grava nada no Dash nem no CRM.** O painel mostra a caixa "Novidades do Gmail" com um botão "Registrar no Dash e no CRM" por item; o registro usa a gravação de sempre (backup, conferência de conflito) e não repete o que já foi registrado.
+- **Banco:** tabela nova `wpf_painel_gmail` (chave, dados, atualizado_em; RLS ligado, sem políticas: só o worker acessa). Nenhuma tabela existente foi alterada.
+- **Worker:** rotas novas `POST /google/painel/vigiar` (o painel envia a lista de contatos por país ao abrir), `GET/POST /google/painel/novidades` ("Ler Gmail agora" só para a Isabela, no máximo a cada 10 min) e a chamada `painelGmailRodada` depois da `googleRodada`, isolada por try/catch. Leitura com poucas chamadas (buscas agrupadas + leitura em lote).
+- **`painel.html`:** caixa de novidades, botão "Ler Gmail agora", envio da lista de vigilância ao abrir.
+- **Limites:** a primeira leitura é no próximo dia útil às 9h (ou pelo botão, na conta da Isabela). Só vigia países com contato/conversa conhecidos nas ações do painel (16 hoje). Fim de semana não lê (regra do worker). Reunião, documentos recebidos e abertura ainda não são detectados.
+- Testado com Gmail e banco simulados (18 verificações no worker + fluxo do painel: aparecer, registrar, não repetir).
+
 ## 13/12/2026 — Painel de ação dentro da Dash (etapa 3: enviar e-mail)
 
 - **Worker (`worker/whatsapp-bridge.js`)**: rota nova `POST /google/painel/enviar`, só acrescentada (nenhuma função existente foi alterada; só entraram a rota e os nomes novos no `_teste`). Envia da conta Google da pessoa logada na Dash, com assinatura, anexo PDF buscado no Drive pelo servidor e resposta na mesma conversa (In-Reply-To/References lidos do Gmail).

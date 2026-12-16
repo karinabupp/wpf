@@ -135,6 +135,13 @@ async function gravar(q){
  }
  return wrap([]);
 }
+window.dashWorker=async function(path,met,body){
+ const ss=await tok();
+ const r=await fetch("https://wpf-whatsapp-bridge.worldpokerfederation.workers.dev"+path,{method:met,headers:Object.assign({Authorization:"Bearer "+ss.access_token},body?{"Content-Type":"application/json"}:{}),body:body?JSON.stringify(body):undefined});
+ let j=null;try{j=await r.json();}catch(e){}
+ if(!r.ok)throw new Error((j&&j.erro)||('HTTP '+r.status));
+ return j;
+};
 const WORKER="https://wpf-whatsapp-bridge.worldpokerfederation.workers.dev";
 async function enviar(i){
  const ss=await tok();
@@ -182,6 +189,7 @@ window.claude={use:async n=>n==='mcp'?mcp:null};
 <p class="sub">Cada país fica na coluna da próxima etapa a fazer (ex.: já enviou a 2ª tentativa → coluna 3ª tentativa). Clique no país, revise o e-mail e envie. O painel grava no Dash e no CRM.</p>
 <div class="bar"><span class="pill" id="pg">Gmail: verificando…</span><span class="pill" id="ps">Dash: verificando…</span>
 <label class="test"><input type="checkbox" id="teste" checked><span><b>Modo teste</b> (não envia e-mail nem grava)</span></label><button class="btn g" id="vg" type="button">Verificar Gmail agora</button></div>
+<div class="banner" id="nvg" style="display:none;background:#eef6ff;border-color:#b9d7f5;color:#17324d"></div>
 <div class="banner" id="bn">Modo teste ligado: nada é enviado nem gravado. Desligue a caixa quando quiser usar de verdade.</div>
 <div class="tabs"><button class="tab on" data-t="funil">Funil</button><button class="tab" data-t="hoje">Fazer agora</button><button class="tab" data-t="memb">Membros</button><button class="tab" data-t="plano">Plano</button></div>
 <div id="funil" class="cols"></div>
@@ -221,7 +229,7 @@ $('teste').addEventListener('change',()=>{$('bn').style.display=teste()?'block':
 (async()=>{
  try{ if(window.claude&&claude.use){mcp=await claude.use('mcp');} }catch(e){mcp=null;}
  const g=$('pg'),s=$('ps');
- if(window.WPF_DASH){$('vg').style.display='none';$('teste').checked=false;$('teste').disabled=true;const lb=$('teste').closest('label');if(lb)lb.style.display='none';$('bn').style.display='block';$('bn').textContent='Painel dentro da Dash: os botões que só registram (reagendar, anotar no CRM, respostas, contato caiu) gravam de verdade no Dash e no CRM, com backup. Enviar e-mail também sai daqui, pela sua conta Google, com a Karina em cópia e uma tela de confirmação antes de enviar.';g.textContent='Gmail: envio pela sua conta';g.className='pill ok';s.textContent='Dash: leitura e gravação';s.className='pill ok';setTimeout(auto,0);return;}
+ if(window.WPF_DASH){$('vg').textContent='Ler Gmail agora';$('teste').checked=false;$('teste').disabled=true;const lb=$('teste').closest('label');if(lb)lb.style.display='none';$('bn').style.display='block';$('bn').textContent='Painel dentro da Dash: os botões que só registram (reagendar, anotar no CRM, respostas, contato caiu) gravam de verdade no Dash e no CRM, com backup. Enviar e-mail também sai daqui, pela sua conta Google, com a Karina em cópia e uma tela de confirmação antes de enviar.';g.textContent='Gmail: envio pela sua conta · leitura diária 9h';g.className='pill ok';s.textContent='Dash: leitura e gravação';s.className='pill ok';setTimeout(async()=>{await auto();await gmailDash();},0);return;}
  if(mcp){setTimeout(auto,0);setTimeout(gmailScan,1500);}
  if(!mcp){g.textContent='Gmail: indisponível aqui';g.className='pill no';s.textContent='Dash: indisponível aqui';s.className='pill no';return;}
  try{const l=await mcp.listTools();const f=n=>(l.servers||[]).find(x=>x.server===n);
@@ -360,7 +368,8 @@ const INT=a=>/@worldpokerfederation\.org$/.test(a);
 const AUTO=a=>/(no-?reply|mailer-daemon|calendar|read\.ai|notification|invitations?@|mailsuite|mailtrack)/i.test(a);
 let NOVID=[],GSCAN='';
 async function gmailScan(forcar){
- if(!mcp||window.WPF_DASH)return;
+ if(window.WPF_DASH){if(forcar===true)return gmailDash(true);return;}
+ if(!mcp)return;
  if(!forcar&&!teste()&&ST.gscan===hoje())return;
  try{
   const ET=['1ª tentativa','2ª tentativa','3ª tentativa','Próxima opção','Em conversa','Aguardando documentos','Reunião','Abertura','Sem contato'];
@@ -401,8 +410,59 @@ async function gmailScan(forcar){
  }catch(e){GSCAN='';}
 }
 
+
+// ---- Gmail na Dash (etapa 4): o worker lê todo dia útil às 9h; aqui só mostramos e registramos com um clique
+const EMAIL_OK=x=>/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/.test(x);
+let NOV=[],NOVINFO='';
+function nvRender(){
+ const box=$('nvg');if(!box)return;box.style.display='block';box.replaceChildren();
+ box.appendChild(el('b','','Novidades do Gmail ')) ;box.appendChild(el('span','fx',NOVINFO));
+ if(!NOV.length){box.appendChild(el('div','','Nada novo para registrar.'));return;}
+ NOV.forEach(it=>{
+  const row=el('div','');row.style.cssText='margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap';
+  row.appendChild(el('span','',it.pais+': '+it.txt));
+  if(it.link){const l=el('a','','abrir o e-mail');l.href=it.link;l.target='_blank';l.rel='noopener noreferrer';row.appendChild(l);}
+  if(it.grava){const b=el('button','btn',it.rotulo);b.addEventListener('click',async()=>{b.disabled=true;b.textContent='Registrando…';
+    try{await gravaAuto(it.grava);await auto();NOV=NOV.filter(x=>x!==it);funil();nvRender();}catch(e){b.disabled=false;b.textContent=it.rotulo;row.appendChild(el('span','chk err','Não registrou: '+((e&&e.message)||e)));}});row.appendChild(b);}
+  box.appendChild(row);});
+}
+async function gmailDash(agora){
+ const box=$('nvg');if(!box||!window.dashWorker)return;
+ try{
+  const lista=PIPE.filter(r=>ACO[r.pais]).map(r=>{const A=ACO[r.pais];const ths=[],ad=[];let pr='';
+   A.acoes.forEach(a=>{if(a.email){if(a.email.thread&&/^[A-Za-z0-9]{8,40}$/.test(a.email.thread)){if(!ths.includes(a.email.thread))ths.push(a.email.thread);if(!pr)pr=a.email.thread;}(a.email.to||[]).forEach(x=>{x=String(x||'').trim().toLowerCase();if(EMAIL_OK(x)&&!ad.includes(x))ad.push(x);});}});
+   return {pais:r.pais,enderecos:ad.slice(0,8),threads:ths.slice(0,8),principal:pr};}).filter(x=>x.enderecos.length||x.threads.length);
+  await window.dashWorker('/google/painel/vigiar','POST',{paises:lista});
+  let j,aviso='';
+  if(agora===true){try{j=await window.dashWorker('/google/painel/novidades','POST',{agora:true});}catch(e){aviso=' ('+e.message+')';j=await window.dashWorker('/google/painel/novidades','GET');}}
+  else j=await window.dashWorker('/google/painel/novidades','GET');
+  const n=j&&j.novidades;NOV=[];
+  if(!n){NOVINFO='· ainda não foi lido; a primeira leitura é no próximo dia útil às 9h, ou clique em "Ler Gmail agora" (conta da Isabela).'+aviso;nvRender();return;}
+  const d=new Date(n.lidoEm);NOVINFO='· lido em '+br(n.dia)+' às '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' (conta da Isabela)'+aviso;
+  const dd=x=>String(x).slice(0,10);const recente=x=>x&&(Date.now()-new Date(x).getTime())<45*864e5;
+  for(const r of PIPE.filter(r=>ACO[r.pais])){
+   const F=n.paises&&n.paises[r.pais];if(!F)continue;const A=ACO[r.pais];
+   let main='';A.acoes.forEach(a=>{if(a.email&&a.email.thread&&!main)main=a.email.thread;});
+   if(F.lastIn&&recente(F.lastIn)&&(!F.lastOut||F.lastIn>F.lastOut)){
+    const reg=['1ª tentativa','2ª tentativa','3ª tentativa','Próxima opção'].includes(r.etapa)&&!r.fixo;
+    const it={pais:r.pais,txt:'respondeu em '+br(dd(F.lastIn))+' e aguarda a nossa resposta.',link:F.link};
+    if(reg){const g={pais:r.pais,tipo:'resp',quando:dd(F.lastIn),etapa:r.etapa};let ok=false;try{ok=await gravaAuto(g,true);}catch(e){}
+     if(!ok)continue;it.grava=g;it.rotulo='Registrar no Dash e no CRM';it.txt+=' Registrar cancela as tentativas restantes.';}
+    NOV.push(it);continue;
+   }
+   if(main&&!LIVE[r.pais]&&!r.fixo&&F.nPrincipal){
+    const q=F.quandoPrincipal?dd(F.quandoPrincipal):'';let tipo='';
+    if(r.etapa==='2ª tentativa'&&F.nPrincipal>=2)tipo='t2';else if(r.etapa==='3ª tentativa'&&F.nPrincipal>=3)tipo='t3';
+    if(tipo&&q){const g={pais:r.pais,tipo,quando:q,etapa:r.etapa};let ok=false;try{ok=await gravaAuto(g,true);}catch(e){}
+     if(ok)NOV.push({pais:r.pais,txt:(tipo==='t2'?'2ª':'3ª')+' tentativa enviada direto pelo Gmail em '+br(q)+'.',link:F.link,grava:g,rotulo:'Registrar no Dash e no CRM'});}
+   }
+  }
+  nvRender();
+ }catch(e){box.style.display='block';box.replaceChildren(el('b','','Novidades do Gmail '),el('span','fx','· não consegui ler agora ('+((e&&e.message)||e)+').'));}
+}
+
 // grava no Dash e CRM o que o Gmail mostrou (com backup e sem repetir)
-async function gravaAuto(it){
+async function gravaAuto(it,soVer){
  const A=ACO[it.pais];if(!A)return;const pj=A.pj;
  const sufResp=({'1ª tentativa':['r3','r4','r7'],'2ª tentativa':['r3','r4','r7'],'3ª tentativa':['r4','r7'],'Próxima opção':['r7']})[it.etapa]||[];
  const alvo=it.tipo==='t2'?['r3']:it.tipo==='t3'?['r4']:sufResp;
@@ -412,6 +472,7 @@ async function gravaAuto(it){
  if(!rows)return;
  const abertas=rows.filter(x=>ids.includes(x.id)&&!['finalizado','cancelado'].includes(x.status));
  if(it.tipo==='resp'?!abertas.length:!abertas.some(x=>x.id===ids[0]))return;
+ if(soVer)return true;
  const org=(A.contato||'o contato').replace(/\s*\(.*$/,'');
  let ef,label,txt;
  if(it.tipo==='t2'){ef={fin:['s1-r3'],agenda:{'s1-r4':'+7','s1-r7':'+14'}};label='2ª tentativa (detectada no Gmail)';txt='2ª tentativa enviada em {data} a '+A.contato+' (detectada no Gmail), Karina em cópia. Próximas datas ajustadas a partir do envio.';}
