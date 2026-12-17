@@ -42,6 +42,7 @@ reconstruir o raciocínio.
 - [x] **Painel: insight do último contato (16/12)** — feito: 18 insights gravados (pedido à Claude, não automático); aparece na caixa Novidades, no card do país e do membro, com aviso se houver e-mail mais novo.
 - [x] **Insights: atualizar quando chegar e-mail novo (16/12)** — feito: atualiza sozinho ao clicar em "Ler Gmail agora" e na leitura das 9h (conferir o primeiro resultado real).
 - [x] **Painel + CRM, etapa 2 (17/12)** — aba "Painel de ação" na janela do país do CRM feita (sem botão "Abrir no CRM", dispensado).
+- [ ] **Painel: ações que acompanham a conversa (17/12)** — regra geral: marcar "já enviado pelo Gmail" e criar "Responder a <nome>" com botão "Sugerir resposta" (rascunho pela IA) quando o contato responde. Eslováquia já corrigida.
 - [ ] **Painel + CRM (17/12)**: conferir no uso real a aba no CRM, o "Último contato (Gmail)" nas abas Pipeline e Empresas e o card do painel sem texto cortado e que uma tela enxerga a gravação da outra sem recarregar.
 - [ ] **Painel (17/12)**: conferir no uso real o novo visual (cards de remetentes e novidades) e ajustar o que a Isabela pedir.
 - [ ] **Painel (16/12)**: vínculo manual de e-mail e botão "Desvincular" (decidir). Antes: vínculo manual de e-mail e botão "Desvincular" (decidir).

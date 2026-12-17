@@ -27,6 +27,14 @@ Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado exis
 
 ---
 
+## 17/12/2026 — Painel: Eslováquia segue a conversa (ação feita + resposta ao Ján Packa)
+
+- A ação "Escrever ao contato de poker indicado pelo Banco Casino" passou a constar como **feita em 09/12** (a Isabela já enviou o e-mail pelo Gmail; o Dash já estava com as tarefas finalizadas).
+- Nova ação **"Responder ao Ján Packa (Banco Casino Bratislava)"**, na mesma conversa, com a Karina em cópia: responde à pergunta dele de 10/12 ("o que vocês têm em mente?"), resume reconhecimento de campeonato, divulgação e conexão com as federações, propõe uma call com a Karina e pergunta sobre associação nacional. Envio só com a confirmação no painel; ao enviar, registra no CRM e deixa "Em conversa · aguardar resposta".
+- Só `painel.html`. Nada foi gravado no Dash/CRM por esta mudança.
+
+---
+
 ## 17/12/2026 — Painel + CRM: dados nas abas certas e aba do painel enxuta
 
 - **Texto cortado corrigido:** as interações do CRM no painel eram cortadas em 160 caracteres (leitura apenas). Agora o card mostra o insight das últimas interações (ou, sem insight, a última interação inteira, até 800 caracteres) e uma linha com status, tipo, parceiro e total de interações. A lista de organizações, contatos e interações saiu do card do painel (já existe nas abas do CRM).
