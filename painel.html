@@ -198,7 +198,7 @@ const mcp={
    const d=await sec('members2');const e=d&&d.statusPorQuadro&&d.statusPorQuadro.federacoes&&d.statusPorQuadro.federacoes[k];
    if(!e)return wrap([]);
    const it=Array.isArray(e.interacoes)?e.interacoes:[];
-   const ult=it.slice().sort((a,b)=>String(b.data||'')<String(a.data||'')?-1:1).slice(0,3).map(i=>({d:i.data,t:String(i.texto||'').slice(0,160)}));
+   const ult=it.slice().sort((a,b)=>String(b.data||'')<String(a.data||'')?-1:1).slice(0,3).map(i=>({d:i.data,t:String(i.texto||'').slice(0,800)}));
    return wrap([{status:e.status,tipo:e.tipoMembro,partner:e.partner,info:(d.paises&&d.paises[k])||{},n:it.length,ult}]);
   }
   throw new Error('Consulta não prevista na Dash');
@@ -318,30 +318,25 @@ function membros(){
 // ---- gaveta de membro (site + Dash/CRM)
 const SITE='https://worldpokerfederation.org/member-nations/';
 const LEG={a:'Ladies Weekend 2025',b:'Ladies Weekend 2026',c:'Nations Cup 2025',d:'Nations Cup 2026',e:'TDA + WPF Summit 2025',f:'TDA + WPF Summit 2026'};
+function insightPais(pais){
+ const ks=Object.keys(INSIGHTS||{}).filter(x=>x===pais||x.startsWith(pais+'||')&&INSIGHTS[x]&&INSIGHTS[x].texto);
+ ks.sort((x,y)=>String((INSIGHTS[y]||{}).ate||'')<String((INSIGHTS[x]||{}).ate||'')?-1:1);
+ return ks.length&&INSIGHTS[ks[0]]?INSIGHTS[ks[0]].texto:'';
+}
 function crmPreenche(pais,crm,b){
  (async()=>{try{
   if(!mcp)throw 0;
   const k=pais.replace(/'/g,"''");
-  const q="select coalesce(jsonb_agg(jsonb_build_object('status',e->>'status','tipo',e->>'tipoMembro','partner',e->>'partner','info',coalesce(d.data->'paises'->'"+k+"','{}'::jsonb),'n',jsonb_array_length(coalesce(e->'interacoes','[]'::jsonb)),'ult',(select coalesce(jsonb_agg(jsonb_build_object('d',i->>'data','t',left(i->>'texto',160))),'[]'::jsonb) from (select i from jsonb_array_elements(coalesce(e->'interacoes','[]'::jsonb)) i order by i->>'data' desc limit 3) z))),'[]'::jsonb) r from wpf_dashboard_data d, lateral (select d.data->'statusPorQuadro'->'federacoes'->'"+k+"' e) x where d.section='members2' and e is not null";
+  const q="select coalesce(jsonb_agg(jsonb_build_object('status',e->>'status','tipo',e->>'tipoMembro','partner',e->>'partner','info',coalesce(d.data->'paises'->'"+k+"','{}'::jsonb),'n',jsonb_array_length(coalesce(e->'interacoes','[]'::jsonb)),'ult',(select coalesce(jsonb_agg(jsonb_build_object('d',i->>'data','t',left(i->>'texto',800))),'[]'::jsonb) from (select i from jsonb_array_elements(coalesce(e->'interacoes','[]'::jsonb)) i order by i->>'data' desc limit 3) z))),'[]'::jsonb) r from wpf_dashboard_data d, lateral (select d.data->'statusPorQuadro'->'federacoes'->'"+k+"' e) x where d.section='members2' and e is not null";
   const rows=parseRows(await mcp.callTool('Supabase','execute_sql',{project_id:PROJ,query:q}));
   crm.replaceChildren();
   if(!rows||!rows.length){crm.textContent='Sem registro no CRM.';return;}
   const r=rows[0];
-  crm.appendChild(el('div','','Status: '+(r.status||'—')+(r.tipo?' · '+r.tipo:'')+(r.partner?' · Parceiro: '+r.partner:'')));
-  const inf=r.info||{};const NM={midiaAtiva:'Mídia ativa',campeaoNacional:'Campeão nacional',selecaoNacional:'Seleção nacional',representanteFeminina:'Representante feminina',redeSocial:'Rede social',torneios:'Torneios',trading:'Trading'};
-  const emp=Array.isArray(inf.__empresas)?inf.__empresas:[];
-  emp.forEach(x=>{const bx=el('div','act');bx.appendChild(el('h3','',(x.nome||'Organização')+(x.tipo?' · '+x.tipo:'')));
-   [['E-mail',x.email],['Telefone',x.tel],['Site',x.site],['Rede social',x.redeSocial]].forEach(([k,v])=>{if(v)bx.appendChild(el('div','',k+': '+v));});
-   Object.keys(x).filter(k=>!['id','nome','tipo','email','tel','site','redeSocial'].includes(k)&&x[k]&&typeof x[k]==='string').forEach(k=>bx.appendChild(el('div','',(NM[k]||k)+': '+x[k])));
-   if(!x.email&&!x.tel)bx.appendChild(el('div','fx','Sem e-mail ou telefone cadastrado.'));
-   b.appendChild(bx);});
-  const cts=Array.isArray(inf.__contatos)?inf.__contatos:[];
-  if(cts.length){const bx=el('div','act');bx.appendChild(el('h3','','Contatos'));
-   cts.forEach(x=>{const o=emp.find(e=>e.id===x.empresaId);bx.appendChild(el('div','',[x.nome,x.cargo,o?o.nome:'',x.email,x.tel].filter(Boolean).join(' · ')));});b.appendChild(bx);}
-  if(!emp.length&&!cts.length)crm.appendChild(el('div','fx','Nenhuma organização ou contato cadastrado no CRM.'));
-  Object.keys(inf).filter(k=>k!=='__empresas'&&inf[k]&&typeof inf[k]==='string').forEach(k=>crm.appendChild(el('div','',(NM[k]||k)+': '+inf[k])));
-  if(!r.n)crm.appendChild(el('div','fx','Sem interações registradas.'));
-  else{crm.appendChild(el('div','fx',r.n+' interação(ões). Últimas:'));(r.ult||[]).forEach(u=>crm.appendChild(el('div','',(u.d?br(u.d)+': ':'')+u.t)));}
+  crm.appendChild(el('div','','Status: '+(r.status||'—')+(r.tipo?' · '+r.tipo:'')+(r.partner?' · Parceiro: '+r.partner:'')+(r.n?' · '+r.n+' interação(ões)':' · sem interações')));
+  const ins=insightPais(pais);
+  if(ins){const d=el('div','');d.style.cssText='margin-top:6px;font-size:12.5px;line-height:1.45;color:#555';d.appendChild(el('b','','Últimas interações: '));d.appendChild(document.createTextNode(ins));crm.appendChild(d);}
+  else if(r.ult&&r.ult.length){const u=r.ult[0];const d=el('div','');d.style.cssText='margin-top:6px;font-size:12.5px;line-height:1.45;color:#555';d.appendChild(el('b','','Última interação: '));d.appendChild(document.createTextNode((u.d?br(u.d)+': ':'')+u.t));crm.appendChild(d);}
+  else crm.appendChild(el('div','fx','Sem interações registradas.'));
  }catch(e){crm.textContent=mcp?'Não consegui ler o CRM agora.':'CRM indisponível (conectores desligados).';}})();}
 function drawerM(pais){
  const m=MEM.find(x=>x.pais===pais);if(!m)return;PAIS='';
@@ -883,9 +878,10 @@ funil();membros();crmBars();plano();
 // Modo compacto: usado pela aba "Painel de ação" dentro da janela do país no CRM (iframe). Mostra só o card do país.
 {const QS=new URLSearchParams(location.search),pn=QS.get('pais');
  if(QS.get('compacto')==='1'&&pn){document.body.classList.add('compacto');
+  const OK=['Falta fazer','✔ Feito','Atenção','Último contato (Gmail)'];const enxuga=()=>{[...document.querySelectorAll('#db .kv')].forEach(d=>{const k=d.querySelector('.k');if(!k||!OK.includes(k.textContent.trim()))d.style.display='none';});};
   const abre=()=>{if(PIPE.some(r=>r.pais===pn))drawer(pn);else if(MEM.some(m=>m.pais===pn))drawerM(pn);else{$('dt').textContent=pn;$('dm').textContent='';$('db').replaceChildren(el('div','fx','Este país ainda não está no Painel de ação.'));$('dr').classList.add('open');}};
-  abre();
-  if(window.dashWorker){(async()=>{await nvFatos();await crmCarregar();abre();})();}
+  abre();enxuga();
+  if(window.dashWorker){(async()=>{await nvFatos();await crmCarregar();abre();enxuga();})();}
  }}
 })();
 </script></body></html>

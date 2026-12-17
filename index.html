@@ -2723,6 +2723,7 @@
   }
   #panel2.closed, #panel2.pj2-minimizada { display: none; }
   .pj2-oculto { display: none !important; }
+  .pj2-uc b { display: block; margin-bottom: 2px; } .pj2-uc-ins, .pj2-emp-uc { font-size: 12.5px; line-height: 1.45; color: #555; margin-top: 4px; } .pj2-emp-uc { margin-top: 8px; } .pj2-uc-aviso { color: #7a430c; }
   #panel2-header {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
     padding: 12px 12px 10px 18px; cursor: move; user-select: none; touch-action: none;
@@ -5879,6 +5880,7 @@
           <button type="button" id="pj2-nova-int" class="pj2-add">+ Nova interação</button>
         </div>
         <div id="pj2-int-lista"></div>
+        <div id="pj2-gmail-uc" class="pj2-oculto"></div><!-- 17/12 (Isabela): último contato do Gmail + insight -->
       </div>
     </div>
     <div id="panel2-contatos" data-painel="contatos" class="pj2-oculto">
@@ -10558,8 +10560,60 @@ applyRolePermissions();
   }
   function classeNovo2(id) { return criadosAgora2.has(id) ? " pj2-novo" : ""; }
 
+  // 17/12 (Isabela): último contato do Gmail e insight (vêm do Painel de ação, pelo worker). Só mostra;
+  // quem não pode ver o Painel de ação não vê. Falha ou sem dados: some, sem erro na tela.
+  const uc2 = { em: 0, dados: null, pend: null };
+  async function uc2Carregar() {
+    if (isColab() && !colabCan("tabPainel")) return null;
+    if (uc2.dados && Date.now() - uc2.em < 60000) return uc2.dados;
+    if (uc2.pend) return uc2.pend;
+    uc2.pend = (async () => {
+      try {
+        const r = await fetch(CFG_WORKER + "/google/painel/novidades", { headers: await headersWorker() });
+        if (!r.ok) return null;
+        const j = await r.json();
+        uc2.dados = { fatos: (j.novidades && j.novidades.paises) || {}, ins: j.insights || {} };
+        uc2.em = Date.now();
+        return uc2.dados;
+      } catch (e) { return null; } finally { uc2.pend = null; }
+    })();
+    return uc2.pend;
+  }
+  function uc2Data(x) { const t = String(x || "").slice(0, 10); return t ? t.slice(8, 10) + "/" + t.slice(5, 7) : ""; }
+  function uc2Html(F, ins) {
+    const a = F.lastIn || "", b = F.lastOut || "";
+    const de = F.inDe ? " de " + F.inDe : "", por = F.outPor ? " por " + F.outPor : "";
+    const linha = a >= b ? "Recebido" + de + " em " + uc2Data(a) + (b ? " · nosso último envio" + por + ": " + uc2Data(b) : "")
+      : "Enviado" + por + " em " + uc2Data(b) + (a ? " · último do contato" + de + ": " + uc2Data(a) : "");
+    const ult = a > b ? a : b;
+    const velho = ins && ins.ate && ult > ins.ate ? ` <span class="pj2-uc-aviso">⚠ há e-mail mais novo (${esc2(uc2Data(ult))}); o resumo é atualizado na próxima leitura do Gmail.</span>` : "";
+    return `<div>${esc2(linha)}</div>` + (ins && ins.texto ? `<div class="pj2-uc-ins">${esc2(ins.texto)}${velho}</div>` : "");
+  }
+  async function uc2PreencherPipeline(pais) {
+    const box = document.getElementById("pj2-gmail-uc");
+    if (!box) return;
+    const d = await uc2Carregar();
+    if (pais !== activeCountry2) return;
+    const chaves = d ? Object.keys(d.fatos).filter(k => (k === pais || k.startsWith(pais + "||")) && (d.fatos[k].lastIn || d.fatos[k].lastOut)) : [];
+    if (!chaves.length) { box.classList.add("pj2-oculto"); box.innerHTML = ""; return; }
+    box.classList.remove("pj2-oculto");
+    box.innerHTML = `<div class="pj2-sec-cab" style="margin-top:14px"><h3>Último contato (Gmail)</h3></div>` +
+      chaves.map(k => `<div class="pj2-card pj2-uc">${k.includes("||") ? `<b>${esc2(k.split("||")[1])}</b>` : ""}${uc2Html(d.fatos[k], d.ins[k])}</div>`).join("");
+  }
+  async function uc2PreencherEmpresas(pais) {
+    const d = await uc2Carregar();
+    if (!d || pais !== activeCountry2) return;
+    const nomeG = n => String(n || "").replace(/\s*\(em contato\)\s*$/i, "").replace(/[|\r\n]/g, " ").trim().slice(0, Math.max(10, 56 - pais.length));
+    document.querySelectorAll("#pj2-empresas-lista .pj2-empresa").forEach(card => {
+      const e = empresasDo2(pais).find(x => x.id === card.dataset.empresa);
+      const k = e ? pais + "||" + nomeG(e.nome) : "";
+      const F = d.fatos[k], alvo = card.querySelector(".pj2-emp-uc");
+      if (alvo && F && (F.lastIn || F.lastOut)) alvo.innerHTML = `<b>Último contato (Gmail)</b>` + uc2Html(F, d.ins[k]);
+    });
+  }
   function renderInteracoes2() {
     const pais = activeCountry2, caixa = document.getElementById("pj2-int-lista");
+    uc2PreencherPipeline(pais); // 17/12
     const lista = ordenarInteracoes2(interacoesDo2(activeBoardId2, pais));
     caixa.className = "pj2-lista";
     caixa.innerHTML = lista.length ? lista.map(it => {
@@ -10629,8 +10683,10 @@ applyRolePermissions();
           <input type="text" data-campo="redeSocial" value="${esc2(e.redeSocial || "")}" placeholder="Rede social" aria-label="Rede social">
         </div>
         ${daqui.length ? `<div class="pj2-emp-contatos">Contatos: ${daqui.map(esc2).join(", ")}</div>` : ""}
+        <div class="pj2-emp-uc"></div>
       </div>`;
     }).join("") : `<div class="pj2-vazio">Nenhuma empresa neste ${esc2(ROTULO_UNIDADE.toLowerCase())}.</div>`;
+    uc2PreencherEmpresas(pais); // 17/12
   }
   // Depois de gravar algo do país: planilha aberta acompanha.
   function depoisDeMudarPais2() {

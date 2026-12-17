@@ -27,6 +27,15 @@ Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado exis
 
 ---
 
+## 17/12/2026 — Painel + CRM: dados nas abas certas e aba do painel enxuta
+
+- **Texto cortado corrigido:** as interações do CRM no painel eram cortadas em 160 caracteres (leitura apenas). Agora o card mostra o insight das últimas interações (ou, sem insight, a última interação inteira, até 800 caracteres) e uma linha com status, tipo, parceiro e total de interações. A lista de organizações, contatos e interações saiu do card do painel (já existe nas abas do CRM).
+- **`index.html` (só adições):** a aba **Pipeline** da janela do país ganhou "Último contato (Gmail)" com o insight (um bloco por organização/contato vigiado) e a aba **Empresas** mostra o último contato e o insight dentro de cada organização. Só leitura, pelo worker; quem não vê o Painel de ação não vê esses blocos, e se o worker falhar eles somem sem erro.
+- **Aba "Painel de ação" no CRM (modo compacto):** ficou só com o necessário: etapa e saúde, ✔ Feito, Falta fazer (próxima ação), Atenção, Último contato (com insight) e os botões (enviar, registrar etc.).
+- Nenhum dado foi gravado nem alterado. Testes: painel t18–t28 ok; `index.html` sem erro de sintaxe; formatação do último contato testada isolada. A conferência visual no CRM só é possível depois da publicação.
+
+---
+
 ## 17/12/2026 — Painel + CRM: etapa 2 (aba "Painel de ação" na janela do país do CRM)
 
 - **`index.html` (só adições):** a janela do país no CRM ganhou a aba **Painel de ação** (ao lado de Pipeline, Contatos, Empresas e Tarefas). Ela abre o card do país do painel dentro da janela: etapa do funil e saúde, próxima ação, último contato por organização com insight, contatos e CRM. Ao trocar de país, a aba acompanha. Quem não tem a permissão `tabPainel` não vê a aba.
