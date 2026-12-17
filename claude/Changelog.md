@@ -27,6 +27,16 @@ Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado exis
 
 ---
 
+## 17/12/2026 — Painel + CRM: etapa 2 (aba "Painel de ação" na janela do país do CRM)
+
+- **`index.html` (só adições):** a janela do país no CRM ganhou a aba **Painel de ação** (ao lado de Pipeline, Contatos, Empresas e Tarefas). Ela abre o card do país do painel dentro da janela: etapa do funil e saúde, próxima ação, último contato por organização com insight, contatos e CRM. Ao trocar de país, a aba acompanha. Quem não tem a permissão `tabPainel` não vê a aba.
+- **`painel.html`:** novo modo compacto (`?compacto=1&pais=…`) que mostra só o card do país; nesse modo não refaz a vigilância do Gmail (só lê novidades e CRM).
+- As gravações continuam as mesmas (backup + checagem de versão), tanto pelo painel quanto pelo CRM, e as duas telas usam o mesmo `members2`.
+- Botão "Abrir no CRM" no painel: dispensado (decisão da Isabela, 17/12), pois as duas telas mostram a mesma informação.
+- Testes: painel t18–t28 ok; `index.html` sem erro de sintaxe. Falta conferir no uso real (abrir um país no CRM e olhar a aba).
+
+---
+
 ## 17/12/2026 — Painel + CRM: etapa 1 da junção (CRM alimenta o painel)
 
 - **Vigilância pelo CRM:** o painel lê os e-mails de contatos e organizações do CRM (`members2`, só leitura) e passa a vigiá-los no Gmail, agrupados por organização (ex.: "Austria · Casinos Austria"). Contato sem organização vai para o país. Ignora e-mails da WPF; não duplica o que já foi associado na mão nem o que já vem do funil.

@@ -41,7 +41,8 @@ reconstruir o raciocínio.
 - [ ] **Bulgária (16/12)** — Karina decide os próximos passos com a Hristina (National Federation of Tournament Poker of Bulgaria, só em contato). Faltam e-mail e telefone do presidente do SPT (Simeon Tsonev). Conferir a grafia do nome.
 - [x] **Painel: insight do último contato (16/12)** — feito: 18 insights gravados (pedido à Claude, não automático); aparece na caixa Novidades, no card do país e do membro, com aviso se houver e-mail mais novo.
 - [x] **Insights: atualizar quando chegar e-mail novo (16/12)** — feito: atualiza sozinho ao clicar em "Ler Gmail agora" e na leitura das 9h (conferir o primeiro resultado real).
-- [ ] **Painel + CRM, etapa 2 (17/12)**: aba "Painel de ação" na janela do país do CRM (`index.html`, só adições) e botão "Abrir no CRM" no painel; testar que uma tela enxerga a gravação da outra sem recarregar.
+- [x] **Painel + CRM, etapa 2 (17/12)** — aba "Painel de ação" na janela do país do CRM feita (sem botão "Abrir no CRM", dispensado).
+- [ ] **Painel + CRM (17/12)**: conferir no uso real a aba no CRM e que uma tela enxerga a gravação da outra sem recarregar.
 - [ ] **Painel (17/12)**: conferir no uso real o novo visual (cards de remetentes e novidades) e ajustar o que a Isabela pedir.
 - [ ] **Painel (16/12)**: vínculo manual de e-mail e botão "Desvincular" (decidir). Antes: vínculo manual de e-mail e botão "Desvincular" (decidir).
 - [ ] **Painel: triagem de remetentes novos (16/12)** — conferir os primeiros remetentes reais e ajustar filtros de ruído. Criar o card de países que só estão em Membros (ex.: Bulgária, Smart Poker Tour) continua manual, com autorização.

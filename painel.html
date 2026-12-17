@@ -73,6 +73,7 @@ select.sl{width:auto;padding:5px 8px}
 .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-bottom:12px}.pc{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.ph2{display:flex;align-items:center;gap:8px;margin-bottom:8px}.ph2 b{font-size:15px}.et{margin-left:auto;font-size:11px;color:var(--p);background:var(--ps);border-radius:999px;padding:1px 8px}.obs{font-size:11px;padding:1px 8px;border-radius:999px;background:#fdeedd;color:#9a540c}
 .ev{display:flex;flex-wrap:wrap;gap:6px}.ev span{font-size:11px;padding:3px 8px;border-radius:999px;background:#eef0f4;color:#7a7f8c}.ev span.y{background:#e4f5f9;color:#1d6f82;font-weight:600}
 .tn{margin-top:8px;font-size:12px;border-radius:8px;padding:6px 8px;display:flex;flex-wrap:wrap;gap:2px 8px}.tn.on{background:#e3f4ea;color:#1f6b45}.tn.nx{background:#e4f5f9;color:#1d6f82}.tn.pt{background:#f1ecf8;color:var(--pd)}.tn.no{background:#f1f3f6;color:#7a7f8c}
+.compacto .wrap,.compacto .ov{display:none!important}.compacto{background:#fff}.compacto .dr{position:static;transform:none;width:auto;box-shadow:none;height:auto;min-height:100vh}.compacto .dh .x{display:none}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
 <script>
 // Painel dentro da Dash (etapa 1): só leitura, com o login da própria Dash.
@@ -253,7 +254,7 @@ $('teste').addEventListener('change',()=>{$('bn').style.display=teste()?'block':
 (async()=>{
  try{ if(window.claude&&claude.use){mcp=await claude.use('mcp');} }catch(e){mcp=null;}
  const g=$('pg'),s=$('ps');
- if(window.WPF_DASH){$('vg').textContent='Ler Gmail agora';$('teste').checked=false;$('teste').disabled=true;const lb=$('teste').closest('label');if(lb)lb.style.display='none';$('bn').style.display='block';$('bn').textContent='Painel dentro da Dash: os botões que só registram (reagendar, anotar no CRM, respostas, contato caiu) gravam de verdade no Dash e no CRM, com backup. Enviar e-mail também sai daqui, pela sua conta Google, com a Karina em cópia e uma tela de confirmação antes de enviar.';g.textContent='Gmail: envio pela sua conta · leitura diária 9h';g.className='pill ok';s.textContent='Dash: leitura e gravação';s.className='pill ok';setTimeout(async()=>{await auto();await gmailDash();},0);return;}
+ if(window.WPF_DASH){$('vg').textContent='Ler Gmail agora';$('teste').checked=false;$('teste').disabled=true;const lb=$('teste').closest('label');if(lb)lb.style.display='none';$('bn').style.display='block';$('bn').textContent='Painel dentro da Dash: os botões que só registram (reagendar, anotar no CRM, respostas, contato caiu) gravam de verdade no Dash e no CRM, com backup. Enviar e-mail também sai daqui, pela sua conta Google, com a Karina em cópia e uma tela de confirmação antes de enviar.';g.textContent='Gmail: envio pela sua conta · leitura diária 9h';g.className='pill ok';s.textContent='Dash: leitura e gravação';s.className='pill ok';setTimeout(async()=>{await auto();if(!/[?&]compacto=1/.test(location.search))await gmailDash();},0);return;}
  if(mcp){setTimeout(auto,0);setTimeout(gmailScan,1500);}
  if(!mcp){g.textContent='Gmail: indisponível aqui';g.className='pill no';s.textContent='Dash: indisponível aqui';s.className='pill no';return;}
  try{const l=await mcp.listTools();const f=n=>(l.servers||[]).find(x=>x.server===n);
@@ -495,7 +496,7 @@ function nvRender(){
  }
  if(ocultos)box.appendChild(el('div','fx','('+ocultos+' e-mail(s) automático(s) ignorado(s): convites e devoluções)'));
 }
-async function nvFatos(){try{const j=await window.dashWorker('/google/painel/novidades','GET');FATOS=(j.novidades&&j.novidades.paises)||{};ASSOCP=j.assocPais||{};INSIGHTS=j.insights||{};}catch(e){}}
+async function nvFatos(){try{const j=await window.dashWorker('/google/painel/novidades','GET');FATOS=(j.novidades&&j.novidades.paises)||{};ASSOCP=j.assocPais||{};INSIGHTS=j.insights||{};ASSOCEM=new Set(j.associados||[]);}catch(e){}}
 function insightEl(key){
  const i=INSIGHTS[key];if(!i||!i.texto)return null;
  const F=FATOS[key]||{},ult=(F.lastIn||'')>(F.lastOut||'')?(F.lastIn||''):(F.lastOut||'');
@@ -879,5 +880,12 @@ async function executar(pais,r,a,em,ops,out,go,no){
  }
 }
 funil();membros();crmBars();plano();
+// Modo compacto: usado pela aba "Painel de ação" dentro da janela do país no CRM (iframe). Mostra só o card do país.
+{const QS=new URLSearchParams(location.search),pn=QS.get('pais');
+ if(QS.get('compacto')==='1'&&pn){document.body.classList.add('compacto');
+  const abre=()=>{if(PIPE.some(r=>r.pais===pn))drawer(pn);else if(MEM.some(m=>m.pais===pn))drawerM(pn);else{$('dt').textContent=pn;$('dm').textContent='';$('db').replaceChildren(el('div','fx','Este país ainda não está no Painel de ação.'));$('dr').classList.add('open');}};
+  abre();
+  if(window.dashWorker){(async()=>{await nvFatos();await crmCarregar();abre();})();}
+ }}
 })();
 </script></body></html>
