@@ -59,6 +59,8 @@ textarea.t{min-height:230px;line-height:1.4;resize:vertical}
 .cfc{background:#fff;border-radius:14px;max-width:520px;width:calc(100vw - 24px);padding:20px;max-height:90vh;overflow:auto}
 .cfc h3{margin:0 0 8px;color:var(--pd)}
 .fx{font-size:13px;color:var(--mut)}
+.nvc{margin-top:8px;padding:9px 12px;background:#fff;border:1px solid #e4e0ee;border-radius:10px}.nvt{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nvtag{font-size:12px;background:#f1ecfa;color:#5a3d99;border-radius:999px;padding:2px 9px}.rgrade{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:8px}.rcard{background:#fff;border:1px solid #e4e0ee;border-radius:10px;padding:8px 10px;cursor:pointer}.rcard:hover{border-color:#a68fd6}.rcard.on{cursor:default;border-color:#6b44ad}.rtop{display:flex;justify-content:space-between;gap:8px;cursor:pointer}.rass{margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rform{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+
 a{color:var(--p)}
 @media(max-width:640px){.col{grid-template-columns:1fr}.cs{flex-direction:row;gap:8px}}
 .kp{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.kc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;display:flex;flex-direction:column;min-width:110px}.kc b{font-size:22px;color:var(--pd)}.kc span{font-size:12px;color:var(--mut)}
@@ -415,43 +417,53 @@ async function gmailScan(forcar){
 // ---- Gmail na Dash (etapa 4): o worker lê todo dia útil às 9h; aqui só mostramos e registramos com um clique
 const EMAIL_OK=x=>/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/.test(x);
 let NOV=[],NOVINFO='',REM=[],FATOS={},ASSOCP={},INSIGHTS={};
+let REMABERTO='';
+const REM_AUTO=x=>/^(aceito|aceita|accepted|declined|recusado|tentative|undeliverable|delivery status|mail delivery|automatic reply|resposta autom|out of office|fora do escrit)/i.test(String(x.assunto||'').trim())||/(postmaster|mailer-daemon|no-?reply|noreply)/i.test(x.email||'');
 function nvRender(){
  const box=$('nvg');if(!box)return;box.style.display='block';box.replaceChildren();
- box.appendChild(el('b','','Novidades do Gmail ')) ;box.appendChild(el('span','fx',NOVINFO));
- if(!NOV.length)box.appendChild(el('div','','Nada novo para registrar.'));
+ const cab=el('div','');cab.appendChild(el('b','','Novidades do Gmail '));cab.appendChild(el('span','fx',NOVINFO));box.appendChild(cab);
+ if(!NOV.length)box.appendChild(el('div','fx','Nada novo para registrar.'));
  NOV.forEach(it=>{
-  const row=el('div','');row.style.cssText='margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap';
-  row.appendChild(el('span','',it.pais+': '+it.txt));
-  if(it.grava){const b=el('button','btn',it.rotulo);b.addEventListener('click',async()=>{b.disabled=true;b.textContent='Registrando…';
-    try{await gravaAuto(it.grava);await auto();NOV=NOV.filter(x=>x!==it);funil();nvRender();}catch(e){b.disabled=false;b.textContent=it.rotulo;row.appendChild(el('span','chk err','Não registrou: '+((e&&e.message)||e)));}});row.appendChild(b);}
-  box.appendChild(row);const ie=insightEl(it.pais);if(ie)box.appendChild(ie);});
- if(REM.length){
-  const h=el('div','');h.style.cssText='margin-top:12px';h.appendChild(el('b','','Remetentes novos '));h.appendChild(el('span','fx','· e-mails recebidos nos últimos 14 dias de endereços que o painel não vigia (sem colegas e sem automáticos). Só nome, assunto e data são guardados.'));box.appendChild(h);
-  REM.forEach(x=>{
-   const row=el('div','');row.style.cssText='margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap';
-   row.appendChild(el('span','',x.nome+' <'+x.email+'> · "'+x.assunto+'" · '+br(x.data)));
-   if(x.link){const l=el('a','','abrir o e-mail');l.href=x.link;l.target='_blank';l.rel='noopener noreferrer';row.appendChild(l);}
+  const c=el('div','nvc');
+  const topo=el('div','nvt');topo.appendChild(el('b','',it.pais));topo.appendChild(el('span','nvtag',it.tag||it.txt));
+  if(it.grava){const b=el('button','btn',it.rotulo);b.style.marginLeft='auto';b.title=it.txt;b.addEventListener('click',async()=>{b.disabled=true;b.textContent='Registrando…';
+    try{await gravaAuto(it.grava);await auto();NOV=NOV.filter(x=>x!==it);funil();nvRender();}catch(e){b.disabled=false;b.textContent=it.rotulo;c.appendChild(el('span','chk err','Não registrou: '+((e&&e.message)||e)));}});topo.appendChild(b);}
+  c.appendChild(topo);const ie=insightEl(it.pais);if(ie)c.appendChild(ie);box.appendChild(c);});
+ const vis=REM.filter(x=>!REM_AUTO(x)),ocultos=REM.length-vis.length;
+ if(vis.length){
+  const h=el('div','');h.style.cssText='margin-top:14px';h.appendChild(el('b','','Remetentes novos ('+vis.length+') '));h.appendChild(el('span','fx','· clique para ver e associar a um país'));box.appendChild(h);
+  const grade=el('div','rgrade');box.appendChild(grade);
+  vis.forEach(x=>{
+   const aberto=REMABERTO===x.email;
+   const c=el('div','rcard'+(aberto?' on':''));
+   const nome=(x.nome&&x.nome!==x.email?x.nome.replace(/<.*$/,'').trim():x.email.split('@')[0])||x.email;
+   const t=el('div','rtop');t.appendChild(el('b','',nome.slice(0,28)));t.appendChild(el('span','fx',br(x.data)));
+   t.addEventListener('click',()=>{REMABERTO=aberto?'':x.email;nvRender();});c.appendChild(t);
+   if(!aberto){c.appendChild(el('div','fx rass',String(x.assunto||'').slice(0,46)));grade.appendChild(c);return;}
+   c.style.gridColumn='1/-1';
+   c.appendChild(el('div','fx',x.email));c.appendChild(el('div','',x.assunto||'(sem assunto)'));
+   const f=el('div','rform');
    const sel=el('select','');const o0=el('option','','País…');o0.value='';sel.appendChild(o0);
    [...new Set(PIPE.map(r=>r.pais).concat((D.membros||[]).map(m=>m.pais)))].sort().forEach(pn=>{const o=el('option','',pn);o.value=pn;sel.appendChild(o);});
    const outro=el('input','');outro.placeholder='ou outro país';outro.style.width='110px';
-   const grp=el('input','');grp.placeholder='contato ou organização (opcional)';grp.style.width='190px';
-   const ba=el('button','btn','Associar a este país'),bi=el('button','btn g','Ignorar');
-   const fim=txt=>{REM=REM.filter(y=>y!==x);nvRender();if(txt){const m=el('div','fx',txt);$('nvg').appendChild(m);}};
-   const post=async(corpo,txt,b)=>{ba.disabled=true;bi.disabled=true;try{await window.dashWorker('/google/painel/triagem','POST',corpo);if(corpo.acao==='associar')await nvFatos();fim(txt);}catch(e){ba.disabled=false;bi.disabled=false;row.appendChild(el('span','chk err','Não salvou: '+((e&&e.message)||e)));}};
-   ba.addEventListener('click',()=>{const pais=(outro.value.trim()||sel.value);if(!pais){row.appendChild(el('span','chk err','Escolha o país.'));return;}post({acao:'associar',email:x.email,pais,thread:x.thread||'',grupo:grp.value.trim()},x.nome+' ficou associado a '+pais+'. Passa a ser vigiado na próxima leitura (amanhã às 9h, ou "Ler Gmail agora"). O card do país não é criado por aqui.');});
+   const grp=el('input','');grp.placeholder='contato ou organização (opcional)';grp.style.width='200px';
+   const ba=el('button','btn','Associar'),bi=el('button','btn g','Ignorar');
+   const fim=txt=>{REM=REM.filter(y=>y!==x);REMABERTO='';nvRender();if(txt){const m=el('div','fx',txt);$('nvg').appendChild(m);}};
+   const post=async(corpo,txt)=>{ba.disabled=true;bi.disabled=true;try{await window.dashWorker('/google/painel/triagem','POST',corpo);if(corpo.acao==='associar')await nvFatos();fim(txt);}catch(e){ba.disabled=false;bi.disabled=false;c.appendChild(el('span','chk err','Não salvou: '+((e&&e.message)||e)));}};
+   ba.addEventListener('click',()=>{const pais=(outro.value.trim()||sel.value);if(!pais){c.appendChild(el('span','chk err','Escolha o país.'));return;}post({acao:'associar',email:x.email,pais,thread:x.thread||'',grupo:grp.value.trim()},nome+' ficou associado a '+pais+'. Passa a ser vigiado na próxima leitura ("Ler Gmail agora" ou amanhã às 9h).');});
    bi.addEventListener('click',()=>post({acao:'ignorar',email:x.email},''));
-   row.append(sel,outro,grp,ba,bi);box.appendChild(row);});
+   f.append(sel,outro,grp,ba,bi);c.appendChild(f);grade.appendChild(c);});
  }
+ if(ocultos)box.appendChild(el('div','fx','('+ocultos+' e-mail(s) automático(s) ignorado(s): convites e devoluções)'));
 }
 async function nvFatos(){try{const j=await window.dashWorker('/google/painel/novidades','GET');FATOS=(j.novidades&&j.novidades.paises)||{};ASSOCP=j.assocPais||{};INSIGHTS=j.insights||{};}catch(e){}}
 function insightEl(key){
  const i=INSIGHTS[key];if(!i||!i.texto)return null;
  const F=FATOS[key]||{},ult=(F.lastIn||'')>(F.lastOut||'')?(F.lastIn||''):(F.lastOut||'');
- const d=el('div','');d.style.cssText='margin-top:4px;font-size:12px;line-height:1.45';
+ const d=el('div','');d.style.cssText='margin-top:5px;font-size:12.5px;line-height:1.45;color:#555';
  d.appendChild(el('span','',i.texto));
  const em=i.em?br(String(i.em).slice(0,10)):'';
- if(ult&&i.ate&&ult>i.ate)d.appendChild(el('span','chk warn',' (Insight de '+em+'; há e-mail mais novo, de '+br(ult.slice(0,10))+'. Peça à Claude para atualizar.)'));
- else if(em)d.appendChild(el('span','fx',' (insight de '+em+')'));
+ if(ult&&i.ate&&ult>i.ate)d.appendChild(el('span','chk warn',' ⚠ há e-mail mais novo ('+br(ult.slice(0,10))+'). Clique em "Ler Gmail agora" para atualizar.'));
  return d;
 }
 function ucLinha(F){
@@ -498,7 +510,7 @@ async function gmailDash(agora){
    let main='';A.acoes.forEach(a=>{if(a.email&&a.email.thread&&!main)main=a.email.thread;});
    if(F.lastIn&&recente(F.lastIn)&&(!F.lastOut||F.lastIn>F.lastOut)){
     const reg=['1ª tentativa','2ª tentativa','3ª tentativa','Próxima opção'].includes(r.etapa)&&!r.fixo;
-    const it={pais:r.pais,txt:'respondeu em '+br(dd(F.lastIn))+' e aguarda a nossa resposta.',link:F.link};
+    const it={pais:r.pais,txt:'respondeu em '+br(dd(F.lastIn))+' e aguarda a nossa resposta.',tag:'respondeu '+br(dd(F.lastIn)).slice(0,5)+' · falta responder',link:F.link};
     if(reg){const g={pais:r.pais,tipo:'resp',quando:dd(F.lastIn),etapa:r.etapa};let ok=false;try{ok=await gravaAuto(g,true);}catch(e){}
      if(!ok)continue;it.grava=g;it.rotulo='Registrar no Dash e no CRM';it.txt+=' Registrar cancela as tentativas restantes.';}
     NOV.push(it);continue;
@@ -507,7 +519,7 @@ async function gmailDash(agora){
     const q=F.quandoPrincipal?dd(F.quandoPrincipal):'';let tipo='';
     if(r.etapa==='2ª tentativa'&&F.nPrincipal>=2)tipo='t2';else if(r.etapa==='3ª tentativa'&&F.nPrincipal>=3)tipo='t3';
     if(tipo&&q){const g={pais:r.pais,tipo,quando:q,etapa:r.etapa};let ok=false;try{ok=await gravaAuto(g,true);}catch(e){}
-     if(ok)NOV.push({pais:r.pais,txt:(tipo==='t2'?'2ª':'3ª')+' tentativa enviada direto pelo Gmail em '+br(q)+'.',link:F.link,grava:g,rotulo:'Registrar no Dash e no CRM'});}
+     if(ok)NOV.push({pais:r.pais,txt:(tipo==='t2'?'2ª':'3ª')+' tentativa enviada direto pelo Gmail em '+br(q)+'.',tag:(tipo==='t2'?'2ª':'3ª')+' tentativa enviada · '+br(q).slice(0,5),link:F.link,grava:g,rotulo:'Registrar no Dash e no CRM'});}
    }
   }
   nvRender();

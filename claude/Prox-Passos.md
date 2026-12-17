@@ -41,6 +41,7 @@ reconstruir o raciocínio.
 - [ ] **Bulgária (16/12)** — Karina decide os próximos passos com a Hristina (National Federation of Tournament Poker of Bulgaria, só em contato). Faltam e-mail e telefone do presidente do SPT (Simeon Tsonev). Conferir a grafia do nome.
 - [x] **Painel: insight do último contato (16/12)** — feito: 18 insights gravados (pedido à Claude, não automático); aparece na caixa Novidades, no card do país e do membro, com aviso se houver e-mail mais novo.
 - [x] **Insights: atualizar quando chegar e-mail novo (16/12)** — feito: atualiza sozinho ao clicar em "Ler Gmail agora" e na leitura das 9h (conferir o primeiro resultado real).
+- [ ] **Painel (17/12)**: conferir no uso real o novo visual (cards de remetentes e novidades) e ajustar o que a Isabela pedir.
 - [ ] **Painel (16/12)**: vínculo manual de e-mail e botão "Desvincular" (decidir). Antes: vínculo manual de e-mail e botão "Desvincular" (decidir).
 - [ ] **Painel: triagem de remetentes novos (16/12)** — conferir os primeiros remetentes reais e ajustar filtros de ruído. Criar o card de países que só estão em Membros (ex.: Bulgária, Smart Poker Tour) continua manual, com autorização.
 - [ ] **Painel: Gmail diário (etapa 4, pronta em 14/12)** — conferir a primeira leitura real (próximo dia útil às 9h, ou "Ler Gmail agora" com a Isabela) e o primeiro registro por clique. Ampliar a lista de países vigiados conforme entram contatos/conversas nas ações. Reunião, documentos recebidos e abertura ainda não são detectados por e-mail.

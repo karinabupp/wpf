@@ -27,6 +27,15 @@ Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado exis
 
 ---
 
+## 17/12/2026 — Painel: caixa de novidades mais limpa
+
+- **Novidades do Gmail:** um bloco por país (nome + etiqueta curta, ex.: "respondeu 10/12 · falta responder"), insight em cinza embaixo e botão Registrar à direita. Some o "(insight de dd/mm)"; só aparece o aviso quando o insight está desatualizado.
+- **Remetentes novos:** viram cards pequenos e clicáveis (nome e data); ao clicar abre o card com e-mail, assunto, país, contato/organização, Associar e Ignorar (um aberto por vez). Sai o "abrir o e-mail".
+- Convites ("Aceito:"), devoluções ("Undeliverable") e respostas automáticas ficam escondidos no painel (nota "N automáticos ignorados"); nada é apagado no banco.
+- Só `painel.html`; worker, CRM e Dash intactos. Testes t18–t26 ok.
+
+---
+
 ## 16/12/2026 — Insight automático ao ler o Gmail
 
 - **Worker (só adições):** depois de "Ler Gmail agora" (e da leitura diária das 9h), os países com e-mail mais novo que o insight (máx. 5 por rodada) são resumidos pela IA (Haiku, a mesma chave `ANTHROPIC_API_KEY` já usada pelo Carinha) e gravados em `wpf_painel_gmail`/`insights`. Só o texto da conversa vai à API (sem anexos, sem trechos citados); o resumo sai sem links, e-mails, valores ou telefones.
