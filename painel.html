@@ -144,6 +144,27 @@ window.dashWorker=async function(path,met,body){
  if(!r.ok)throw new Error((j&&j.erro)||('HTTP '+r.status));
  return j;
 };
+// Associar no painel também cria o contato (e a organização) no CRM, sem duplicar; backup antes.
+window.dashCrmContato=async function(pais,c){
+ const em=String(c.email||'').trim().toLowerCase();if(!pais||!em)return false;
+ const ss=await tok();const nm=x=>String(x||'').trim().toLowerCase();
+ const L0=await linha('members2');
+ const ja=p=>{const P=(L0.data.paises||{})[p]||{};return (P.__contatos||[]).some(x=>nm(x.email)===em)||(P.__empresas||[]).some(x=>nm(x.email)===em);};
+ if(ja(pais))return false;
+ const tag=new Date().toISOString().slice(0,10)+'_painel_contato_'+Math.random().toString(36).slice(2,10);
+ await rest('POST','',[{section:'bkp_members2_'+tag,data:L0.data,revision:L0.revision||0,updated_at:new Date().toISOString()}],'return=minimal');
+ let criado=false;
+ await cas('members2',d=>{
+  criado=false;d.paises=d.paises||{};const P=d.paises[pais]=d.paises[pais]||{};
+  P.__empresas=Array.isArray(P.__empresas)?P.__empresas:[];P.__contatos=Array.isArray(P.__contatos)?P.__contatos:[];
+  if(P.__contatos.some(x=>nm(x.email)===em)||P.__empresas.some(x=>nm(x.email)===em))return d;
+  const org=String(c.org||'').trim();let emp=org?P.__empresas.find(x=>nm(x.nome).replace(/\s*\(em contato\)$/,'')===nm(org)):null;
+  const rid=()=>Math.random().toString(36).slice(2,8);
+  if(!emp&&org){emp={id:'emp_'+rid(),nome:org,tipo:'Outros'};P.__empresas.push(emp);}
+  P.__contatos.push({id:'ct_'+rid(),nome:String(c.nome||em).slice(0,80),cargo:'',email:em,tel:'',empresaId:emp?emp.id:''});
+  criado=true;return d;});
+ return criado;
+};
 const WORKER="https://wpf-whatsapp-bridge.worldpokerfederation.workers.dev";
 async function enviar(i){
  const ss=await tok();
@@ -165,6 +186,7 @@ const mcp={
    const d=await sec('projetos');const T={};tarefas(d&&d[0],T);
    return wrap(ids.filter(i=>T[i]).map(i=>T[i]));
   }
+  if(/\/\*crm_paises\*\//.test(q)){const d=await sec('members2');return wrap([{p:(d&&d.paises)||{}}]);}
   if(/jsonb_each\(d\.data->'statusPorQuadro'->'federacoes'\)/.test(q)){
    const d=await sec('members2');const f=(d&&d.statusPorQuadro&&d.statusPorQuadro.federacoes)||{};const c={};
    Object.values(f).forEach(e=>{const s=e&&e.status;c[s]=(c[s]||0)+1;});
@@ -295,6 +317,31 @@ function membros(){
 // ---- gaveta de membro (site + Dash/CRM)
 const SITE='https://worldpokerfederation.org/member-nations/';
 const LEG={a:'Ladies Weekend 2025',b:'Ladies Weekend 2026',c:'Nations Cup 2025',d:'Nations Cup 2026',e:'TDA + WPF Summit 2025',f:'TDA + WPF Summit 2026'};
+function crmPreenche(pais,crm,b){
+ (async()=>{try{
+  if(!mcp)throw 0;
+  const k=pais.replace(/'/g,"''");
+  const q="select coalesce(jsonb_agg(jsonb_build_object('status',e->>'status','tipo',e->>'tipoMembro','partner',e->>'partner','info',coalesce(d.data->'paises'->'"+k+"','{}'::jsonb),'n',jsonb_array_length(coalesce(e->'interacoes','[]'::jsonb)),'ult',(select coalesce(jsonb_agg(jsonb_build_object('d',i->>'data','t',left(i->>'texto',160))),'[]'::jsonb) from (select i from jsonb_array_elements(coalesce(e->'interacoes','[]'::jsonb)) i order by i->>'data' desc limit 3) z))),'[]'::jsonb) r from wpf_dashboard_data d, lateral (select d.data->'statusPorQuadro'->'federacoes'->'"+k+"' e) x where d.section='members2' and e is not null";
+  const rows=parseRows(await mcp.callTool('Supabase','execute_sql',{project_id:PROJ,query:q}));
+  crm.replaceChildren();
+  if(!rows||!rows.length){crm.textContent='Sem registro no CRM.';return;}
+  const r=rows[0];
+  crm.appendChild(el('div','','Status: '+(r.status||'—')+(r.tipo?' · '+r.tipo:'')+(r.partner?' · Parceiro: '+r.partner:'')));
+  const inf=r.info||{};const NM={midiaAtiva:'Mídia ativa',campeaoNacional:'Campeão nacional',selecaoNacional:'Seleção nacional',representanteFeminina:'Representante feminina',redeSocial:'Rede social',torneios:'Torneios',trading:'Trading'};
+  const emp=Array.isArray(inf.__empresas)?inf.__empresas:[];
+  emp.forEach(x=>{const bx=el('div','act');bx.appendChild(el('h3','',(x.nome||'Organização')+(x.tipo?' · '+x.tipo:'')));
+   [['E-mail',x.email],['Telefone',x.tel],['Site',x.site],['Rede social',x.redeSocial]].forEach(([k,v])=>{if(v)bx.appendChild(el('div','',k+': '+v));});
+   Object.keys(x).filter(k=>!['id','nome','tipo','email','tel','site','redeSocial'].includes(k)&&x[k]&&typeof x[k]==='string').forEach(k=>bx.appendChild(el('div','',(NM[k]||k)+': '+x[k])));
+   if(!x.email&&!x.tel)bx.appendChild(el('div','fx','Sem e-mail ou telefone cadastrado.'));
+   b.appendChild(bx);});
+  const cts=Array.isArray(inf.__contatos)?inf.__contatos:[];
+  if(cts.length){const bx=el('div','act');bx.appendChild(el('h3','','Contatos'));
+   cts.forEach(x=>{const o=emp.find(e=>e.id===x.empresaId);bx.appendChild(el('div','',[x.nome,x.cargo,o?o.nome:'',x.email,x.tel].filter(Boolean).join(' · ')));});b.appendChild(bx);}
+  if(!emp.length&&!cts.length)crm.appendChild(el('div','fx','Nenhuma organização ou contato cadastrado no CRM.'));
+  Object.keys(inf).filter(k=>k!=='__empresas'&&inf[k]&&typeof inf[k]==='string').forEach(k=>crm.appendChild(el('div','',(NM[k]||k)+': '+inf[k])));
+  if(!r.n)crm.appendChild(el('div','fx','Sem interações registradas.'));
+  else{crm.appendChild(el('div','fx',r.n+' interação(ões). Últimas:'));(r.ult||[]).forEach(u=>crm.appendChild(el('div','',(u.d?br(u.d)+': ':'')+u.t)));}
+ }catch(e){crm.textContent=mcp?'Não consegui ler o CRM agora.':'CRM indisponível (conectores desligados).';}})();}
 function drawerM(pais){
  const m=MEM.find(x=>x.pais===pais);if(!m)return;PAIS='';
  $('dt').textContent=pais;$('dm').textContent=(m.obs?'Observer Member':'Membro')+' · '+m.regiao+' · '+(m.saude==='Verde'?'evento em 2026':m.saude==='Amarelo'?'só evento em 2025':'sem evento');
@@ -318,27 +365,8 @@ function drawerM(pais){
  kv('Último contato (Gmail)',ucView(pais));
  const crm=el('div','fixed','Buscando no CRM…');kv('CRM',crm);
  $('ov').classList.add('open');$('dr').classList.add('open');$('dr').setAttribute('aria-hidden','false');
- (async()=>{try{
-  if(!mcp)throw 0;
-  const k=pais.replace(/'/g,"''");
-  const q="select coalesce(jsonb_agg(jsonb_build_object('status',e->>'status','tipo',e->>'tipoMembro','partner',e->>'partner','info',coalesce(d.data->'paises'->'"+k+"','{}'::jsonb),'n',jsonb_array_length(coalesce(e->'interacoes','[]'::jsonb)),'ult',(select coalesce(jsonb_agg(jsonb_build_object('d',i->>'data','t',left(i->>'texto',160))),'[]'::jsonb) from (select i from jsonb_array_elements(coalesce(e->'interacoes','[]'::jsonb)) i order by i->>'data' desc limit 3) z))),'[]'::jsonb) r from wpf_dashboard_data d, lateral (select d.data->'statusPorQuadro'->'federacoes'->'"+k+"' e) x where d.section='members2' and e is not null";
-  const rows=parseRows(await mcp.callTool('Supabase','execute_sql',{project_id:PROJ,query:q}));
-  crm.replaceChildren();
-  if(!rows||!rows.length){crm.textContent='Sem registro no CRM.';return;}
-  const r=rows[0];
-  crm.appendChild(el('div','','Status: '+(r.status||'—')+(r.tipo?' · '+r.tipo:'')+(r.partner?' · Parceiro: '+r.partner:'')));
-  const inf=r.info||{};const NM={midiaAtiva:'Mídia ativa',campeaoNacional:'Campeão nacional',selecaoNacional:'Seleção nacional',representanteFeminina:'Representante feminina',redeSocial:'Rede social',torneios:'Torneios',trading:'Trading'};
-  const emp=Array.isArray(inf.__empresas)?inf.__empresas:[];
-  emp.forEach(x=>{const bx=el('div','act');bx.appendChild(el('h3','',(x.nome||'Organização')+(x.tipo?' · '+x.tipo:'')));
-   [['E-mail',x.email],['Telefone',x.tel],['Site',x.site],['Rede social',x.redeSocial]].forEach(([k,v])=>{if(v)bx.appendChild(el('div','',k+': '+v));});
-   Object.keys(x).filter(k=>!['id','nome','tipo','email','tel','site','redeSocial'].includes(k)&&x[k]&&typeof x[k]==='string').forEach(k=>bx.appendChild(el('div','',(NM[k]||k)+': '+x[k])));
-   if(!x.email&&!x.tel)bx.appendChild(el('div','fx','Sem e-mail ou telefone cadastrado.'));
-   b.appendChild(bx);});
-  if(!emp.length)crm.appendChild(el('div','fx','Nenhuma organização ou contato cadastrado no CRM.'));
-  Object.keys(inf).filter(k=>k!=='__empresas'&&inf[k]&&typeof inf[k]==='string').forEach(k=>crm.appendChild(el('div','',(NM[k]||k)+': '+inf[k])));
-  if(!r.n)crm.appendChild(el('div','fx','Sem interações registradas.'));
-  else{crm.appendChild(el('div','fx',r.n+' interação(ões). Últimas:'));(r.ult||[]).forEach(u=>crm.appendChild(el('div','',(u.d?br(u.d)+': ':'')+u.t)));}
- }catch(e){crm.textContent=mcp?'Não consegui ler o CRM agora.':'CRM indisponível (conectores desligados).';}})();
+ crmPreenche(pais,crm,b);
+
 }
 // ---- plano (gerado do funil: muda sozinho)
 const EXTRA=[['2027-01-06','Reunião de projetos: definir a meta dos 50','Isabela e Karina',''],['2027-01-15','Plano de CSM dos membros','Karina','']];
@@ -417,7 +445,18 @@ async function gmailScan(forcar){
 // ---- Gmail na Dash (etapa 4): o worker lê todo dia útil às 9h; aqui só mostramos e registramos com um clique
 const EMAIL_OK=x=>/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/.test(x);
 let NOV=[],NOVINFO='',REM=[],FATOS={},ASSOCP={},INSIGHTS={};
-let REMABERTO='';
+let REMABERTO='',CRMP={},CRMG={},ASSOCEM=new Set();
+const EMAIL_INT=/@worldpokerfederation\.org$/i;
+async function crmCarregar(){
+ try{const rows=parseRows(await mcp.callTool('Supabase','execute_sql',{project_id:PROJ,query:"select d.data->'paises' as p from wpf_dashboard_data d where d.section='members2' /*crm_paises*/"}));CRMP=(rows&&rows[0]&&rows[0].p)||{};}catch(e){CRMP={};}
+ CRMG={};
+ Object.keys(CRMP).forEach(pais=>{const P=CRMP[pais]||{},emp=Array.isArray(P.__empresas)?P.__empresas:[],cts=Array.isArray(P.__contatos)?P.__contatos:[],gr={};
+  const nomeG=e=>String(e&&e.nome||'').replace(/\s*\(em contato\)\s*$/i,'').replace(/[|\r\n]/g,' ').trim().slice(0,Math.max(10,56-pais.length));
+  const add=(g,em)=>{em=String(em||'').trim().toLowerCase();if(!EMAIL_OK(em)||EMAIL_INT.test(em)||ASSOCEM.has(em))return;(gr[g]=gr[g]||[]);if(!gr[g].includes(em))gr[g].push(em);};
+  emp.forEach(e=>add(nomeG(e),e.email));
+  cts.forEach(c=>{const e=emp.find(x=>x.id===c.empresaId);add(e?nomeG(e):'',c.email);});
+  const l=Object.keys(gr).map(g=>({grupo:g,emails:gr[g].slice(0,8)})).filter(x=>x.emails.length);if(l.length)CRMG[pais]=l;});
+}
 const REM_AUTO=x=>/^(aceito|aceita|accepted|declined|recusado|tentative|undeliverable|delivery status|mail delivery|automatic reply|resposta autom|out of office|fora do escrit)/i.test(String(x.assunto||'').trim())||/(postmaster|mailer-daemon|no-?reply|noreply)/i.test(x.email||'');
 function nvRender(){
  const box=$('nvg');if(!box)return;box.style.display='block';box.replaceChildren();
@@ -449,7 +488,7 @@ function nvRender(){
    const grp=el('input','');grp.placeholder='contato ou organização (opcional)';grp.style.width='200px';
    const ba=el('button','btn','Associar'),bi=el('button','btn g','Ignorar');
    const fim=txt=>{REM=REM.filter(y=>y!==x);REMABERTO='';nvRender();if(txt){const m=el('div','fx',txt);$('nvg').appendChild(m);}};
-   const post=async(corpo,txt)=>{ba.disabled=true;bi.disabled=true;try{await window.dashWorker('/google/painel/triagem','POST',corpo);if(corpo.acao==='associar')await nvFatos();fim(txt);}catch(e){ba.disabled=false;bi.disabled=false;c.appendChild(el('span','chk err','Não salvou: '+((e&&e.message)||e)));}};
+   const post=async(corpo,txt)=>{ba.disabled=true;bi.disabled=true;try{await window.dashWorker('/google/painel/triagem','POST',corpo);let msg=txt;if(corpo.acao==='associar'){await nvFatos();if(window.dashCrmContato){try{const novo=await window.dashCrmContato(corpo.pais,{nome:nome,email:x.email,org:corpo.grupo});if(novo)msg+=' Contato criado no CRM.';}catch(e2){msg+=' (Não consegui criar o contato no CRM: '+((e2&&e2.message)||e2)+')';}}}fim(msg);}catch(e){ba.disabled=false;bi.disabled=false;c.appendChild(el('span','chk err','Não salvou: '+((e&&e.message)||e)));}};
    ba.addEventListener('click',()=>{const pais=(outro.value.trim()||sel.value);if(!pais){c.appendChild(el('span','chk err','Escolha o país.'));return;}post({acao:'associar',email:x.email,pais,thread:x.thread||'',grupo:grp.value.trim()},nome+' ficou associado a '+pais+'. Passa a ser vigiado na próxima leitura ("Ler Gmail agora" ou amanhã às 9h).');});
    bi.addEventListener('click',()=>post({acao:'ignorar',email:x.email},''));
    f.append(sel,outro,grp,ba,bi);c.appendChild(f);grade.appendChild(c);});
@@ -474,6 +513,7 @@ function ucLinha(F){
 function ucAbas(pais){
  const ab=[],vistos={};
  (ASSOCP[pais]||[]).forEach(x=>{const g=x.grupo||'Outros';(vistos[g]=vistos[g]||[]).push(x.email);});
+(CRMG[pais]||[]).forEach(x=>{const g=x.grupo||'Outros';vistos[g]=(vistos[g]||[]).concat(x.emails.filter(e=>!(vistos[g]||[]).includes(e)));});
  Object.keys(vistos).forEach(g=>{const k=g==='Outros'?pais:pais+'||'+g;const F=FATOS[k];ab.push({rot:g,key:k,emails:vistos[g],F:F&&(F.lastIn||F.lastOut)?F:null});});
  if(FATOS[pais]&&(FATOS[pais].lastIn||FATOS[pais].lastOut)&&!ab.some(x=>x.rot==='Outros'))ab.unshift({rot:'Contato do funil',key:pais,emails:[],F:FATOS[pais]});
  return ab;
@@ -497,7 +537,15 @@ async function gmailDash(agora){
   const lista=PIPE.filter(r=>ACO[r.pais]).map(r=>{const A=ACO[r.pais];const ths=[],ad=[];let pr='';
    A.acoes.forEach(a=>{if(a.email){if(a.email.thread&&/^[A-Za-z0-9]{8,40}$/.test(a.email.thread)){if(!ths.includes(a.email.thread))ths.push(a.email.thread);if(!pr)pr=a.email.thread;}(a.email.to||[]).forEach(x=>{x=String(x||'').trim().toLowerCase();if(EMAIL_OK(x)&&!ad.includes(x))ad.push(x);});}});
    return {pais:r.pais,enderecos:ad.slice(0,8),threads:ths.slice(0,8),principal:pr};}).filter(x=>x.enderecos.length||x.threads.length);
-  await window.dashWorker('/google/painel/vigiar','POST',{paises:lista});
+  try{const j0=await window.dashWorker('/google/painel/novidades','GET');ASSOCEM=new Set((j0&&j0.associados)||[]);}catch(e){}
+  await crmCarregar();
+  Object.keys(CRMG).forEach(pais=>CRMG[pais].forEach(g=>{
+   const k=g.grupo?pais+'||'+g.grupo:pais;let ent=lista.find(x=>x.pais===k);
+   const ja=new Set(lista.filter(x=>x.pais===pais||x.pais.startsWith(pais+'||')).flatMap(x=>x.enderecos));
+   const novos=g.emails.filter(e=>!ja.has(e));if(!novos.length)return;
+   if(!ent){ent={pais:k,enderecos:[],threads:[],principal:''};lista.push(ent);}
+   novos.forEach(e=>{if(ent.enderecos.length<8)ent.enderecos.push(e);});}));
+  await window.dashWorker('/google/painel/vigiar','POST',{paises:lista.slice(0,120)});
   let j,aviso='';
   if(agora===true){try{j=await window.dashWorker('/google/painel/novidades','POST',{agora:true});}catch(e){aviso=' ('+e.message+')';j=await window.dashWorker('/google/painel/novidades','GET');}}
   else j=await window.dashWorker('/google/painel/novidades','GET');
@@ -591,8 +639,9 @@ function drawer(pais){
  const b=$('db');b.replaceChildren();
  const kv=(k,v)=>{const d=el('div','kv');d.appendChild(el('span','k',k));d.appendChild(el('span','',v||'—'));b.appendChild(d);};
  kv('Contato',A.contato||r.candidato);kv('Torneio / org.',r.organizacao);kv('✔ Feito',r.o_que_aconteceu);kv('Falta fazer',(r.proxima_acao||'')+(r.proxima_data?' · '+br(r.proxima_data):''));kv('Atenção',r.ponto_de_atencao);
- {const F=FATOS[pais],ie=insightEl(pais);
-  if((F&&(F.lastIn||F.lastOut))||ie){const d=el('div','kv');d.appendChild(el('span','k','Último contato (Gmail)'));const v=el('span','');if(F&&(F.lastIn||F.lastOut))v.appendChild(el('div','',ucLinha(F)));if(ie)v.appendChild(ie);d.appendChild(v);b.appendChild(d);}}
+ const kvN=(k,n)=>{const d=el('div','kv');d.appendChild(el('span','k',k));const v=el('span','');v.appendChild(n);d.appendChild(v);b.appendChild(d);};
+ if(ucAbas(pais).length)kvN('Último contato (Gmail)',ucView(pais));
+ {const crm=el('div','fixed','Buscando no CRM…');kvN('CRM',crm);crmPreenche(pais,crm,b);}
  let achouAgora=false;
  A.acoes.forEach(a=>{
   const feito=ST.done[pais+':'+a.id]||a.feitoEm;

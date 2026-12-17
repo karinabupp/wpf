@@ -27,6 +27,17 @@ Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado exis
 
 ---
 
+## 17/12/2026 — Painel + CRM: etapa 1 da junção (CRM alimenta o painel)
+
+- **Vigilância pelo CRM:** o painel lê os e-mails de contatos e organizações do CRM (`members2`, só leitura) e passa a vigiá-los no Gmail, agrupados por organização (ex.: "Austria · Casinos Austria"). Contato sem organização vai para o país. Ignora e-mails da WPF; não duplica o que já foi associado na mão nem o que já vem do funil.
+- **Último contato** (card do país, funil e membros): mostra também os grupos vindos do CRM, com data e insight.
+- **Card do país (funil):** ganhou o bloco CRM (status, tipo, parceiro, organizações, interações) e, nos dois cards, a lista de **contatos** com cargo, organização, e-mail e telefone.
+- **Associar remetente** agora também cria o contato (e a organização, se informada) no CRM do país, sem duplicar, com backup `bkp_members2_…_painel_contato_…` e checagem de versão. Nada existente é alterado.
+- Só `painel.html`; worker e `index.html` intactos. Testes t18–t27 ok.
+- **Pendente (etapa 2):** aba "Painel de ação" na janela do país do CRM e o botão "Abrir no CRM".
+
+---
+
 ## 17/12/2026 — Painel: caixa de novidades mais limpa
 
 - **Novidades do Gmail:** um bloco por país (nome + etiqueta curta, ex.: "respondeu 10/12 · falta responder"), insight em cinza embaixo e botão Registrar à direita. Some o "(insight de dd/mm)"; só aparece o aviso quando o insight está desatualizado.
