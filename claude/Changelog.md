@@ -27,6 +27,14 @@ Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado exis
 
 ---
 
+## 18/12/2026 — Quirguistão: background check, resumo no CRM e pedido de reunião
+
+Pedido e OK da Isabela. Análise dos 5 documentos de 04/12 e buscas públicas sobre o Valerii Orgish feitas em 18/12 (nada copiado de dados pessoais como PIN, endereços ou datas de nascimento).
+
+- **Dash:** nova tarefa `pj-cl-f14-p86-s12` "Fazer background check do Valerii Orgish" (Isabela, andamento, até 22/12). "Verificar documentos" (s5, Karina) e "Realizar a análise jurídica dos documentos" (s11) já existiam e foram mantidas. Backup `bkp_projetos_2026-12-18_quirguistao_bgcheck`.
+- **CRM (`members2`):** duas interações em 18/12 (análise dos documentos e background; identidade do Valerii não confirmada, pode ser homônimo). Backup `bkp_members2_2026-12-18_quirguistao_pesquisa`.
+- **Painel (`acoes.py` → `painel.html`):** nova ação "Responder ao Valerii: propor uma reunião" (resposta na thread, Karina em cópia; só propõe uma reunião de 30 min com a Karina, sem promessa de decisão ou credenciamento; não usa a pesquisa).
+
 ## 18/12/2026 — Auditoria Dash × Gmail × CRM × painel (todos os países) e correções
 
 Pedido e OK da Isabela ("tanto Dash quanto Gmail e painel têm que refletir as mesmas infos, vale para todos os países"). Auditoria de leitura em todos os países com processo ativo; batem nos três: Portugal, Lituânia, Holanda, Vietnã, Sérvia, Eslovênia, Croácia, Grécia, Finlândia e Marrocos. Divergências achadas e corrigidas (backup antes de cada gravação):

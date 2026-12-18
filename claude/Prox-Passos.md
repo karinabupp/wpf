@@ -19,9 +19,9 @@ reconstruir o raciocínio.
   - *Contexto:* auditoria de 18/12 feita e divergências corrigidas (Áustria, Eslováquia, Quirguistão). Falta: (1) clicar "Ler Gmail agora" para entrar os envios de 18/12; (2) atualizar as linhas "[Projeção]" do CRM (Áustria, Finlândia, Marrocos); (3) repetir a auditoria depois de cada rodada de envios.
   - *Onde:* `projetos`, `members2`, Gmail (novidades), `painel.html`
   - *Aberto em:* 18/12/2026
-- [ ] **Quirguistão: responder ao Valerii (OVP)**
-  - *Contexto:* ele escreveu em 10/12 pedindo a decisão da WPF; a agência de esportes espera o pedido de credenciamento. A análise jurídica estava prevista até 16/12 (vencida). Sem tarefa no Dash para esse retorno.
-  - *Onde:* Gmail (thread da Quirguistão), CRM
+- [ ] **Quirguistão: enviar o pedido de reunião ao Valerii e concluir a verificação**
+  - *Contexto:* ele escreveu em 10/12 pedindo a decisão da WPF. Rascunho pronto no painel (propõe reunião com a Karina). Pendentes: conferir o registro pelo link da certidão; pedir estatuto carimbado, ata assinada e decisão da Assembleia sobre a filiação; confirmar a identidade do Valerii e checar sanções (Valerii e Abdizhalil Bazaraliev, o beneficiário final); entender a relação com a federação existente (2009) e a carta da agência de esportes. Tarefas no Dash: s5 Verificar documentos (Karina), s11 análise jurídica (Isabela, vencida em 16/12), s12 background check.
+  - *Onde:* Gmail (thread do Quirguistão), CRM, Dash `pj-cl-f14-p86`
   - *Aberto em:* 18/12/2026
 - [ ] **Portugal: conferir que o painel segue o novo calendário**
   - *Contexto:* prazos de cobrança ajustados à janela de 6 meses (fim 10/06/2027). Verificar se o card de Portugal no painel mostra 11/01 como próxima cobrança.
