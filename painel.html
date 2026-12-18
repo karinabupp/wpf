@@ -199,7 +199,7 @@ const mcp={
    if(!e)return wrap([]);
    const it=Array.isArray(e.interacoes)?e.interacoes:[];
    const ult=it.slice().sort((a,b)=>String(b.data||'')<String(a.data||'')?-1:1).slice(0,3).map(i=>({d:i.data,t:String(i.texto||'').slice(0,800)}));
-   return wrap([{status:e.status,tipo:e.tipoMembro,partner:e.partner,info:(d.paises&&d.paises[k])||{},n:it.length,ult}]);
+   return wrap([{status:e.status,tipo:e.tipoMembro,partner:e.partner,info:(d.paises&&d.paises[k])||{},n:it.length,ult,real:it.filter(i=>!/^\s*\[Proje/i.test(String(i.texto||''))).map(i=>String(i.data||'')).sort().pop()||''}]);
   }
   throw new Error('Consulta não prevista na Dash');
  }
@@ -325,15 +325,18 @@ function insightPais(pais){
  ks.sort((x,y)=>String((INSIGHTS[y]||{}).ate||'')<String((INSIGHTS[x]||{}).ate||'')?-1:1);
  return ks.length&&INSIGHTS[ks[0]]?INSIGHTS[ks[0]].texto:'';
 }
-function crmPreenche(pais,crm,b){
+function crmPreenche(pais,crm,b,sync){
  (async()=>{try{
   if(!mcp)throw 0;
   const k=pais.replace(/'/g,"''");
-  const q="select coalesce(jsonb_agg(jsonb_build_object('status',e->>'status','tipo',e->>'tipoMembro','partner',e->>'partner','info',coalesce(d.data->'paises'->'"+k+"','{}'::jsonb),'n',jsonb_array_length(coalesce(e->'interacoes','[]'::jsonb)),'ult',(select coalesce(jsonb_agg(jsonb_build_object('d',i->>'data','t',left(i->>'texto',800))),'[]'::jsonb) from (select i from jsonb_array_elements(coalesce(e->'interacoes','[]'::jsonb)) i order by i->>'data' desc limit 3) z))),'[]'::jsonb) r from wpf_dashboard_data d, lateral (select d.data->'statusPorQuadro'->'federacoes'->'"+k+"' e) x where d.section='members2' and e is not null";
+  const q="select coalesce(jsonb_agg(jsonb_build_object('status',e->>'status','tipo',e->>'tipoMembro','partner',e->>'partner','info',coalesce(d.data->'paises'->'"+k+"','{}'::jsonb),'n',jsonb_array_length(coalesce(e->'interacoes','[]'::jsonb)),'real',(select max(i->>'data') from jsonb_array_elements(coalesce(e->'interacoes','[]'::jsonb)) i where coalesce(i->>'texto','') !~* '^\s*\[Proje'),'ult',(select coalesce(jsonb_agg(jsonb_build_object('d',i->>'data','t',left(i->>'texto',800))),'[]'::jsonb) from (select i from jsonb_array_elements(coalesce(e->'interacoes','[]'::jsonb)) i order by i->>'data' desc limit 3) z))),'[]'::jsonb) r from wpf_dashboard_data d, lateral (select d.data->'statusPorQuadro'->'federacoes'->'"+k+"' e) x where d.section='members2' and e is not null";
   const rows=parseRows(await mcp.callTool('Supabase','execute_sql',{project_id:PROJ,query:q}));
   crm.replaceChildren();
   if(!rows||!rows.length){crm.textContent='Sem registro no CRM.';return;}
   const r=rows[0];
+  if(sync){const F=fatoMaisNovo(pais),d=F&&F.lastIn?String(F.lastIn).slice(0,10):'';
+   if(d&&F.inEmail&&!REM_AUTO({assunto:F.inAssunto,email:F.inEmail})&&Date.now()-new Date(F.lastIn).getTime()<60*864e5&&d>(r.real||'')){
+    sync.replaceChildren(document.createTextNode('⚠ Resposta'+(F.inDe?' de '+F.inDe:'')+' no Gmail em '+br(d)+' ainda não está no CRM (última interação registrada: '+(r.real?br(r.real):'nenhuma')+').'));sync.parentNode.parentNode.style.display='';}}
   crm.appendChild(el('div','','Status: '+(r.status||'—')+(r.tipo?' · '+r.tipo:'')+(r.partner?' · Parceiro: '+r.partner:'')+(r.n?' · '+r.n+' interação(ões)':' · sem interações')));
   const ins=insightPais(pais);
   if(ins){const d=el('div','');d.style.cssText='margin-top:6px;font-size:12.5px;line-height:1.45;color:#555';d.appendChild(el('b','','Últimas interações: '));d.appendChild(document.createTextNode(ins));crm.appendChild(d);}
@@ -669,7 +672,8 @@ function drawer(pais){
  kv('Contato',A.contato||r.candidato);kv('Torneio / org.',r.organizacao);kv('✔ Feito',r.o_que_aconteceu);kv('Falta fazer',(r.proxima_acao||'')+(r.proxima_data?' · '+br(r.proxima_data):''));kv('Atenção',r.ponto_de_atencao);
  const kvN=(k,n)=>{const d=el('div','kv');d.appendChild(el('span','k',k));const v=el('span','');v.appendChild(n);d.appendChild(v);b.appendChild(d);};
  if(ucAbas(pais).length)kvN('Último contato (Gmail)',ucView(pais));
- {const crm=el('div','fixed','Buscando no CRM…');kvN('CRM',crm);crmPreenche(pais,crm,b);}
+ {const sync=el('div','');sync.style.color='#b45309';kvN('Atenção',sync);sync.parentNode.parentNode.style.display='none';
+  const crm=el('div','fixed','Buscando no CRM…');kvN('CRM',crm);crmPreenche(pais,crm,b,sync);}
  let achouAgora=false;
  const respAuto=acaoResponder(pais,A);
  (respAuto?[respAuto].concat(A.acoes):A.acoes).forEach(a=>{

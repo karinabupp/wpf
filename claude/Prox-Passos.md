@@ -15,6 +15,18 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Dash, Gmail e painel iguais em todos os países: manter e revisar**
+  - *Contexto:* auditoria de 18/12 feita e divergências corrigidas (Áustria, Eslováquia, Quirguistão). Falta: (1) clicar "Ler Gmail agora" para entrar os envios de 18/12; (2) atualizar as linhas "[Projeção]" do CRM (Áustria, Finlândia, Marrocos); (3) repetir a auditoria depois de cada rodada de envios.
+  - *Onde:* `projetos`, `members2`, Gmail (novidades), `painel.html`
+  - *Aberto em:* 18/12/2026
+- [ ] **Quirguistão: responder ao Valerii (OVP)**
+  - *Contexto:* ele escreveu em 10/12 pedindo a decisão da WPF; a agência de esportes espera o pedido de credenciamento. A análise jurídica estava prevista até 16/12 (vencida). Sem tarefa no Dash para esse retorno.
+  - *Onde:* Gmail (thread da Quirguistão), CRM
+  - *Aberto em:* 18/12/2026
+- [ ] **Portugal: conferir que o painel segue o novo calendário**
+  - *Contexto:* prazos de cobrança ajustados à janela de 6 meses (fim 10/06/2027). Verificar se o card de Portugal no painel mostra 11/01 como próxima cobrança.
+  - *Onde:* card de Portugal
+  - *Aberto em:* 18/12/2026
 - [ ] **Painel: conferir "Enviar teste para mim" (erro "sem login")**
   - *Contexto:* em 18/12 o teste mostrou "sem login" (o painel não achou a sessão do Dash). Nada foi enviado. Pedido: F5 e testar pela aba Painel principal e pela aba do CRM. Se falhar só dentro do CRM, o painel dentro da janela deve receber a sessão do Dash.
   - *Onde:* `painel.html` / shim (`tok()`)

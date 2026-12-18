@@ -27,6 +27,26 @@ Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado exis
 
 ---
 
+## 18/12/2026 — Auditoria Dash × Gmail × CRM × painel (todos os países) e correções
+
+Pedido e OK da Isabela ("tanto Dash quanto Gmail e painel têm que refletir as mesmas infos, vale para todos os países"). Auditoria de leitura em todos os países com processo ativo; batem nos três: Portugal, Lituânia, Holanda, Vietnã, Sérvia, Eslovênia, Croácia, Grécia, Finlândia e Marrocos. Divergências achadas e corrigidas (backup antes de cada gravação):
+
+- **Portugal, 3ª cobrança:** status "Bloqueado" → "Não iniciado" (pedido dela). Backup `bkp_projetos_2026-12-18_portugal_c9_status`.
+- **Áustria:** a tarefa "2ª tentativa" estava Finalizada em 14/12, mas a Isabela confirmou que não enviou e o Gmail não tem e-mail depois de 03/12. Voltou para "Não iniciado" (sem data de finalização; histórico registrado). Backup `bkp_projetos_2026-12-18_austria_r3`.
+- **CRM (`members2`):** registradas as respostas que só existiam no Gmail: Eslováquia (Ján Packa, 10/12) e Quirguistão (Valerii Orgish/OVP, 10/12, aguarda decisão e pedido de credenciamento). Backup `bkp_members2_2026-12-18_gmail_respostas`.
+- **Painel:** novo aviso "⚠ Resposta de X no Gmail em dd/mm ainda não está no CRM" no card (visível também na aba do CRM), quando o Gmail tem resposta mais nova que a última interação real do CRM (ignora linhas "[Projeção]", respostas automáticas e mais de 60 dias). Arquivos: `painel.html`. Testes t18–t32 sem falhas.
+- **Não alterado (só observado):** "Último contato" ainda sem os envios de 18/12 (Gmail lido em 17/12; atualiza em "Ler Gmail agora"); linhas "[Projeção]" do CRM (Áustria, Finlândia, Marrocos) com datas antigas.
+
+## 18/12/2026 — Portugal: prazos de cobrança de documentos dentro da janela de 6 meses
+
+Pedido e OK da Isabela. A carta de Observer Member foi enviada em 10/12/2026 (Gmail: 13:20, Karina em cópia, sem resposta do Diogo até agora); os 6 meses terminam em 10/06/2027. Backup: seção `bkp_projetos_2026-12-18_portugal_prazos` (revisão 23037). Só datas; nenhuma tarefa de outro país foi alterada (conferido contra o backup).
+
+- 3ª cobrança 16/12 → 11/01; 4ª 18/01 → 10/02 (2 meses); 5ª 15/02 → 10/03; 6ª 15/03 → 09/04 (4 meses); 7ª 12/04 → 10/05.
+- Cobrança final e aviso "não dá pra manter a posição": 17/05 → 26/05 (15 dias antes do fim, como antes).
+- "Tirar o país do site" e "Reiniciar o processo de contato" (tarefas da Karina; só a data): 01/06 → 10/06. Fim do projeto de Portugal e de "Coletar documentos": 01/06 → 10/06.
+- Não mexi: tarefas canceladas, abrir a federação (15/01), verificar documentos (15/02) e página no site (15–22/12). A 3ª cobrança está "Bloqueado" por edição da própria Isabela (18/12 09:35), mantido.
+- **Onde:** seção `projetos` (Supabase), tarefas `pj-cl-f14-p26…`.
+
 ## 18/12/2026 — Painel: ação já feita no Dash não é oferecida de novo + prazo para nova tentativa
 
 Pedido da Isabela (caso Albânia: 2ª tentativa enviada pelo Dash, mas o card continuava oferecendo o envio) e regra dela: "só pode liberar o envio de novo e-mail depois que passar o prazo". Sem alteração de dados; só `painel.html`.
