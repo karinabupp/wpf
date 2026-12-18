@@ -12,6 +12,17 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 18/12/2026 — CBTH: removido "Ligar para cobrar" e ajustados os prazos da cobrança de estatutos
+
+Pedido e OK da Isabela. Só dados (Supabase). Script: `sql/2026-12-18_cbth_remove_ligar.sql`. Backup: `bkp_2026_12_18_antes_cbth_sem_ligar` (revision 22997 → 22998).
+
+- **Removidas as 21 subtarefas "Ligar para cobrar"** (todas as federações). A cobrança agora termina no reforço.
+- **"Reforçar cobrança" vencido (AL, AM, BA, MA, RO):** prazo 07–08/12 → 21/12.
+- **Prazo de "Estatuto atualizado"** = prazo do reforço: 21/12 nas 6 contatadas; 08 a 13/01/2027 nas 15 sem contato. Datas de início mantidas.
+- **Conferido:** só sumiram as 21 subtarefas (com seus 36 registros de histórico); 26 itens com prazo alterado, nenhum outro campo mudou, nenhuma data de início mudou.
+
+---
+
 ## 18/12/2026 — CBTH: cobrança de estatutos atualizada pela planilha "Contatos feitos"
 
 Pedido e OK da Isabela. Só dados (Supabase); nenhum arquivo de código mudou. Script: `sql/2026-12-18_cbth_contatos_estatutos.sql`. Backup antes: `bkp_2026_12_18_antes_cbth_contatos` (revision 22996 → 22997).
