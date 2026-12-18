@@ -40,8 +40,8 @@ reconstruir o raciocínio.
   - *Onde:* Dash CBTH › Forms; Supabase `wpf_form_responses` (form `cbth-cbpe-2027-confirmacao`).
   - *Aberto em:* 16/12/2026
 
-- [ ] **CBTH: cobrança individual de estatuto e 3 últimas atas (02/12 a 18/12)**
-  - *Contexto:* 21 federações membro, em 5 ondas (ver Changelog, entrada de 01/12). Ao receber, marcar "Estatuto atualizado" e as subtarefas de cobrança como Finalizado. Em 21/12, consolidar quem entregou e quem ficou pendente.
+- [ ] **CBTH: cobrança individual de estatuto e 3 últimas atas (2ª rodada: 05 a 20/01/2027)**
+  - *Contexto:* em 18/12, 7 de 21 federações contatadas (planilha "Federações Estaduais CBTH", aba Contatos feitos). Pendências: reunião sobre ata e assembleia com SC e AM (dá para fazer uma só, com a Dra. Priscila); analisar documentos do MA; BA funciona só como clube (decidir com o jurídico); RJ cobrar em 21/12; AL e RO em andamento. 14 sem contato remarcadas para janeiro. Ao receber, marcar "Estatuto atualizado" e as subtarefas como Finalizado. Reforço e ligação das contatadas (exceto RJ) seguem com as datas de dezembro: decidir se tira.
   - *Onde:* Dash CBTH › Projetos › Feds em Regularização › Fed <Estado> › Estatuto atualizado.
   - *Aberto em:* 01/12/2026
 

@@ -12,6 +12,18 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 18/12/2026 — CBTH: cobrança de estatutos atualizada pela planilha "Contatos feitos"
+
+Pedido e OK da Isabela. Só dados (Supabase); nenhum arquivo de código mudou. Script: `sql/2026-12-18_cbth_contatos_estatutos.sql`. Backup antes: `bkp_2026_12_18_antes_cbth_contatos` (revision 22996 → 22997).
+
+- **Contatadas (AL, AM, BA, MA, RJ, RO):** subtarefa "Cobrar estatuto e 3 últimas atas" → Finalizado (18/12); "Estatuto atualizado" → Em andamento, com a próxima ação no campo Próxima ação (ex.: MA analisar documentação; AM marcar reunião sobre ata/assembleia; BA decidir com o jurídico se precisa registrar a federação; RJ cobrar retorno).
+- **RJ:** "Reforçar cobrança" remarcado para 21/12 (não retornou em 14/12).
+- **SC:** "Estatuto atualizado" reaberto (Finalizado → Em andamento): enviou o estatuto, mas pediu reunião sobre ata e assembleia.
+- **14 sem contato registrado (AC, PA, RR, CE, PB, PE, RN, SE, DF, GO, MT, PR, MG, SP, RS):** as 3 cobranças remarcadas para janeiro, nas mesmas ondas: 05, 06, 07 e 08/01 (1º contato), 08 a 13/01 (reforço) e 15 a 20/01 (ligação).
+- **Conferido:** 1037 itens antes e depois, 59 alterados (exatamente os do plano), 0 removidos. Reforço e ligação das contatadas (exceto RJ) ficaram como estavam.
+
+---
+
 ## 16/12/2026 — CBTH: formulário de confirmação do CBPE 2027 e guia Forms na CBTH
 
 Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado existente, só uma linha nova.
