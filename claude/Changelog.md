@@ -27,6 +27,16 @@ Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado exis
 
 ---
 
+## 17/12/2026 — Painel: ações que acompanham a conversa do Gmail (regra geral)
+
+- **"Responder a <nome>":** quando o Gmail mostra que o contato respondeu e aguarda a nossa resposta (resposta com menos de 45 dias), o card do país ganha no topo essa ação, com o e-mail e a conversa certos, Karina em cópia e a confirmação de sempre. Não duplica quando já existe uma ação "Responder…" pendente (ex.: Eslováquia).
+- **Botão "Sugerir resposta":** pede à IA um rascunho a partir da conversa (no idioma do contato, curto, sem promessas, sem IFMP, sem jogo de azar, sem inventar fatos). O texto entra no campo, editável; nada é enviado sozinho. O e-mail vazio agora é bloqueado.
+- **Avisos:** a tentativa antiga avisa "o contato já respondeu em dd/mm"; e-mail de primeiro contato avisa se o Gmail já mostra envio da equipe; resposta avisa se a equipe já respondeu depois do contato.
+- **Worker (só adições, produção):** nova rota `POST /google/painel/sugerir` (só conversas de endereços vigiados, no máximo 20 por hora por pessoa, registro na auditoria `painel_sugerir`, modelo Sonnet, devolve só texto) e os fatos do Gmail passam a trazer e-mail, conversa e assunto da última resposta do contato.
+- Testes: worker 57 + 31 verificações; painel t18–t30 ok.
+
+---
+
 ## 17/12/2026 — Painel: Eslováquia segue a conversa (ação feita + resposta ao Ján Packa)
 
 - A ação "Escrever ao contato de poker indicado pelo Banco Casino" passou a constar como **feita em 09/12** (a Isabela já enviou o e-mail pelo Gmail; o Dash já estava com as tarefas finalizadas).

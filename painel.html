@@ -620,6 +620,7 @@ function checar(em){
  if(/ifmp/i.test(txt))out.push(['err','Não cite a IFMP.']);
  if(/(guarantee|we guarantee|exclusive|exclusivity|official federation|you will become)/i.test(txt))out.push(['err','Texto com promessa (garantia, exclusividade ou "federação oficial"). Remova (regra 2).']);
  const w=txt.trim().split(/\s+/).filter(Boolean).length;
+ if(w<5)out.push(['err','O e-mail está vazio. Escreva ou use "Sugerir resposta".']);
  if(w>230)out.push(['warn','Texto longo ('+w+' palavras). O guia pede enxuto.']);
  if(!(em.to||[]).length)out.push(['err','Informe o e-mail do destinatário.']);
  (em.to||[]).forEach(a=>{if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(a))out.push(['err','E-mail inválido: '+a]);});
@@ -628,6 +629,32 @@ function checar(em){
  return out;
 }
 // ---- gaveta
+// Ações que acompanham a conversa do Gmail (17/12): "Responder a <nome>" quando o contato respondeu e aguarda a
+// nossa resposta; avisos quando o Gmail já mostra envio da equipe.
+function fatoMaisNovo(pais){
+ const ks=Object.keys(FATOS||{}).filter(x=>x===pais||x.startsWith(pais+'||'));
+ let m=null;ks.forEach(k=>{const F=FATOS[k];if(F&&F.lastIn&&(!m||F.lastIn>m.lastIn))m=F;});return m;
+}
+function acaoResponder(pais,A){
+ const F=fatoMaisNovo(pais);
+ if(!F||!F.inEmail||!F.inThread||!F.lastIn||(F.lastOut&&F.lastOut>=F.lastIn))return null;
+ if(Date.now()-new Date(F.lastIn).getTime()>45*864e5)return null;
+ if((A.acoes||[]).some(x=>/^responder/.test(x.id)&&!(ST.done[pais+':'+x.id]||x.feitoEm)))return null;
+ const q=br(String(F.lastIn).slice(0,10)),quem=F.inDe||'o contato';
+ return {id:'resp-auto',rotulo:'Enviar a resposta',titulo:'Responder a '+quem+' (respondeu em '+q+')',tipo:'email',sugerir:true,
+  aviso:quem+' respondeu em '+q+' e aguarda a nossa resposta. Clique em "Sugerir resposta" para a IA escrever um rascunho a partir da conversa; revise e edite antes de enviar.',
+  email:{modo:'resposta',thread:F.inThread,to:[F.inEmail],assunto:'Re: '+String(F.inAssunto||'').replace(/^(re|res|aw|fwd?):\s*/ig,'').trim(),corpo:''},
+  efeitos:{crm:'Resposta enviada em {data} a {to}, na thread da conversa, Karina em cópia, respondendo ao e-mail de '+q+'.',estado:{etapa:'Em conversa',acao:'Aguardar a resposta de '+quem,dias:7,saude:'Verde'}}};
+}
+function avisoConversa(pais,a,respAuto){
+ if(a.tipo!=='email'||!a.email||a.id==='resp-auto')return '';
+ const F=FATOS[pais];if(!F)return '';
+ const d=x=>br(String(x).slice(0,10));
+ if(respAuto&&/^t\d$/.test(a.id))return 'O contato já respondeu em '+d(F.lastIn)+'. Considere responder a ele (ação acima) em vez desta tentativa.';
+ if(a.email.modo==='novo'&&F.lastOut)return 'O Gmail mostra envio da equipe para este contato em '+d(F.lastOut)+(F.outPor?' (por '+F.outPor+')':'')+'. Confira se não é este mesmo e-mail; se for, use "Já enviei por fora".';
+ if(a.email.modo==='resposta'&&!/^t\d$/.test(a.id)&&F.lastIn&&F.lastOut&&F.lastOut>F.lastIn)return 'O Gmail mostra que a equipe já respondeu em '+d(F.lastOut)+(F.outPor?' (por '+F.outPor+')':'')+'. Confira antes de enviar.';
+ return '';
+}
 function drawer(pais){
  PAIS=pais;funil();
  const r=estadoDe(PIPE.find(x=>x.pais===pais));const A=ACO[pais]||{acoes:[],contato:''};
@@ -639,13 +666,15 @@ function drawer(pais){
  if(ucAbas(pais).length)kvN('Último contato (Gmail)',ucView(pais));
  {const crm=el('div','fixed','Buscando no CRM…');kvN('CRM',crm);crmPreenche(pais,crm,b);}
  let achouAgora=false;
- A.acoes.forEach(a=>{
+ const respAuto=acaoResponder(pais,A);
+ (respAuto?[respAuto].concat(A.acoes):A.acoes).forEach(a=>{
   const feito=ST.done[pais+':'+a.id]||a.feitoEm;
   const agora=!feito&&!achouAgora;if(!feito&&a.tipo!=='nota')achouAgora=true;
   const c=el('div','act'+(agora?' now':'')+(feito?' fin':''));c.appendChild(el('h3','',(feito?'✔ ':'')+a.titulo));
   if(feito){c.appendChild(el('div','done','Feito em '+br(feito)+'.'));b.appendChild(c);return;}
   if(a.tipo==='nota'){c.appendChild(el('div','',a.texto));b.appendChild(c);return;}
   if(a.aviso)c.appendChild(el('div','chk warn',a.aviso));
+  {const av=avisoConversa(pais,a,respAuto);if(av)c.appendChild(el('div','chk warn',av));}
   let em=null,trava=null;
   if(a.tipo==='email'){
    em={modo:a.email.modo,thread:a.email.thread,to:(a.email.to||[]).slice(),cc:[CC],assunto:a.email.assunto,corpo:a.email.corpo,anexos:a.email.anexos||[]};
@@ -654,6 +683,12 @@ function drawer(pais){
    const ls=el('label','f','Assunto');const su=el('input','t');su.value=em.assunto;
    const lb=el('label','f','E-mail (pode editar)');const bo=el('textarea','t');bo.value=em.corpo;
    c.append(lt,to,lc,cc,ls,su,lb,bo);
+   if(a.sugerir&&window.dashWorker){const sg=el('button','btn g','Sugerir resposta');sg.style.margin='6px 0';const sm=el('div','fx','');
+    sg.addEventListener('click',async()=>{sg.disabled=true;sg.textContent='Escrevendo o rascunho…';sm.textContent='';
+     try{const j=await window.dashWorker('/google/painel/sugerir','POST',{thread:em.thread,pais});bo.value=j.corpo||'';if(j.assunto&&!su.value)su.value=j.assunto;bo.dispatchEvent(new Event('input'));sm.textContent='Rascunho feito pela IA a partir da conversa. Leia e edite antes de enviar.';}
+     catch(e){sm.textContent='Não consegui sugerir agora: '+((e&&e.message)||e);}
+     sg.disabled=false;sg.textContent='Sugerir outra versão';});
+    c.append(sg,sm);}
    (em.anexos||[]).forEach(x=>c.appendChild(el('div','fixed','📎 Anexo (do Drive, em PDF): '+x.nome)));
    if(a.email.fontes){const f=el('div','fx','Fontes dos fatos: ');a.email.fontes.forEach((u,i)=>{const l=el('a','',(i?' · ':'')+'fonte '+(i+1));l.href=u;l.target='_blank';l.rel='noopener noreferrer';f.appendChild(l);});c.appendChild(f);}
    const ck=el('div');c.appendChild(ck);
