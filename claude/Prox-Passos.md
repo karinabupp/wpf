@@ -15,6 +15,14 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Painel: conferir "Enviar teste para mim" (erro "sem login")**
+  - *Contexto:* em 18/12 o teste mostrou "sem login" (o painel não achou a sessão do Dash). Nada foi enviado. Pedido: F5 e testar pela aba Painel principal e pela aba do CRM. Se falhar só dentro do CRM, o painel dentro da janela deve receber a sessão do Dash.
+  - *Onde:* `painel.html` / shim (`tok()`)
+  - *Aberto em:* 18/12/2026
+- [ ] **Painel: conferir na prática "feito pelo Dash" e prazo de nova tentativa**
+  - *Contexto:* Albânia (2ª tentativa enviada 18/12) deve aparecer como feita e a 3ª só liberar em 25/12. "Último contato" atualiza no próximo "Ler Gmail agora".
+  - *Onde:* card da Albânia no Painel
+  - *Aberto em:* 18/12/2026
 - [ ] **CBTH: respostas do formulário do CBPE 2027 (até 15/01/2027)**
   - *Contexto:* link `cbpe-2027.html` (enviado no grupo das federações pela Isabela). Respostas na guia Forms da CBTH. Pagamento total ou 1ª parcela até 31/01/2027. Depois do prazo, cobrar quem não respondeu e passar a lista para a agência escolhida (a Copastur pede a lista até 25/02).
   - *Onde:* Dash CBTH › Forms; Supabase `wpf_form_responses` (form `cbth-cbpe-2027-confirmacao`).

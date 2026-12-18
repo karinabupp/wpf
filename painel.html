@@ -235,6 +235,8 @@ const PIPE=D.pipeline, ACO=D.acoes, PROJ='ufwmktomjfcvloswgnyt', CC='karina@worl
 const ETAPAS=[['Sem contato','Pesquisa','#9ad6e4'],['1ª tentativa','1ª tentativa','#68c4d8'],['2ª tentativa','2ª tentativa','#8a6cb5'],['3ª tentativa','3ª tentativa','#6a4094'],['Próxima opção','Próxima opção','#5b3a86'],['Em conversa','Em conversa','#52307c'],['Reunião','Reunião','#432368'],['Aguardando documentos','Aguardando documentos','#3b2a63'],['Abertura','Análise e abertura','#2f7f5c'],['Site','Site','#3a9d6b'],['Boas-vindas','Boas-vindas','#3a9d6b']];
 const SEV={Vermelho:0,Amarelo:1,Verde:2};
 const KEY='wpf-painel-acao-v1';
+let DASHDONE={};
+const feitoDe=(pais,a)=>ST.done[pais+':'+a.id]||a.feitoEm||DASHDONE[pais+':'+a.id]||'';
 let ST={done:{},estado:{}};try{ST=Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
 const pad=n=>String(n).padStart(2,'0');
@@ -283,7 +285,7 @@ function funil(){
   c.append(h,b);root.appendChild(c);});
  // lista "fazer agora"
  const L=$('hoje');L.replaceChildren();
- all.filter(r=>ACO[r.pais]&&ACO[r.pais].acoes.some(a=>a.tipo!=='nota'&&!(ST.done[r.pais+':'+a.id]||a.feitoEm))).sort((a,b)=>(a.proxima_data||'9')+a.pais<(b.proxima_data||'9')+b.pais?-1:1).forEach(r=>{
+ all.filter(r=>ACO[r.pais]&&ACO[r.pais].acoes.some(a=>a.tipo!=='nota'&&!feitoDe(r.pais,a))).sort((a,b)=>(a.proxima_data||'9')+a.pais<(b.proxima_data||'9')+b.pais?-1:1).forEach(r=>{
   const li=el('div','li');li.appendChild(el('i','d '+r.saude));li.appendChild(el('b','',r.pais));li.appendChild(el('span','dt'+(r.proxima_data&&r.proxima_data<hoje()?' late':''),r.proxima_data?br(r.proxima_data):'sem data'));li.appendChild(el('span','',r.proxima_acao));li.addEventListener('click',()=>drawer(r.pais));L.appendChild(li);});
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['funil','hoje','memb','plano'].forEach(k=>$(k).style.display=b.dataset.t===k?(k==='funil'?'grid':'block'):'none');}));
@@ -605,9 +607,12 @@ async function auto(){
      if(['r3','r4','r7'].some(k=>t(k).status==='cancelado'))LIVE[r.pais]={etapa:'Em conversa',proxima_acao:'Responder ao candidato',proxima_data:''};
      else if(fin('r7'))LIVE[r.pais]={etapa:'Sem contato',proxima_acao:'Enviar o 1º e-mail ao novo candidato',proxima_data:plus(3)};
      else if(r.fixo){}
-     else if(fin('r4'))LIVE[r.pais]={etapa:'Próxima opção',proxima_acao:'Contatar a próxima opção',proxima_data:t('r7').end||''};
-     else if(fin('r3'))LIVE[r.pais]={etapa:'3ª tentativa',proxima_acao:'3ª tentativa',proxima_data:t('r4').end||''};
-     else if(fin('r2'))LIVE[r.pais]={etapa:'2ª tentativa',proxima_acao:'2ª tentativa',proxima_data:t('r3').end||''};});}}
+     else if(fin('r4'))LIVE[r.pais]={etapa:'Próxima opção',proxima_acao:'Contatar a próxima opção',proxima_data:t('r7').end||'',o_que_aconteceu:'3ª tentativa enviada'};
+     else if(fin('r3'))LIVE[r.pais]={etapa:'3ª tentativa',proxima_acao:'3ª tentativa',proxima_data:t('r4').end||'',o_que_aconteceu:'2ª tentativa enviada'};
+     else if(fin('r2'))LIVE[r.pais]={etapa:'2ª tentativa',proxima_acao:'2ª tentativa',proxima_data:t('r3').end||'',o_que_aconteceu:'1ª tentativa enviada'};
+     // o que o Dash já mostra como finalizado vale em qualquer navegador (não depende do que ficou salvo aqui)
+     if(fin('r3'))DASHDONE[r.pais+':t2']=t('r3').end||hoje();
+     if(fin('r4'))DASHDONE[r.pais+':t3']=t('r4').end||hoje();});}}
  }catch(e){}
  try{const q="select coalesce(jsonb_agg(jsonb_build_object('status',s,'n',n)),'[]'::jsonb) r from (select e.value->>'status' s,count(*)::int n from wpf_dashboard_data d, jsonb_each(d.data->'statusPorQuadro'->'federacoes') e where d.section='members2' group by 1) z";
   const rows=parseRows(await mcp.callTool('Supabase','execute_sql',{project_id:PROJ,query:q}));if(rows&&rows.length)CRM=rows;}catch(e){}
@@ -639,7 +644,7 @@ function acaoResponder(pais,A){
  const F=fatoMaisNovo(pais);
  if(!F||!F.inEmail||!F.inThread||!F.lastIn||(F.lastOut&&F.lastOut>=F.lastIn))return null;
  if(Date.now()-new Date(F.lastIn).getTime()>45*864e5)return null;
- if((A.acoes||[]).some(x=>/^responder/.test(x.id)&&!(ST.done[pais+':'+x.id]||x.feitoEm)))return null;
+ if((A.acoes||[]).some(x=>/^responder/.test(x.id)&&!feitoDe(pais,x)))return null;
  const q=br(String(F.lastIn).slice(0,10)),quem=F.inDe||'o contato';
  return {id:'resp-auto',rotulo:'Enviar a resposta',titulo:'Responder a '+quem+' (respondeu em '+q+')',tipo:'email',sugerir:true,
   aviso:quem+' respondeu em '+q+' e aguarda a nossa resposta. Clique em "Sugerir resposta" para a IA escrever um rascunho a partir da conversa; revise e edite antes de enviar.',
@@ -668,7 +673,7 @@ function drawer(pais){
  let achouAgora=false;
  const respAuto=acaoResponder(pais,A);
  (respAuto?[respAuto].concat(A.acoes):A.acoes).forEach(a=>{
-  const feito=ST.done[pais+':'+a.id]||a.feitoEm;
+  const feito=feitoDe(pais,a);
   const agora=!feito&&!achouAgora;if(!feito&&a.tipo!=='nota')achouAgora=true;
   const c=el('div','act'+(agora?' now':'')+(feito?' fin':''));c.appendChild(el('h3','',(feito?'✔ ':'')+a.titulo));
   if(feito){c.appendChild(el('div','done','Feito em '+br(feito)+'.'));b.appendChild(c);return;}
@@ -694,7 +699,10 @@ function drawer(pais){
    const ck=el('div');c.appendChild(ck);
    if(a.trava){const w=el('label','chk warn');const cb=el('input');cb.type='checkbox';w.append(cb,document.createTextNode(' '+a.trava));c.appendChild(w);trava=cb;}
    var ok=el('button','btn',a.rotulo);
-   const upd=()=>{em.to=to.value.split(/[;,\s]+/).filter(Boolean);em.assunto=su.value;em.corpo=bo.value;const ch=checar(em);ck.replaceChildren();ch.forEach(([t,m])=>ck.appendChild(el('div','chk '+t,m)));ok.disabled=ch.some(x=>x[0]==='err')||(trava&&!trava.checked)||(!teste()&&!mcp);};
+   // Nova tentativa só depois que o prazo chega (evita confusão com a tentativa anterior)
+   const bloq=/^t\d$/.test(a.id)&&r.proxima_data&&r.proxima_data>hoje();
+   if(bloq)c.insertBefore(el('div','chk warn','Ainda dentro do prazo: o envio desta tentativa é liberado em '+br(r.proxima_data)+', para não gerar confusão com a tentativa anterior.'),c.firstChild.nextSibling);
+   const upd=()=>{em.to=to.value.split(/[;,\s]+/).filter(Boolean);em.assunto=su.value;em.corpo=bo.value;const ch=checar(em);ck.replaceChildren();ch.forEach(([t,m])=>ck.appendChild(el('div','chk '+t,m)));ok.disabled=bloq||ch.some(x=>x[0]==='err')||(trava&&!trava.checked)||(!teste()&&!mcp);};
    [to,su,bo].forEach(x=>x.addEventListener('input',upd));if(trava)trava.addEventListener('change',upd);upd();
    ok.addEventListener('click',()=>confirmar(pais,r,a,em));c.appendChild(ok);
    if(window.WPF_DASH){const nf=el('button','btn g','Já enviei por fora: só registrar no Dash e no CRM');nf.style.marginLeft='8px';nf.addEventListener('click',()=>confirmar(pais,r,Object.assign({},a,{rotulo:'Registrar como enviado'}),null));c.appendChild(nf);}

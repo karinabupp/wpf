@@ -27,6 +27,15 @@ Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado exis
 
 ---
 
+## 18/12/2026 — Painel: ação já feita no Dash não é oferecida de novo + prazo para nova tentativa
+
+Pedido da Isabela (caso Albânia: 2ª tentativa enviada pelo Dash, mas o card continuava oferecendo o envio) e regra dela: "só pode liberar o envio de novo e-mail depois que passar o prazo". Sem alteração de dados; só `painel.html`.
+
+- **Feito vale em qualquer navegador:** a ação de tentativa (2ª e 3ª) passa a aparecer como feita quando a tarefa correspondente está finalizada no Dash (r3 → 2ª tentativa, r4 → 3ª), não só quando ficou salvo no navegador de quem enviou.
+- **"✔ Feito" atualizado:** reflete a última tentativa realmente enviada ("2ª tentativa enviada", "3ª tentativa enviada"), em vez do texto antigo.
+- **Prazo:** o botão de enviar uma nova tentativa fica bloqueado até a data da etapa (ex.: 2ª tentativa só em 01/01), com aviso "Ainda dentro do prazo" e a data de liberação.
+- **Onde:** `painel.html` (`auto()`, `feitoDe`, bloqueio no formulário de e-mail). Testes: t18–t30 sem falhas + 3 novos (Albânia, antes do prazo, prazo chegou).
+
 ## 17/12/2026 — Painel: ações que acompanham a conversa do Gmail (regra geral)
 
 - **"Responder a <nome>":** quando o Gmail mostra que o contato respondeu e aguarda a nossa resposta (resposta com menos de 45 dias), o card do país ganha no topo essa ação, com o e-mail e a conversa certos, Karina em cópia e a confirmação de sempre. Não duplica quando já existe uma ação "Responder…" pendente (ex.: Eslováquia).
