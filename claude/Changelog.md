@@ -12,6 +12,17 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 21/12/2026 — 2027: coluna Relevância e "Na nossa mão" só com Sim/Não
+
+Pedido e OK da Karina. Só código (`index.html`, bloco 2027); nenhum dado do banco mudou e a Projetos não mudou.
+
+- **Coluna nova "Relevância"** (depois de "Na nossa mão"), calculada e não editável: média simples de Prioridade (Alta 3 · Média 2 · Baixa 1), Dificuldade **invertida** (Baixa 3 · Média 2 · Alta 1) e Na nossa mão (Sim 3 · Não 1). Alta a partir de 2,5; Média de 1,5 a 2,4; Baixa abaixo de 1,5. Sem os três campos preenchidos mostra "—". Não é gravada no banco.
+- Clicar no título ordena; o 1º clique põe o mais relevante em cima.
+- **"Na nossa mão":** saiu a opção Parcial (conferido antes: nenhuma linha usava).
+- **Onde:** `relevancia()`, `COLUNAS` (`relev`), `CELULAS.relev`, `chaveOrdem`, `NOSSA_MAO`, `RANK_MAO`, `ocultas`; CSS `.p27-relev`.
+- **Por quê:** ver de uma vez o que vale fazer primeiro em 2027.
+- **Testes** (cópia local, com as notas reais): 16 linhas preenchidas com a conta certa, vazia com "—", recálculo ao editar, ordenação; sem erros.
+
 ## 18/12/2026 — CBTH: removido "Ligar para cobrar" e ajustados os prazos da cobrança de estatutos
 
 Pedido e OK da Isabela. Só dados (Supabase). Script: `sql/2026-12-18_cbth_remove_ligar.sql`. Backup: `bkp_2026_12_18_antes_cbth_sem_ligar` (revision 22997 → 22998).

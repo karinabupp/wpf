@@ -4827,9 +4827,14 @@
   #p27-tabela .tasksp-stent.is-emdia { color: #3b8a3e; }
   #p27-tabela .tasksp-stent.is-atrasado { color: #c94141; }
   #p27-tabela .p27-txt::placeholder { color: transparent; }
-  /* 01/12 (Karina): 100% na nossa mão? (Sim verde · Parcial amarelo · Não vermelho) e Custo à direita. */
+  /* 01/12 (Karina): 100% na nossa mão? (Sim verde · Não vermelho; 21/12: Parcial saiu) e Custo à direita. */
+  /* 21/12 (Karina): Relevância (calculada). */
+  #p27-tabela th[data-col=relev], #p27-tabela td[data-col=relev] { text-align: center; }
+  #p27-tabela .p27-relev { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12.5px; white-space: nowrap; cursor: default; }
+  #p27-tabela .p27-relev.is-alta { background: #e3f4e8; color: #1d6b3a; }
+  #p27-tabela .p27-relev.is-media { background: #fdf1d6; color: #7a4b05; }
+  #p27-tabela .p27-relev.is-baixa { background: #f1f1ef; color: #5f5e5a; }
   #p27-tabela .p27-mao.is-sim { background: #e3f4e8; color: #1d6b3a; }
-  #p27-tabela .p27-mao.is-parcial { background: #fdf1d6; color: #7a4b05; }
   #p27-tabela .p27-mao.is-nao { background: #fcebeb; color: #791f1f; }
   #p27-tabela input.p27-custo { width: 100%; box-sizing: border-box; border: 1px solid transparent; border-radius: 4px; background: transparent; font: inherit; text-align: right; outline: none; }
   #p27-tabela tr:hover .p27-txt::placeholder, #p27-tabela .p27-txt:focus::placeholder { color: #c4c2b9; }
@@ -14298,8 +14303,8 @@ applyRolePermissions();
     { id: "cancelado",   nome: "Cancelado" }
   ];
   const PRIORIDADES = [{ id: "alta", nome: "Alta" }, { id: "media", nome: "Média" }, { id: "baixa", nome: "Baixa" }];
-  // 01/12 (Karina): "100% na nossa mão?" (Sim/Parcial/Não), "Tempo que demora" (texto livre) e "Custo" (R$).
-  const NOSSA_MAO = [{ id: "sim", nome: "Sim" }, { id: "parcial", nome: "Parcial" }, { id: "nao", nome: "Não" }];
+  // 01/12 (Karina): "100% na nossa mão?" (Sim/Não; Parcial saiu em 21/12), "Tempo que demora" (texto livre) e "Custo" (R$).
+  const NOSSA_MAO = [{ id: "sim", nome: "Sim" }, { id: "nao", nome: "Não" }];
   // Custo: aceita "5.000", "5000,50", "R$ 1.234,56"; guarda número (ou "" se vazio).
   function lerCusto(v) {
     let t = String(v == null ? "" : v).replace(/R\$|\s/gi, "");
@@ -14315,7 +14320,16 @@ applyRolePermissions();
   let ordemVista = { col: "", dir: 0 };
   try { const o = JSON.parse(localStorage.getItem(ORDEM_VISTA_KEY) || "null"); if (o && o.col && (o.dir === 1 || o.dir === -1)) ordemVista = o; } catch (e) {}
   const RANK3 = { alta: 0, media: 1, baixa: 2 };
-  const RANK_MAO = { sim: 0, parcial: 1, nao: 2 };
+  const RANK_MAO = { sim: 0, nao: 1 };
+  // 21/12 (Karina): Relevância = média de Prioridade, Dificuldade (invertida: fácil vale mais)
+  // e Na nossa mão, em notas de 1 a 3. Só aparece com os três preenchidos; não é gravada.
+  const NOTA_PRIO = { alta: 3, media: 2, baixa: 1 }, NOTA_DIFIC = { alta: 1, media: 2, baixa: 3 }, NOTA_MAO = { sim: 3, nao: 1 };
+  function relevancia(e) {
+    const a = NOTA_PRIO[e.prioridade], b = NOTA_DIFIC[e.dificuldade], c = NOTA_MAO[e.nossaMao];
+    if (!a || !b || !c) return null;
+    const media = (a + b + c) / 3;
+    return { media, nivel: media >= 2.5 ? "alta" : media >= 1.5 ? "media" : "baixa", partes: [a, b, c] };
+  }
   function diasDoTempo(v) { const t = lerTempo(v); if (t.u === "indef") return 1e9; if (!t.u) return null; return (parseInt(t.n, 10) || 0) * (t.u === "dias" ? 1 : 30); }
   function chaveOrdem(e, col) {
     const txt = v => { const t = String(v == null ? "" : v).trim(); return t ? t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() : null; };
@@ -14326,6 +14340,7 @@ applyRolePermissions();
       case "prio": return e.prioridade in RANK3 ? RANK3[e.prioridade] : null;
       case "dific": return e.dificuldade in RANK3 ? RANK3[e.dificuldade] : null;
       case "mao": return e.nossaMao in RANK_MAO ? RANK_MAO[e.nossaMao] : null;
+      case "relev": { const r = relevancia(e); return r ? -r.media : null; } // 1º clique: mais relevante em cima
       case "tempo": return diasDoTempo(e.tempo);
       case "custo": { const c = e.custo; return c === "" || c == null || isNaN(Number(c)) ? null : Number(c); }
       case "frente": { const i = FRENTES_PJ.findIndex(f => (e.frs || []).includes(f.id)); return i < 0 ? null : i; }
@@ -14675,6 +14690,7 @@ applyRolePermissions();
     { id: "prio",        titulo: "Prioridade",            largura: 100 },
     { id: "dific",       titulo: "Dificuldade",           largura: 100 },
     { id: "mao",         titulo: "Na nossa mão",          largura: 130 }, // 01/12 (16:50: era "100% na nossa mão?")
+    { id: "relev",       titulo: "Relevância",            largura: 120 }, // 21/12: calculada
     { id: "tempo",       titulo: "Tempo",                 largura: 130 }, // 01/12 (16:50: era "Tempo que demora")
     { id: "custo",       titulo: "Custo",                 largura: 120 }, // 01/12
     { id: "proximaAcao", titulo: "Próxima ação",          largura: 200 },
@@ -14704,7 +14720,7 @@ applyRolePermissions();
   // 01/12 (Karina): Responsável, Prioridade, Dificuldade e as 3 novas (nossa mão, tempo, custo) passam a aparecer.
   const OCULTAS_KEY = "wpf_p27_ocultas_v4";
   const MOSTRAR_0112 = ["resp", "prio", "dific", "mao", "tempo", "custo"];
-  let ocultas = new Set(COLUNAS.map(c => c.id).filter(id => !["nome", "criterio", "frente"].concat(MOSTRAR_0112).includes(id)));
+  let ocultas = new Set(COLUNAS.map(c => c.id).filter(id => !["nome", "criterio", "frente", "relev"].concat(MOSTRAR_0112).includes(id)));
   try {
     let o = JSON.parse(localStorage.getItem(OCULTAS_KEY) || "null");
     if (!Array.isArray(o)) { // vinha da v3: mantém o que estava oculto, menos as 6 de 01/12
@@ -14825,6 +14841,13 @@ applyRolePermissions();
     dific: e => `<select class="tasksp-prio-select is-${e.dificuldade || "vazio"}" data-campo="dificuldade" title="Esforço">${opcoes(PRIORIDADES, e.dificuldade)}</select>`,
     // 01/12 (Karina): 100% na nossa mão? · Tempo que demora (texto) · Custo (R$).
     mao: e => `<select class="tasksp-prio-select p27-mao is-${e.nossaMao || "vazio"}" data-campo="nossaMao" title="Depende só da gente?">${opcoes(NOSSA_MAO, e.nossaMao)}</select>`,
+    // 21/12 (Karina): Relevância, calculada (não editável).
+    relev: e => {
+      const r = relevancia(e);
+      if (!r) return `<span class="p27-prog-vazio" title="Aparece quando Prioridade, Dificuldade e Na nossa mão estiverem preenchidas">—</span>`;
+      const nome = PRIORIDADES.find(x => x.id === r.nivel).nome;
+      return `<span class="p27-relev is-${r.nivel}" title="Média de Prioridade (${r.partes[0]}), Dificuldade (${r.partes[1]}; mais fácil vale mais) e Na nossa mão (${r.partes[2]})">${r.media.toFixed(1).replace(".", ",")} · ${nome}</span>`;
+    },
     // 01/12 (16:50, Karina): Tempo = número + dias/meses, ou Indefinido.
     tempo: e => {
       const t = lerTempo(e.tempo);
