@@ -61,6 +61,10 @@ Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado exis
 
 ---
 
+## 21/12/2026 — Painel: pedido de reunião ao Valerii com data (Quirguistão)
+
+Pedido da Isabela (texto dela, revisado): o e-mail agora diz que a equipe jurídica analisou os documentos e propõe uma videochamada de 30 min com a Karina Bupp em quarta, 13/01/2027, às 20h de Bishkek (UTC+6) = 11h em Brasília, com opção de outros horários. Responde ao Valerii, que escreveu de novo em 21/12 perguntando quando teria retorno. Karina em cópia; sem promessa de decisão ou credenciamento. Só `acoes.py` → `painel.html`; testes sem falhas.
+
 ## 18/12/2026 — Quirguistão: background check, resumo no CRM e pedido de reunião
 
 Pedido e OK da Isabela. Análise dos 5 documentos de 04/12 e buscas públicas sobre o Valerii Orgish feitas em 18/12 (nada copiado de dados pessoais como PIN, endereços ou datas de nascimento).
