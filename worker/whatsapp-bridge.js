@@ -2361,6 +2361,134 @@ async function painelInsightsRodada(env, c, vigiar, lidos, paises) {
   if (feitos) await painelGuardar(env, "insights", ins);
   return feitos;
 }
+// Resposta automática (23/12): quando um contato (país vigiado, sem grupo) responde por e-mail depois
+// do nosso último envio, o servidor (1) lê a conversa e resume em português, (2) cancela no Dash as
+// tentativas que ainda não saíram (2ª e 3ª), (3) bloqueia "Contatar a próxima opção" e (4) registra o
+// resumo no CRM. Nunca envia e-mail. Só vale para respostas depois de PAINEL_RESP_DESDE; guarda o
+// que já tratou em wpf_painel_gmail/respostas. Backup antes de cada gravação; conflito => tenta na hora seguinte.
+const PAINEL_RESP_DESDE = "2026-12-23T13:00:00.000Z";
+const PAINEL_RESP_MAX = 3;
+function painelRespostasNovas(paises, estado) {
+  const feitos = (estado && estado.feitos) || {};
+  const desde = (estado && estado.desde) || PAINEL_RESP_DESDE;
+  return Object.entries(paises || {}).filter(([k, f]) => {
+    if (!f || k.includes("||") || !f.lastIn || !f.inEmail || painelAuto(f.inEmail) || painelInterno(f.inEmail)) return false;
+    return f.lastIn > (f.lastOut || "") && f.lastIn > desde && feitos[k] !== f.lastIn;
+  }).map(([k, f]) => ({ pais: k, f })).sort((a, b) => (a.f.lastIn < b.f.lastIn ? -1 : 1)).slice(0, PAINEL_RESP_MAX);
+}
+function painelAchaPais(dados, pais) {
+  const re = new RegExp("@\\s*" + String(pais).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*$");
+  let achado = null;
+  const visita = (lista) => (lista || []).forEach(n => {
+    if (achado || !n || typeof n !== "object") return;
+    if (/^pj-cl-f14-p\d+$/.test(String(n.id || "")) && re.test(String(n.nome || "").trim())) { achado = n; return; }
+    visita(n.subtasks);
+  });
+  visita(Array.isArray(dados) ? dados : []);
+  return achado;
+}
+const painelHid = () => "h-auto" + Math.random().toString(36).slice(2, 10);
+const dmBr = iso => { const d = new Date(new Date(iso).getTime() - 3 * 3600000); return String(d.getUTCDate()).padStart(2, "0") + "/" + String(d.getUTCMonth() + 1).padStart(2, "0"); };
+// Puro: aplica no JSON de `projetos`. Devolve {mudou, canceladas[], bloqueadas[]}.
+function aplicarRespostaProjetos(dados, pais, lastIn, quem, agoraIso) {
+  const no = painelAchaPais(dados, pais);
+  const out = { mudou: false, canceladas: [], bloqueadas: [], achou: !!no };
+  if (!no) return out;
+  const ativo = t => t && (t.status === "naoiniciado" || t.status === "andamento");
+  const quando = agoraIso || new Date().toISOString();
+  const filhas = [];
+  const visita = n => (n.subtasks || []).forEach(t => { filhas.push(t); visita(t); });
+  visita(no);
+  filhas.forEach(t => {
+    const id = String(t.id || "");
+    if (!ativo(t)) return;
+    const tent = id === no.id + "-s1-r3" || id === no.id + "-s1-r4";
+    const prox = id === no.id + "-s1-r7";
+    if (!tent && !prox) return;
+    if (tent && !/tentativa/i.test(String(t.nome || ""))) return;
+    if (prox && !/pr[óo]xima op/i.test(String(t.nome || ""))) return;
+    const antes = t.status === "andamento" ? "Em andamento" : "Não iniciado";
+    t.status = tent ? "cancelado" : "bloqueado";
+    if (!Array.isArray(t.historico)) t.historico = [];
+    t.historico.push({ id: painelHid(), tipo: "edicao", autor: "Painel (automático)", quando,
+      texto: tent ? `Status: ${antes} → Cancelado (${quem} respondeu em ${dmBr(lastIn)}; a conversa segue, sem novas tentativas)`
+                  : `Status: ${antes} → Bloqueado (${quem} respondeu em ${dmBr(lastIn)}; liberar só se a conversa não avançar)` });
+    (tent ? out.canceladas : out.bloqueadas).push(id);
+    out.mudou = true;
+  });
+  return out;
+}
+// Puro: acrescenta a interação no CRM (members2). Sem duplicar (id pela data/hora da resposta).
+function aplicarRespostaCrm(dados, pais, lastIn, texto, agoraIso) {
+  const reg = dados && dados.statusPorQuadro && dados.statusPorQuadro.federacoes && dados.statusPorQuadro.federacoes[pais];
+  if (!reg) return { mudou: false, achou: false };
+  if (!Array.isArray(reg.interacoes)) reg.interacoes = [];
+  const id = "int_auto_" + String(lastIn).replace(/\D/g, "").slice(0, 14);
+  if (reg.interacoes.some(i => i && i.id === id)) return { mudou: false, achou: true };
+  const sp = new Date(new Date(lastIn).getTime() - 3 * 3600000).toISOString().slice(0, 10);
+  reg.interacoes.push({ id, data: sp, autor: "Painel (automático)", texto, criadoEm: agoraIso || new Date().toISOString() });
+  return { mudou: true, achou: true };
+}
+async function painelResumirResposta(env, pais, texto) {
+  if (!env.ANTHROPIC_API_KEY) return null;
+  const system = "Você resume para a equipe da World Poker Federation a ÚLTIMA resposta recebida de um contato de um país. Escreva em português do Brasil, 2 a 4 frases curtas e simples: quem respondeu (nome e organização, se aparecer), o que disse, o que pergunta ou pede e qual o próximo passo sugerido por ele. Não invente nada; não inclua e-mails, links nem telefones. Se a mensagem for só resposta automática (ausência, férias, entrega falhou, confirmação de leitura, convite de calendário) ou não tiver conteúdo de pessoa, responda apenas a palavra AUTOMATICA.";
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    body: JSON.stringify({ model: HAIKU, max_tokens: 400, system, messages: [{ role: "user", content: `País/contato: ${pais}\nHoje: ${hojeSP()}\n\nÚltimos e-mails (do mais antigo ao mais novo; a resposta a resumir é a última do CONTATO):\n\n${texto}` }] })
+  });
+  const corpo = await res.json().catch(() => null);
+  if (!res.ok || !corpo) throw new Error("Claude " + res.status);
+  const t = (corpo.content || []).filter(b => b.type === "text").map(b => b.text).join("").trim();
+  if (!t) return null;
+  if (/^AUTOMATICA\b/i.test(t)) return "AUTOMATICA";
+  return t.replace(/https?:\/\/\S+/g, "").replace(/\S+@\S+/g, "").slice(0, 900).trim() || null;
+}
+// Lê, faz backup e grava uma seção do Dash com trava por updated_at (3 tentativas).
+async function painelGravaDash(env, secao, tag, aplicar) {
+  for (let i = 0; i < 3; i++) {
+    const r = await sb(env, `${TAB_DASH}?select=data,revision,updated_at&section=eq.${encodeURIComponent(secao)}`);
+    const linha = r.ok && r.dados && r.dados[0];
+    if (!linha) return { erro: "não li " + secao };
+    const novo = JSON.parse(JSON.stringify(linha.data));
+    const res = aplicar(novo);
+    if (!res || !res.mudou) return { ok: true, res };
+    const bk = `bkp_${secao}_${hojeSP()}_${tag}_${Date.now().toString(36)}`.slice(0, 120);
+    const b = await sb(env, `${TAB_DASH}?on_conflict=section`, { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: [{ section: bk, data: linha.data, revision: linha.revision, updated_at: new Date().toISOString() }] });
+    if (!b.ok) return { erro: "backup falhou em " + secao };
+    if (await gravarSecao(env, secao, novo, linha.updated_at)) return { ok: true, res };
+  }
+  return { erro: "conflito em " + secao + " (tento de novo na próxima hora)" };
+}
+async function painelRespostasRodada(env, c, vigiar, lidos, paises) {
+  const ant = await painelLer(env, "respostas");
+  const estado = { desde: PAINEL_RESP_DESDE, feitos: {}, ...(ant && ant.dados && typeof ant.dados === "object" ? ant.dados : {}) };
+  if (!estado.feitos || typeof estado.feitos !== "object") estado.feitos = {};
+  let tratadas = 0;
+  for (const { pais, f } of painelRespostasNovas(paises, estado)) {
+    try {
+      const r = await gApi(env, c, `${G_GMAIL}/threads/${encodeURIComponent(f.inThread)}?format=full`);
+      if (!r.ok || !r.dados) continue;
+      const resumo = await painelResumirResposta(env, pais, painelThreadParaIA(r.dados));
+      if (!resumo) continue;
+      if (resumo === "AUTOMATICA") { estado.feitos[pais] = f.lastIn; continue; }
+      const quem = f.inDe || "O contato";
+      const slug = pais.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 30);
+      const agora = new Date().toISOString();
+      const pj = await painelGravaDash(env, "projetos", "resposta_auto_" + slug, d => aplicarRespostaProjetos(d, pais, f.lastIn, quem, agora));
+      if (pj.erro) { console.log("painel resposta:", pais, pj.erro); continue; }
+      const hora = new Date(new Date(f.lastIn).getTime() - 3 * 3600000).toISOString().slice(11, 16);
+      const txt = `Resposta de ${quem} em ${dmBr(f.lastIn)} às ${hora} (Brasília), vista no Gmail. ${resumo}` + (pj.res && pj.res.mudou ? ` Dash: tentativas pendentes canceladas e "próxima opção" bloqueada até a conversa se definir.` : "");
+      const cr = await painelGravaDash(env, "members2", "resposta_auto_" + slug, d => aplicarRespostaCrm(d, pais, f.lastIn, txt, agora));
+      if (cr.erro) { console.log("painel resposta CRM:", pais, cr.erro); continue; }
+      await sb(env, TAB_AUDIT, { method: "POST", prefer: "return=minimal", body: [{ pessoa: "Painel (automático)", secao: "projetos", acao: "resposta_auto", linha_id: pais, depois: { pais, lastIn: f.lastIn, canceladas: (pj.res && pj.res.canceladas) || [], bloqueadas: (pj.res && pj.res.bloqueadas) || [], crm: !!(cr.res && cr.res.mudou) } }] });
+      estado.feitos[pais] = f.lastIn;
+      tratadas++;
+    } catch (e) { console.log("painel resposta:", pais, e && e.message); }
+  }
+  await painelGuardar(env, "respostas", estado);
+  return tratadas;
+}
 // Leitura automática do Gmail do painel: só entre 9h e 19h (SP) e no máximo uma por ~hora (50 min).
 function painelLeituraDevida(ant, agoraMs) {
   const sp = new Date(agoraMs - 3 * 3600000);
@@ -2422,7 +2550,9 @@ async function painelGmailRodada(env, forcar) {
   await painelGuardar(env, "novidades", { dia, lidoEm: new Date().toISOString(), conversas: lidos.length, paises, remetentes });
   let insights = 0;
   try { insights = await painelInsightsRodada(env, c, vigiar, lidos, paises); } catch (e) { console.log("painel insights:", e && e.message); }
-  return { ok: true, paises: Object.keys(paises).length, insights };
+  let respostas = 0;
+  try { respostas = await painelRespostasRodada(env, c, vigiar, lidos, paises); } catch (e) { console.log("painel respostas:", e && e.message); }
+  return { ok: true, paises: Object.keys(paises).length, insights, respostas };
 }
 // Sugerir resposta (17/12): rascunho de e-mail para um contato que respondeu, escrito pela IA a partir da
 // conversa (Gmail da Isabela). Só devolve texto: nada é enviado nem gravado; o envio continua pelo fluxo
@@ -5347,5 +5477,5 @@ export default {
 };
 
 // Exportado só pros testes.
-export const _teste = { painelLeituraDevida, validarVigiar, remetentesDe, fatosDoPainel, painelGmailRodada, rotaPainelGmail, rotaPainelSugerir, validarEnvioPainel, montarMimePainel, rotaPainelEnviar, pjEntregarSistema, fimDoConvite, avisoEmailVencido, pendentesDe, aplicarAvisosEmail, passarPraKarina, pjJuntarSlack, pjMsgVenceHoje, pjGrupoContexto, pjOrdenarPorGrupo, pjTiraContexto, pjRodada, pjDespachar, pjPlanejarDia, pjTratarConversa, pjRevisar, pjMsgTarefa, pjMsgResumo, pjTrava, pjEstado, pjOrdenar, pjManutencao, somenteEmail, ehAvisoEmail, _gToken, googleRodada, gmailNovos, gmailSemResposta, rotaGoogleConectar, rotaGoogleRetorno, rotaGoogleDash, googleStateOk, googleState, usarFerramentaGoogle, executarGoogle, ferramentasGoogle, montarEmail, emailAutomatico, diasUteisEntre, tratarMensagem, desconectarGoogle, gmailLote, CRON_GOOGLE, janelaAberta, rotaChatDash, rotaAdmin, senhaProvisoria, formatoOpcoes, encurtarOpcao, validarCriacao, terminaEmPergunta, opcoesParaPergunta, buscarTasks, condensarEntregaveis, avisosDoSlack, textoMensagensSlack, resumoSimples, resumoAlertas, instrucoes, donosTexto, paraWhats, agruparAvisos, opcoesDoAviso, textoDetalhes, descricaoGrupo, escreverAvisos, mandarAvisos, sincronizarAvisos, prefixoNo, diasUteisAtras, alvoDaChave, donosDoAlvo, assinaturaMetaOk, limpo, processarEmails, extrairEmails, extrairCodigo, candidatosDoItem, readaiRodada, tokenReadAI, buscarReunioes, compararReuniao, detectarAvisos, rodadaProativa, CRON_HORA_FIXA, formatoOpcoes, corpoInterativo, separarOpcoes, ehSim, ehNao, normalizar, indexar, retratar, mudancasDesde, resumoAlertas, quadroCompleto, buscarTasks, buscarMembers,
+export const _teste = { painelLeituraDevida, painelRespostasNovas, aplicarRespostaProjetos, aplicarRespostaCrm, painelGravaDash, validarVigiar, remetentesDe, fatosDoPainel, painelGmailRodada, rotaPainelGmail, rotaPainelSugerir, validarEnvioPainel, montarMimePainel, rotaPainelEnviar, pjEntregarSistema, fimDoConvite, avisoEmailVencido, pendentesDe, aplicarAvisosEmail, passarPraKarina, pjJuntarSlack, pjMsgVenceHoje, pjGrupoContexto, pjOrdenarPorGrupo, pjTiraContexto, pjRodada, pjDespachar, pjPlanejarDia, pjTratarConversa, pjRevisar, pjMsgTarefa, pjMsgResumo, pjTrava, pjEstado, pjOrdenar, pjManutencao, somenteEmail, ehAvisoEmail, _gToken, googleRodada, gmailNovos, gmailSemResposta, rotaGoogleConectar, rotaGoogleRetorno, rotaGoogleDash, googleStateOk, googleState, usarFerramentaGoogle, executarGoogle, ferramentasGoogle, montarEmail, emailAutomatico, diasUteisEntre, tratarMensagem, desconectarGoogle, gmailLote, CRON_GOOGLE, janelaAberta, rotaChatDash, rotaAdmin, senhaProvisoria, formatoOpcoes, encurtarOpcao, validarCriacao, terminaEmPergunta, opcoesParaPergunta, buscarTasks, condensarEntregaveis, avisosDoSlack, textoMensagensSlack, resumoSimples, resumoAlertas, instrucoes, donosTexto, paraWhats, agruparAvisos, opcoesDoAviso, textoDetalhes, descricaoGrupo, escreverAvisos, mandarAvisos, sincronizarAvisos, prefixoNo, diasUteisAtras, alvoDaChave, donosDoAlvo, assinaturaMetaOk, limpo, processarEmails, extrairEmails, extrairCodigo, candidatosDoItem, readaiRodada, tokenReadAI, buscarReunioes, compararReuniao, detectarAvisos, rodadaProativa, CRON_HORA_FIXA, formatoOpcoes, corpoInterativo, separarOpcoes, ehSim, ehNao, normalizar, indexar, retratar, mudancasDesde, resumoAlertas, quadroCompleto, buscarTasks, buscarMembers,
   validarMudanca, validarCriacao, validarMembers, validarContexto, contextoDe, aplicarAcao, nomeEmpresa, hojeSP, instrucoes, HAIKU, SONNET };

@@ -19,6 +19,10 @@ reconstruir o raciocínio.
   - *Contexto:* ele respondeu em 19/12 (quer saber atividades e apoio da WPF para levar à assembleia trimestral). Rascunho pronto no painel. A 3ª tentativa do Dash (25/12) deixa de fazer sentido porque ele respondeu: decidir se cancela a tarefa.
   - *Onde:* painel/Gmail, Dash `pj-cl-f14-p77`
   - *Aberto em:* 23/12/2026
+- [ ] **Conferir a resposta automática (cancela tentativas + CRM)**
+  - *Contexto:* na próxima resposta de um contato, ver no Dash (2ª/3ª tentativa canceladas, "próxima opção" bloqueada com histórico) e no CRM (resumo "Painel (automático)"). Se a Dash estiver sendo editada, ele tenta de novo na hora seguinte. Desfazer: restaurar o backup `bkp_..._resposta_auto_...`.
+  - *Onde:* Dash (Projetos/CRM), `wpf_painel_gmail` chave `respostas`
+  - *Aberto em:* 23/12/2026
 - [ ] **Conferir a leitura do Gmail a cada hora**
   - *Contexto:* depois do deploy do worker, ver que `lidoEm` da tabela `wpf_painel_gmail` (chave `novidades`) avança de hora em hora nos dias úteis.
   - *Onde:* Supabase `wpf_painel_gmail`

@@ -61,6 +61,17 @@ Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado exis
 
 ---
 
+## 23/12/2026 — Resposta automática: contato respondeu, o sistema cancela as tentativas e registra no CRM
+
+Pedido e OK da Isabela ("esse processo deve acontecer automaticamente para todos que responderem"; resumo do conteúdo no CRM; "próxima opção" fica bloqueada).
+
+- **O que mudou:** na leitura do Gmail de hora em hora, quando um país (sem grupo/cassino) tem resposta de pessoa mais nova que o nosso último envio, o servidor (1) lê a conversa e resume em português (IA, sem e-mails/links/telefones); (2) cancela no Dash a 2ª e a 3ª tentativas ainda não enviadas (`-s1-r3`, `-s1-r4`); (3) bloqueia "Contatar a próxima opção" (`-s1-r7`); (4) acrescenta o resumo no CRM (`members2`, interação "Painel (automático)"). Cada tarefa ganha linha no histórico.
+- **Não faz:** não envia e-mail, não muda o status do CRM nem as datas; ignora resposta automática (a IA devolve "AUTOMATICA"), e-mail interno e respostas anteriores a 23/12 13h (UTC).
+- **Segurança:** backup `bkp_<seção>_<data>_resposta_auto_<país>_<id>` antes de cada gravação, trava por `updated_at` (3 tentativas; se a Dash estiver sendo editada, tenta na hora seguinte), registro em `wpf_agente_auditoria` e controle do que já foi tratado em `wpf_painel_gmail` (chave `respostas`).
+- **Onde:** `worker/whatsapp-bridge.js` (`painelRespostasNovas`, `aplicarRespostaProjetos`, `aplicarRespostaCrm`, `painelGravaDash`, `painelRespostasRodada`; chamada ao fim de `painelGmailRodada`). Só código novo; nada existente foi alterado.
+- **Dados (já feitos, com backup):** Hungria — 3ª tentativa (`pj-cl-f14-p77-s1-r4`) cancelada (`bkp_projetos_2026-12-23_hungria_r4`) e "Contatar a próxima opção" (`-r7`) bloqueada (`bkp_projetos_2026-12-23_hungria_r7`), porque o Tatár respondeu em 19/12.
+- **Testes:** 21 verificações novas (detecção, país/grupo, cancelar/bloquear, sem duplicar, backup, conflito) + os 95 testes anteriores do worker; sem falhas.
+
 ## 23/12/2026 — Leitura do Gmail a cada hora, resposta à Hungria e registros no CRM
 
 Pedido e OK da Isabela (a resposta do Gergely Tatár, de sábado 19/12, só apareceu hoje no painel).
