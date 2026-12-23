@@ -15,6 +15,14 @@ reconstruir o raciocínio.
 
 ## Em aberto
 
+- [ ] **Hungria: enviar a resposta ao Tatár e acompanhar a reunião de 15/01**
+  - *Contexto:* ele respondeu em 19/12 (quer saber atividades e apoio da WPF para levar à assembleia trimestral). Rascunho pronto no painel. A 3ª tentativa do Dash (25/12) deixa de fazer sentido porque ele respondeu: decidir se cancela a tarefa.
+  - *Onde:* painel/Gmail, Dash `pj-cl-f14-p77`
+  - *Aberto em:* 23/12/2026
+- [ ] **Conferir a leitura do Gmail a cada hora**
+  - *Contexto:* depois do deploy do worker, ver que `lidoEm` da tabela `wpf_painel_gmail` (chave `novidades`) avança de hora em hora nos dias úteis.
+  - *Onde:* Supabase `wpf_painel_gmail`
+  - *Aberto em:* 23/12/2026
 - [ ] **Dash, Gmail e painel iguais em todos os países: manter e revisar**
   - *Contexto:* auditoria de 18/12 feita e divergências corrigidas (Áustria, Eslováquia, Quirguistão). Falta: (1) clicar "Ler Gmail agora" para entrar os envios de 18/12; (2) atualizar as linhas "[Projeção]" do CRM (Áustria, Finlândia, Marrocos); (3) repetir a auditoria depois de cada rodada de envios.
   - *Onde:* `projetos`, `members2`, Gmail (novidades), `painel.html`

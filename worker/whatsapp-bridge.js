@@ -2361,6 +2361,15 @@ async function painelInsightsRodada(env, c, vigiar, lidos, paises) {
   if (feitos) await painelGuardar(env, "insights", ins);
   return feitos;
 }
+// Leitura automática do Gmail do painel: só entre 9h e 19h (SP) e no máximo uma por ~hora (50 min).
+function painelLeituraDevida(ant, agoraMs) {
+  const sp = new Date(agoraMs - 3 * 3600000);
+  const h = sp.getUTCHours();
+  if (h < 9 || h >= 19) return { ok: false, motivo: "fora" };
+  const lido = ant && ant.lidoEm ? new Date(ant.lidoEm).getTime() : 0;
+  if (lido && agoraMs - lido < 50 * 60000) return { ok: false, motivo: "recente" };
+  return { ok: true };
+}
 async function painelGmailRodada(env, forcar) {
   const c = await conexaoGoogle(env, PAINEL_GMAIL_CONTA, true);
   if (!c || !temEscopo(c, "gmail_ler")) return { erro: "Gmail da Isabela não está conectado" };
@@ -2378,10 +2387,11 @@ async function painelGmailRodada(env, forcar) {
   });
   const dia = hojeSP();
   if (!forcar) {
-    const sp = new Date(Date.now() - 3 * 3600000);
-    if (sp.getUTCHours() < 9) return { adiado: true };
+    // 23/12: leitura a cada hora nos dias úteis, entre 9h e 19h (SP), em vez de uma vez por dia.
+    // (O fim de semana continua sem rodada automática: trava no scheduled.)
     const ant = await painelLer(env, "novidades");
-    if (ant && ant.dados && ant.dados.dia === dia) return { jaLido: true };
+    const dev = painelLeituraDevida(ant && ant.dados, Date.now());
+    if (!dev.ok) return dev.motivo === "fora" ? { adiado: true } : { jaLido: true };
   }
   // Busca agrupada (poucas chamadas): endereços em blocos de 20.
   const enderecos = [...new Set(vigiar.flatMap(p => p.enderecos))];
@@ -5337,5 +5347,5 @@ export default {
 };
 
 // Exportado só pros testes.
-export const _teste = { validarVigiar, remetentesDe, fatosDoPainel, painelGmailRodada, rotaPainelGmail, rotaPainelSugerir, validarEnvioPainel, montarMimePainel, rotaPainelEnviar, pjEntregarSistema, fimDoConvite, avisoEmailVencido, pendentesDe, aplicarAvisosEmail, passarPraKarina, pjJuntarSlack, pjMsgVenceHoje, pjGrupoContexto, pjOrdenarPorGrupo, pjTiraContexto, pjRodada, pjDespachar, pjPlanejarDia, pjTratarConversa, pjRevisar, pjMsgTarefa, pjMsgResumo, pjTrava, pjEstado, pjOrdenar, pjManutencao, somenteEmail, ehAvisoEmail, _gToken, googleRodada, gmailNovos, gmailSemResposta, rotaGoogleConectar, rotaGoogleRetorno, rotaGoogleDash, googleStateOk, googleState, usarFerramentaGoogle, executarGoogle, ferramentasGoogle, montarEmail, emailAutomatico, diasUteisEntre, tratarMensagem, desconectarGoogle, gmailLote, CRON_GOOGLE, janelaAberta, rotaChatDash, rotaAdmin, senhaProvisoria, formatoOpcoes, encurtarOpcao, validarCriacao, terminaEmPergunta, opcoesParaPergunta, buscarTasks, condensarEntregaveis, avisosDoSlack, textoMensagensSlack, resumoSimples, resumoAlertas, instrucoes, donosTexto, paraWhats, agruparAvisos, opcoesDoAviso, textoDetalhes, descricaoGrupo, escreverAvisos, mandarAvisos, sincronizarAvisos, prefixoNo, diasUteisAtras, alvoDaChave, donosDoAlvo, assinaturaMetaOk, limpo, processarEmails, extrairEmails, extrairCodigo, candidatosDoItem, readaiRodada, tokenReadAI, buscarReunioes, compararReuniao, detectarAvisos, rodadaProativa, CRON_HORA_FIXA, formatoOpcoes, corpoInterativo, separarOpcoes, ehSim, ehNao, normalizar, indexar, retratar, mudancasDesde, resumoAlertas, quadroCompleto, buscarTasks, buscarMembers,
+export const _teste = { painelLeituraDevida, validarVigiar, remetentesDe, fatosDoPainel, painelGmailRodada, rotaPainelGmail, rotaPainelSugerir, validarEnvioPainel, montarMimePainel, rotaPainelEnviar, pjEntregarSistema, fimDoConvite, avisoEmailVencido, pendentesDe, aplicarAvisosEmail, passarPraKarina, pjJuntarSlack, pjMsgVenceHoje, pjGrupoContexto, pjOrdenarPorGrupo, pjTiraContexto, pjRodada, pjDespachar, pjPlanejarDia, pjTratarConversa, pjRevisar, pjMsgTarefa, pjMsgResumo, pjTrava, pjEstado, pjOrdenar, pjManutencao, somenteEmail, ehAvisoEmail, _gToken, googleRodada, gmailNovos, gmailSemResposta, rotaGoogleConectar, rotaGoogleRetorno, rotaGoogleDash, googleStateOk, googleState, usarFerramentaGoogle, executarGoogle, ferramentasGoogle, montarEmail, emailAutomatico, diasUteisEntre, tratarMensagem, desconectarGoogle, gmailLote, CRON_GOOGLE, janelaAberta, rotaChatDash, rotaAdmin, senhaProvisoria, formatoOpcoes, encurtarOpcao, validarCriacao, terminaEmPergunta, opcoesParaPergunta, buscarTasks, condensarEntregaveis, avisosDoSlack, textoMensagensSlack, resumoSimples, resumoAlertas, instrucoes, donosTexto, paraWhats, agruparAvisos, opcoesDoAviso, textoDetalhes, descricaoGrupo, escreverAvisos, mandarAvisos, sincronizarAvisos, prefixoNo, diasUteisAtras, alvoDaChave, donosDoAlvo, assinaturaMetaOk, limpo, processarEmails, extrairEmails, extrairCodigo, candidatosDoItem, readaiRodada, tokenReadAI, buscarReunioes, compararReuniao, detectarAvisos, rodadaProativa, CRON_HORA_FIXA, formatoOpcoes, corpoInterativo, separarOpcoes, ehSim, ehNao, normalizar, indexar, retratar, mudancasDesde, resumoAlertas, quadroCompleto, buscarTasks, buscarMembers,
   validarMudanca, validarCriacao, validarMembers, validarContexto, contextoDe, aplicarAcao, nomeEmpresa, hojeSP, instrucoes, HAIKU, SONNET };

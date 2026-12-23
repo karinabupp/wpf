@@ -61,6 +61,14 @@ Pedido e OK da Isabela ("faz tudo"). Backup: não houve alteração de dado exis
 
 ---
 
+## 23/12/2026 — Leitura do Gmail a cada hora, resposta à Hungria e registros no CRM
+
+Pedido e OK da Isabela (a resposta do Gergely Tatár, de sábado 19/12, só apareceu hoje no painel).
+
+- **Worker (`worker/whatsapp-bridge.js`, mudança só aditiva):** a leitura automática do Gmail do painel deixa de ser uma por dia e passa a rodar a cada hora (uma leitura a cada ≥50 min), entre 9h e 19h de São Paulo, só em dias úteis (trava de fim de semana da rodada continua). Nova função `painelLeituraDevida`. Testes do worker: 31 + 57 + 7 novos sem falhas. Publica em produção ao subir (arquivos em `worker/**`).
+- **Painel (`acoes.py` → `painel.html`):** nova ação para a Hungria "Responder ao Gergely Tatár: propor uma reunião": explica as iniciativas da WPF (Nations Cup, Ladies Weekend, TDA + WPF Summit), o apoio aos membros e a proposta de reconhecer o campeonato nacional, e propõe videochamada de 30 min com a Karina em sexta 15/01/2027, 15h de Budapeste (11h em Brasília). Não cita a IFMP; Karina em cópia.
+- **CRM (`members2`):** registradas a resposta do Tatár (19/12, Hungria) e a confirmação do Valerii para 13/01 (23/12, Quirguistão). Backup `bkp_members2_2026-12-23_hungria_quirguistao`.
+
 ## 21/12/2026 — Painel: pedido de reunião ao Valerii com data (Quirguistão)
 
 Pedido da Isabela (texto dela, revisado): o e-mail agora diz que a equipe jurídica analisou os documentos e propõe uma videochamada de 30 min com a Karina Bupp em quarta, 13/01/2027, às 20h de Bishkek (UTC+6) = 11h em Brasília, com opção de outros horários. Responde ao Valerii, que escreveu de novo em 21/12 perguntando quando teria retorno. Karina em cópia; sem promessa de decisão ou credenciamento. Só `acoes.py` → `painel.html`; testes sem falhas.
