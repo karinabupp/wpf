@@ -12,6 +12,22 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 23/12/2026 — 2027: telas dos projetos (Plano de Federações), menu único e cores de status
+
+Pedido e OK da Karina (viu a prévia v2 e mandou publicar). Código (`index.html`) e dados (seção `projetos_2027`).
+
+- **Menu único:** o menu de ícones abre com os nomes. Em 2027 ele abre sozinho e traz Visão geral, Operação, os projetos e "Sem plano" dentro. Clicar de novo em 2027, ou no botão ao lado do logo, recolhe. Nas outras abas fica como a pessoa deixar (`localStorage.wpf_menu_aberto`). No celular a barra de baixo é a mesma e a troca de projeto é por uma lista no topo.
+- **Visão geral:** todo projeto pelos mesmos pontos (prontas, andou na semana, falta, atrasadas, progresso por objetivo, resultado, etapa atual).
+- **Operação:** ações abertas de todos os projetos por urgência; o que espera outra etapa fica separado.
+- **Projeto:** as quatro visões do plano do Leonardo (Objetivos e ações, Quadro, Linha do tempo, Por mês), filtro por responsável, busca e detalhe com edição.
+- **Resultados de Federações** lidos da própria Dash (CRM, Projetos, Social Calendar). Alcance, imprensa e custo não existem na Dash.
+- **Cores de status, sempre as mesmas:** a fazer cinza, em andamento amarelo, atrasada vermelho, pronta verde. Prazo vencido fica vermelho sozinho. Roxo fechado (#5C4679) no lugar do vibrante, inclusive no item ativo do menu em todas as abas.
+- **Sem plano:** a tabela antiga da 2027 continua, só com os 16 projetos que ainda não têm plano.
+- **Dados:** 372 ações em 27 etapas. Duas linhas antigas viraram os objetivos 1 e 4 (mesmo id e histórico); as outras 16 não mudaram. Backup: `bkp_2026_12_23_antes_plano_2027`. Script: `sql/2026-12-23_plano_2027.sql` (o texto do plano não está no repo, que é público).
+- **Onde:** `telas2027()`, bloco MENU ÚNICO, adaptador `api27`/`projetos27()`/`resultados27()` no bloco 2027, campos novos em `normalizar` (numero, quando, repete, depende, plano, projeto, contexto, resultado); CSS `.q27`, `#nav-p27-sub`.
+- **Por quê:** acompanhar vários projetos do mesmo jeito. **Projeto novo entra na mesma estrutura:** objetivo, etapa, parte, ação, com `plano` e `projeto` preenchidos na linha de objetivo.
+- **Testes** (cópia local, computador e celular): as telas, filtro, busca, marcar, editar, criar e excluir, menu; sem erros.
+
 ## 21/12/2026 — 2027: coluna Relevância e "Na nossa mão" só com Sim/Não
 
 Pedido e OK da Karina. Só código (`index.html`, bloco 2027); nenhum dado do banco mudou e a Projetos não mudou.

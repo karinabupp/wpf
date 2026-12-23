@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WPF Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 <style>
   :root {
     --bg: #f5f4ee;
@@ -5361,6 +5362,290 @@
   #fsh-pop .fsh-pop-a b { font-size: 12px; font-weight: 400; color: rgb(155, 154, 151); }
   #fsh-pop .fsh-pop-a + .fsh-pop-a { margin-top: 8px; }
   #fsh-pop-fechar { float: right; border: none; background: transparent; font-size: 22px; cursor: pointer; color: rgb(155, 154, 151); line-height: 1; }
+
+  /* ═══ 2027 — telas dos projetos (23/12, Karina): estilo do ace nas cores da WPF. Tudo preso em .q27 ═══ */
+.q27{--ink:#26232B;--ink2:#4D4954;--mut:#6F6A78;--line:#E4E2E7;--line2:#EFEDF1;--fundo:#F6F5F7;--card:#fff;--ac:#5C4679;--ok:#6B9A7B;--an:#D8B75E;--no:#A3453A;--at:#BC6156;--cz:#DEDCE2;display:flex;min-height:100vh;background:var(--fundo);color:var(--ink);font:400 14px/1.45 Poppins,system-ui,sans-serif;text-align:left}
+.q27 :where(.miolo,dialog) *,.q27 :where(.miolo,dialog) *::before,.q27 :where(.miolo,dialog) *::after{box-sizing:border-box}
+.q27 :where(.miolo,dialog) h1,.q27 :where(.miolo,dialog) h2,.q27 :where(.miolo,dialog) h3,.q27 :where(.miolo,dialog) h4,.q27 :where(.miolo,dialog) p,.q27 :where(.miolo,dialog) dl,.q27 :where(.miolo,dialog) dd,.q27 :where(.miolo,dialog) dt{margin:0;padding:0;color:inherit;font-family:inherit}
+.q27 :where(.miolo,dialog) button,.q27 :where(.miolo,dialog) select,.q27 :where(.miolo,dialog) input,.q27 :where(.miolo,dialog) textarea{font:inherit;color:inherit;letter-spacing:0;margin:0}
+.q27 :where(.miolo,dialog) button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.q27 :where(.miolo,dialog) em{font-style:normal}
+.q27 :where(.miolo,dialog) :focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:6px}
+.q27 .late{color:var(--no)!important;font-weight:500}
+.q27 .mu{color:var(--mut)}
+.q27 .lk{color:var(--ac);font-weight:600;font-size:13px}
+.q27 .lk:hover{text-decoration:underline}
+.q27 .miolo{flex:1;min-width:0;padding:28px 32px 60px;max-width:1280px}
+.q27 .topo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.q27 :where(.miolo,dialog) h1{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.q27 .sub{color:var(--mut);margin-top:4px}
+.q27 .ex{font-size:11px;font-weight:600;color:var(--mut);border:1px solid var(--line);background:var(--card);border-radius:20px;padding:2px 9px;vertical-align:middle;margin-left:8px;letter-spacing:0}
+.q27 .card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.q27 .bar{height:6px;border-radius:3px;background:var(--cz);overflow:hidden;display:flex}
+.q27 .bar i,.q27 .tl .b i{height:100%;min-width:3px;flex:none}
+.q27 .bar .ok,.q27 .tl .b .ok,.q27 .leg .ok{background:var(--ok)}
+.q27 .bar .an,.q27 .tl .b .an,.q27 .leg .an{background:var(--an)}
+.q27 .bar .at,.q27 .tl .b .at,.q27 .leg .at{background:var(--at)}
+.q27 .av{width:26px;height:26px;border-radius:50%;background:#E8E5EC;color:var(--ink2);font-size:10.5px;font-weight:700;display:inline-grid;place-items:center;flex:none}
+.q27 .av.ia{background:#6E6280;color:#fff}
+.q27 .avs{display:inline-flex;gap:3px;flex-wrap:wrap}
+.q27 .ck{width:20px;height:20px;border-radius:50%;border:1.6px solid #B7B2BF;display:inline-grid;place-items:center;position:relative;flex:none}
+.q27 .ck::after{content:"";position:absolute;inset:-10px}
+.q27 .ck:hover{border-color:var(--ac)}
+.q27 .ck[aria-checked=true]{background:var(--ok);border-color:var(--ok)}
+.q27 .ck svg{width:10px;height:10px;opacity:0}
+.q27 .ck[aria-checked=true] svg{opacity:1}
+.q27 .no{font-weight:500;overflow-wrap:anywhere}
+.q27 .no:hover{color:var(--ac)}
+.q27 .f .no{color:var(--mut);font-weight:400}
+.q27 .dt{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.q27 .st{height:28px;border-radius:14px;padding:0 8px;font-size:12px;font-weight:600;background:#ECEAEE;color:var(--ink2);border:0;width:136px;max-width:100%;cursor:pointer}
+.q27 .pil{align-self:flex-start;border-radius:12px;padding:3px 10px;font-size:12px;font-weight:600;background:#ECEAEE;color:var(--ink2)}
+.q27 .st.s-andamento,.q27 .pil.s-andamento{background:#F5EAC9;color:#66500F}
+.q27 .st.s-atrasado,.q27 .pil.s-atrasado{background:#F3DEDA;color:#863A30}
+.q27 .st.s-finalizado,.q27 .pil.s-finalizado{background:#DDE9E0;color:#2F5A3F}
+.q27 .st.s-bloqueado{background:#D6D2DB;color:var(--ink)}
+.q27 .vz{padding:26px;color:var(--mut)}
+.q27 .pj{padding:24px 26px 10px;margin-bottom:18px}
+.q27 .pj header{display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center;margin-bottom:18px}
+.q27 .pj h2{font-size:17px;font-weight:700}
+.q27 .pj h2 button{font-weight:700}
+.q27 .pj h2 button:hover{color:var(--ac)}
+.q27 .pj .big{display:block;font-size:40px;font-weight:700;line-height:1;letter-spacing:-.02em;margin-top:8px;font-variant-numeric:tabular-nums}
+.q27 .kp{display:flex;gap:32px;border-left:1px solid var(--line);padding-left:34px}
+.q27 :where(.miolo,dialog) dt{color:var(--mut);font-size:12.5px;font-weight:400}
+.q27 .kp dt{white-space:nowrap}
+.q27 .kp dd{font-size:21px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q27 .kp dd small{font-size:12.5px;font-weight:400;color:var(--mut);letter-spacing:0}
+.q27 .sm{display:flex;gap:6px;align-items:flex-end}
+.q27 .sm button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:34px;height:76px;gap:3px}
+.q27 .sm b{font-size:11.5px;font-weight:600}
+.q27 .sm i{width:18px;background:var(--ok);border-radius:3px 3px 0 0}
+.q27 .sm i.z{background:#D3D0D8;border-radius:0}
+.q27 .sm span{font-size:10.5px;color:var(--mut)}
+.q27 .tr0{display:grid;grid-template-columns:minmax(0,1.25fr) 140px 58px 72px minmax(0,1.3fr) minmax(0,1.1fr);gap:16px;align-items:center;width:100%;padding:12px 0;border-top:1px solid var(--line2);font-size:13.5px}
+.q27 .tr0.cab{border-top:0;padding:0 0 8px;font-size:12px;color:var(--mut)}
+.q27 .tr0.cab span:nth-child(3),.q27 .tr0.cab span:nth-child(4),.q27 .tr0 .nu{text-align:right}
+.q27 .tr0 .nm{font-weight:600}
+.q27 :where(.miolo,dialog) button.tr0:hover .nm{color:var(--ac)}
+.q27 .tr0 .an{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:center}
+.q27 .tr0 em{color:var(--mut);font-size:12.5px;text-align:right}
+.q27 .tr0 .rs{color:var(--ink2)}
+.q27 .tr0 .rs b{font-weight:600;color:var(--ink)}
+.q27 .tr0 small{display:block;color:var(--mut);font-size:12px}
+.q27 .mais{padding:8px 2px}
+.q27 .ctl{display:flex;gap:10px}
+.q27 .ctl select{height:38px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:0 10px;font-weight:500;font-size:13px;min-width:0}
+.q27 .gr{margin-bottom:24px}
+.q27 .gr header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.q27 .gr h3{font-size:15px;font-weight:700}
+.q27 .gr h3.late{font-weight:700}
+.q27 .gr h3 small{font-weight:500;color:var(--mut);margin-left:4px;font-size:13px}
+.q27 .ln{display:grid;gap:12px;align-items:center;padding:11px 20px;border-top:1px solid var(--line2)}
+.q27 .ln:first-child{border-top:0}
+.q27 .ln.op{grid-template-columns:22px minmax(0,1fr) 138px auto minmax(56px,auto)}
+.q27 .ln .dt{text-align:right}
+.q27 .cn small{display:block;color:var(--mut);font-size:12.5px}
+.q27 .seg{display:flex;background:#EAE8ED;border-radius:9px;padding:3px}
+.q27 .seg button{padding:0 13px;height:32px;border-radius:7px;font-size:13px;font-weight:600;color:var(--mut)}
+.q27 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #0002}
+.q27 .fl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.q27 .gt{display:flex;gap:8px;flex-wrap:wrap}
+.q27 .gt button,.q27 .pes button{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 5px;border:1px solid var(--line);border-radius:18px;background:var(--card);font-size:13px;font-weight:500}
+.q27 .gt button:hover,.q27 .pes button:hover{border-color:#BCB7C4}
+.q27 .gt em{color:var(--mut);font-variant-numeric:tabular-nums}
+.q27 .gt button[aria-pressed=true],.q27 .pes button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.q27 .fd{display:flex;gap:16px;align-items:center}
+.q27 .bs{height:36px;width:180px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:0 11px;font-size:13px}
+.q27 .ob{margin-bottom:14px;overflow:hidden}
+.q27 .oh{display:flex;align-items:center;gap:18px;padding:18px 22px}
+.q27 .tg{display:flex;align-items:flex-start;gap:12px;flex:1;min-width:0}
+.q27 .tg .sx{width:9px;height:9px;flex:none;color:var(--mut);transition:transform .15s;margin-top:7px}
+.q27 .tg[aria-expanded=true] .sx{transform:rotate(90deg)}
+.q27 .oh b{display:block;font-size:16px;font-weight:700}
+.q27 .oh small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.q27 .oh .tg:hover b,.q27 .et .tg:hover b{color:var(--ac)}
+.q27 .op1{display:grid;grid-template-columns:110px auto;gap:10px;align-items:center}
+.q27 .op1 em,.q27 .cg em{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.q27 .cg{display:flex;gap:6px;align-items:center}
+.q27 .cg em{margin-right:8px}
+.q27 .g5{display:grid;grid-template-columns:minmax(0,1.65fr) 122px 100px minmax(0,1fr) 136px;gap:16px;align-items:center;padding:9px 22px}
+.q27 .g5.cab{font-size:12px;color:var(--mut);padding-block:0 8px;border-bottom:1px solid var(--line)}
+.q27 .g5.cab span:first-child{padding-left:21px}
+.q27 .g5.et{border-top:1px solid var(--line2);padding-block:13px}
+.q27 .g5.cab+.g5.et{border-top:0}
+.q27 .et b{font-weight:600}
+.q27 .et .num{color:var(--mut);font-size:12.5px;width:26px;flex:none;line-height:1.6}
+.q27 .et .pq{font-weight:400}
+.q27 .g5 .pq{color:var(--ink2);font-size:13px}
+.q27 .qt{white-space:nowrap;font-variant-numeric:tabular-nums;justify-self:start}
+.q27 .n1{display:flex;gap:12px;align-items:center;min-width:0}
+.q27 .et .n1{align-items:flex-start}
+.q27 .ac .n1{padding-left:59px}
+.q27 .ob>.oh+.ac .n1,.q27 .ob>.ac:not(.et~.ac) .n1{padding-left:21px}
+.q27 .ac:hover{background:#FAF9FB}
+.q27 .pe{display:flex;gap:7px;align-items:center;min-width:0;font-size:13px}
+.q27 .pe em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q27 .pa{color:var(--mut);font-size:12.5px;padding:12px 22px 3px 81px}
+.q27 .scx{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.q27 .qd{display:grid;grid-template-columns:repeat(var(--n),minmax(196px,1fr));gap:14px}
+.q27 .qd h3{font-size:13.5px;font-weight:700;line-height:1.35;min-height:38px;display:flex;align-items:flex-end;margin-bottom:10px}
+.q27 .qd .card{display:flex;flex-direction:column;gap:9px;width:100%;padding:14px 15px;margin-bottom:10px;font-size:13px;color:var(--ink2)}
+.q27 .qd .card:hover{border-color:#BCB7C4}
+.q27 .qd .card b{color:var(--ink);font-weight:600;font-size:13.5px}
+.q27 .qd .ro{display:flex;justify-content:space-between;color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums}
+.q27 .tl{padding:8px 22px 16px;overflow:hidden}
+.q27 .tl .r{display:grid;grid-template-columns:260px 1fr;align-items:center;width:100%;min-height:34px}
+.q27 .tl .r.t{font-weight:700;margin-top:14px}
+.q27 .tl .r>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:12px}
+.q27 .tl button.r:hover>span:first-child{color:var(--ac)}
+.q27 .tl .m{color:var(--mut);font-size:12px}
+.q27 .tl .tk{position:relative;height:34px;display:block}
+.q27 .tl .m .tk i{position:absolute;top:8px;font-style:normal}
+.q27 .tl .b{position:absolute;top:12px;height:10px;border-radius:5px;background:#D3D0D8;overflow:hidden;display:flex}
+.q27 .tl .c{position:absolute;top:16px;right:0;height:2px;background:repeating-linear-gradient(90deg,#B7B2BF 0 5px,transparent 5px 10px)}
+.q27 .tl u{position:absolute;top:0;bottom:0;width:1.5px;background:#8A8494}
+.q27 .leg{color:var(--mut);font-size:12.5px;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.q27 .leg i{width:16px;height:8px;border-radius:4px;background:#D3D0D8;margin-left:14px}
+.q27 .leg i:first-child{margin-left:0}
+.q27 .leg .tr{height:2px;border-radius:0;background:repeating-linear-gradient(90deg,#B7B2BF 0 4px,transparent 4px 8px)}
+.q27 .troca{display:none}
+.q27 dialog{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(470px,100vw);max-width:none;border:0;padding:22px 26px 40px;background:#fff;color:var(--ink);box-shadow:-10px 0 40px #0002;overflow-y:auto}
+.q27 dialog::backdrop{background:#26232B55}
+.q27 dialog h2{font-size:20px;font-weight:700;line-height:1.3;margin:18px 0}
+.q27 dialog h4{font-size:14px;font-weight:700;margin:26px 0 8px}
+.q27 dialog dl{display:grid;gap:14px}
+.q27 dialog dd{font-weight:500;margin-top:2px}
+.q27 dialog dd small{color:var(--mut);font-weight:400}
+.q27 dialog p{margin-bottom:14px}
+.q27 dialog p small,.q27 .pl small{color:var(--mut);display:block;font-size:12.5px;margin-top:2px}
+.q27 .fe{border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-weight:600;font-size:13px;background:#fff}
+.q27 dialog textarea,.q27 dialog input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;font-weight:500;resize:vertical}
+.q27 dialog input[type=date]{width:170px}
+.q27 dialog .st{height:34px;font-size:13px;width:160px}
+.q27 .pes{display:flex;flex-wrap:wrap;gap:6px}
+.q27 dialog p.ft{color:var(--mut);font-size:12.5px;margin-top:10px}
+.q27 .fg{display:flex;gap:14px 28px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.q27 .fg b{display:block;font-size:22px;font-weight:700;line-height:1.1}
+.q27 .fg .p b{font-size:30px}
+.q27 .fg b small{font-size:14px;font-weight:600;color:var(--mut)}
+.q27 .fg span{color:var(--ink2);font-size:13px}
+.q27 .pl{display:grid;grid-template-columns:112px 1fr;gap:0 12px;padding:9px 0;border-top:1px solid var(--line2);font-size:13.5px}
+.q27 .pl b{font-weight:600}
+.q27 .pl small{grid-column:2}
+.q27 .ln.mi{grid-template-columns:22px 1fr auto;padding-inline:0}
+.q27 .ln.mi2{display:flex;justify-content:space-between;width:100%;padding-inline:0;font-weight:500}
+.q27 .mi2 em{color:var(--mut)}
+.q27 .mi2:hover{color:var(--ac)}
+.q27 .nv{display:flex;gap:8px;margin-top:14px}
+.q27 .ax{color:var(--no);font-weight:600;font-size:13px;margin-top:26px}
+@media(max-width:1240px){
+.q27 .pj header{grid-template-columns:auto 1fr}
+.q27 .sm{display:none}
+.q27 .kp{gap:22px;padding-left:24px}
+}
+@media(max-width:760px){
+.q27 .troca{display:block;width:100%;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px;font-weight:600;margin-bottom:18px}
+.q27 .miolo{padding:20px 14px 90px}
+.q27 :where(.miolo,dialog) h1{font-size:22px}
+.q27 .topo h1{display:none}
+.q27 .sub{margin-top:0}
+.q27 .pj{padding:18px 16px 6px}
+.q27 .pj header{display:block;margin-bottom:12px}
+.q27 .tt{display:flex;justify-content:space-between;align-items:center}
+.q27 .pj .big{margin:0;font-size:32px}
+.q27 .kp{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;padding:14px 0 0}
+.q27 .sm{display:flex;margin-top:14px;justify-content:space-between}
+.q27 .tr0.cab,.q27 .g5.cab{display:none}
+.q27 .tr0{grid-template-columns:auto 1fr;gap:5px 14px;padding:14px 0}
+.q27 .tr0 .nm,.q27 .tr0 .an,.q27 .tr0 .rs,.q27 .tr0 .ea{grid-column:1/-1}
+.q27 .tr0 .nu{text-align:left;color:var(--mut)}
+.q27 .tr0 .nu[data-z="0"]{display:none}
+.q27 .tr0 .nu::after{content:" " attr(data-l)}
+.q27 .tr0 .ea small{display:inline;margin-left:6px}
+.q27 .ctl{width:100%}
+.q27 .ctl select{flex:1;height:44px;font-size:16px}
+.q27 .ln.op{grid-template-columns:22px minmax(0,1fr) auto auto;padding:12px 14px;gap:8px 10px}
+.q27 .ln.op .st{grid-column:2;grid-row:2;height:34px}
+.q27 .ln.op .avs{grid-row:1;grid-column:3}
+.q27 .ln.op .dt{grid-row:1;grid-column:4}
+.q27 .seg{width:100%}
+.q27 .seg button{flex:1 1 auto;height:44px;padding:0 4px;font-size:12px;text-align:center;line-height:1.2}
+.q27 .gt{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding-inline:14px;max-width:100vw}
+.q27 .gt button{flex:none;height:40px}
+.q27 .fd{width:100%}
+.q27 .bs{flex:1;width:auto;min-width:0;height:44px;font-size:16px}
+.q27 .oh{flex-wrap:wrap;padding:16px 14px;gap:10px 14px}
+.q27 .oh .tg{flex:1 1 100%}
+.q27 .op1{flex:1;grid-template-columns:1fr auto;padding-left:21px}
+.q27 .g5{grid-template-columns:auto auto 1fr;gap:6px 12px;padding:12px 14px}
+.q27 .g5 .n1{grid-column:1/-1}
+.q27 .g5 .pq{grid-column:1/-1;order:5;padding-left:32px}
+.q27 .g5.et .pq{padding-left:47px}
+.q27 .g5.et .avs{padding-left:47px}
+.q27 .ac .n1,.q27 .ob>.oh+.ac .n1,.q27 .ob>.ac:not(.et~.ac) .n1{padding-left:0}
+.q27 .ac .pe{padding-left:32px}
+.q27 .ac .st{justify-self:end;width:124px;font-size:11.5px}
+.q27 .qt{justify-self:end}
+.q27 .pa{padding:14px 14px 0}
+.q27 .qd{grid-template-columns:minmax(0,1fr)}
+.q27 .qd h3{min-height:0;margin-top:14px}
+.q27 .tl{padding-inline:12px}
+.q27 .tl .r{grid-template-columns:1fr}
+.q27 .tl .r.t .tk,.q27 .tl .m>span:first-child{display:none}
+.q27 .tl button.r{padding-top:8px}
+.q27 .tl .tk{height:26px}
+.q27 .tl .b{top:6px}
+.q27 .tl .c{top:10px}
+.q27 .tl .m .tk i{font-size:10px}
+.q27 dialog{padding:18px 18px 40px}
+.q27 dialog input,.q27 dialog textarea,.q27 dialog .st{font-size:16px;min-height:44px}
+.q27 .fe{min-height:44px;padding-inline:18px}
+}
+@media(prefers-reduced-motion:reduce){
+.q27 .tg .sx{transition:none}
+}
+#p27-view{display:block;position:relative;padding:0;background:#F6F5F7;margin:-20px;width:calc(100% + 40px);max-width:none}
+#p27-view #p27-objetivos,#p27-view .p27-logo{display:none!important}
+#p27-view.hidden{display:none}
+#p27-wrap[hidden]{display:none!important}
+#p27-view:has(#p27-wrap:not([hidden])) .q27{min-height:0;height:100vh}
+#p27-view:has(#p27-wrap:not([hidden])) #p27-wrap{position:absolute;top:110px;left:0;right:0;padding:0 32px 60px}
+@media(max-width:760px){#p27-view{margin:-10px;width:calc(100% + 20px)}#p27-view:has(#p27-wrap:not([hidden])) .q27{height:auto}#p27-view:has(#p27-wrap:not([hidden])) #p27-wrap{position:static;padding:0 14px 90px;margin-top:-70px}}
+#p27-tabela .p27-status.is-andamento,#p27-tabela .p27-status.is-proximo{background:#F5EAC9;color:#66500F}
+#p27-tabela .p27-status.is-atrasado{background:#F3DEDA;color:#863A30}
+#p27-tabela .p27-status.is-finalizado{background:#DDE9E0;color:#2F5A3F}
+#p27-tabela .p27-status.is-naoiniciado,#p27-tabela .p27-status.is-detalhar,#p27-tabela .p27-status.is-bloqueado{background:#ECEAEE;color:#4D4954}
+#p27-wrap{filter:saturate(.55)}
+html:has(#p27-view:not(.hidden)),html:has(#p27-view:not(.hidden)) body{background:#F6F5F7}
+  /* ═══ MENU ÚNICO (23/12, Karina): abre com os nomes; os projetos de 2027 ficam dentro dele ═══ */
+  #nav-abrir { width: 40px; height: 32px; display: flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: 8px; color: var(--text-muted); cursor: pointer; flex-shrink: 0; }
+  #nav-abrir:hover { background: #F0EEF2; color: #26232B; }
+  #nav-abrir svg { width: 18px; height: 18px; }
+  #nav-p27-sub { display: none; }
+  .nav-icon-btn.active { background: #5C4679; }
+  .nav-icon-btn { font-family: inherit; }
+  @media (min-width: 761px) {
+    #nav-rail.aberto { flex-basis: 228px; align-items: stretch; padding: 20px 12px; position: sticky; top: 0; height: 100vh; min-height: 0; overflow-y: auto; align-self: flex-start; box-sizing: border-box; gap: 3px; }
+    #nav-rail.aberto #nav-rail-icon { margin: 4px 0 8px 2px; align-self: flex-start; }
+    #nav-rail.aberto #nav-abrir { position: absolute; top: 26px; right: 12px; }
+    #nav-rail.aberto .nav-icon-btn { width: 100%; justify-content: flex-start; gap: 12px; padding: 0 10px; flex-shrink: 0; }
+    #nav-rail.aberto .nav-icon-btn svg { flex: none; }
+    #nav-rail.aberto .nav-icon-btn[data-tooltip]::after { position: static; transform: none; margin: 0; padding: 0; background: none; color: inherit; opacity: 1; font-size: 13.5px; font-weight: 500; }
+    #nav-rail.aberto .nav-icon-btn.active { background: #ECE8F1; color: #463460; }
+    #nav-rail.aberto .nav-icon-btn.active::after { font-weight: 600 !important; }
+    #nav-rail.aberto #current-user-badge { width: auto; text-align: left; padding-left: 10px; font-size: 11px; }
+    #nav-rail.aberto #presenca-bolhas { align-self: flex-start; padding-left: 8px; }
+    #nav-rail.aberto #nav-p27.active + #nav-p27-sub { display: block; }
+    #nav-p27-sub { margin: 2px 0 10px 19px; padding-left: 10px; border-left: 1px solid #E0DDE4; flex-shrink: 0; }
+    #nav-p27-sub p { margin: 10px 0 3px 10px; font-size: 11px; font-weight: 600; color: #6F6A78; }
+    #nav-p27-sub button { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 34px; padding: 6px 10px; border: 0; border-radius: 7px; background: none; font: inherit; font-size: 13.5px; font-weight: 500; color: #4D4954; text-align: left; cursor: pointer; }
+    #nav-p27-sub button:hover { background: #F4F2F6; }
+    #nav-p27-sub button[aria-current=page] { background: #5C4679; color: #fff; font-weight: 600; }
+    #nav-p27-sub small { font-size: 12px; font-variant-numeric: tabular-nums; opacity: .8; }
+  }
+  #nav-rail button:focus-visible { outline: 2px solid #5C4679; outline-offset: 1px; }
+  @media (max-width: 760px) { #nav-abrir { display: none; } }
 </style>
 
 </head>
@@ -5402,6 +5687,7 @@
 
 <div id="nav-rail">
   <img id="nav-rail-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANIAAACZCAYAAABaBmTtAAAqPklEQVR4nO2deZhkRZnuf2+czKyq3mjWBkRQUZGriCAiKgzioKijI8K44YYsCiJrj+N4597x6szozDgtNKutICoiKiLiCIojooAIsogiW8sODb3TW1Vl5Vne+8fJ6gWqqqvyZGZld+fveeCByjwRcU7GeyLii+/7QnTp0iZUMwYksKkAewoOAg6w2BkoYVLBEsRtmN8Y7pYYNCCDK5rUexiNzmxVl80OxbmIML3k4vmQ4I3AzojSBl82IDLMIsONgksN1yH6ASh3u22XLQzVDLFRzYGa96fmS4i9QjVb8Tj+qdmqeQ01X07NbyAvB2JP9q1tQFfaXVqCasbDvcvsIjiO/J/nNdTrDIaFwDeAeYLH84rAHTBCTX4Lumx2rBWRmSr4W+B0xH40o7/lgroD+IrgJ4Y1AEzy2qkrpC5NQ7W1061g2F+5gN4J9DW9MjMI/BQ4y3ArkAKTJqiukLoURkPOe1I+Cj2fddO4nVvaw3LdLjRcDHxd4pG6oaLt072ukLoUo77ol5kGHA6cCrwatbFv5dO9PwHnCS43PLP2szaNUF0hdWmMmusDEBFwgOA0xN/QimnceMj1HAO/MswFrhPkk802iKkrpC4TYu06KFfRCwyfQBwts2NH9KZ8dFoBXAGch7kL1W0fLRRUJ9x6l02BmglZ/uJ3xAzgSMypiL0nu2mjYp4AvoG4OCQ85pB7R2S9ze/2XSF12SjR6gwCpGWVZA4kt8YdBvRMdtvGyV2Y84ErQuLlGGSTTI+aVsHIQtpw+F5HBrRAzV06k8rKFAMhTUl6Si9FnGjxIWC7yW5bA8TAr2XOtvXLKMmqAmpbNUdM61QxbMKs/9FGBEI+lpMpDLtK1f/Voc6DXYrTsyQFgTBpRdsCH7D4JLDnZLetCayS+THmvLRHt5f7nclQ3a6YoAT1BWTukVsG9iJ3JnwlYivyj/oNDwC3Iu4QLKub6zvCPaNL85iyOANMUqIiOBRxusUbwaWNXbvpIGSeAr5NxoXl2A+lQSiDgR0bE5QYMgpgsxswG3iPeJYFxmu/PWD4I+YyxOUyC9e6xXcFtUkzbUGKZa7c+XbeteQ1rwQ+hXgvsNVkt601DA8F3FNfP/0gir0UQBarnzcxQYnYYF4imIc4ZJzXZTa3CM40XA0MIrru7ZsgMx5L64E+kFbYCfgI0ieAF05229pIAtyAfTbi2lCjasyaXcvjLkDUvBW5N+37JmzDM/2GK4GzEHfK2F1BbTJs/UiCgbTEFOBvEKcBBwBhyzToejXmSuCcwUp257SBkJGZFbtvXFCi5g8h5gmmNFY3GJ4A5gEXC55yXnJXUB3K1vNjJIj7ohDi7DWIUxF/C0yd7LZ1CE9iLpL5ehRnC5BY9pKxxSRq/m/BOwq/gIwNtwBfAa4WDNpAT1dMncL298ZYEDKT9Gg3w3GIY4CdJ7FZSxD3Gd0HLABqwCzh12D2YfLEbeAWmS858LNoiETAkj1HFpRU8yOIFzSx+jWGHwFnsYK7NLNuMe+ayyeNWX8YhHKEEVmJGcARFqcg9tlwo7Cd6B6L74GvMTw4+KLyqt4nDTYuB8JAvLXgAKwPCt4G3mZSmmk9gzlf5syQeplSs2jv5+5DSzUvRWzb3MrB8BhwAfBNwSIAp0DfliUoVdeFGEzGy2TWH4aQRFqhjHUQuXPpW5gUrwQDesLiYuDitDd7VGlYaz9b/uL8bb/1gwmQO8UqVo/wATKfAL8DmD4J67cM8yPwZ6JYDwMsfNWGI5Oo+SHEi1rYgJuAOQSujYY8BJBODS2qrnMorU7ISgFHwqZXInFFSbvqf95tNRygtxYY6MteZvFJpKOAbdcz/bYRr7L4EdK50VDpznhqYguW7TH22mPbB2JkCAl94DfLnIb5K1Dz/HvGja/DnFCKeXDBfpUNPlGoZj8B3tniFqzCfF9mbs/S2j3xVmWUidrWm5+gKs8kZOVAWhYh9ZQs0l8jDjf8KxU90ur6d/ndEAr5EJiWvAPigxYnAC+dHEucY+DXFnMx12UVVQ0sefn4TcsA298TIyDE3g74iMynQG020RvgJzLHhZqWPHnAuntQaU12PPhcoDLa5U1sx19kzsVcGsVeJsRgQdeMTqFvSUrcC2lZRDF9WYmDHfg40pvJF9Cvd0UPtLINu900hAVZOfRi3op8mqUDyWOG2owB7rY4H/GDrMRyA4v2bryb7fjHGGwGXxqYel+2t8wZmCNB7TRIpNifs/XvT722nA7/UZUVyc5YP5T9upZWvzajjBLgVzL/lQV+Xa46BtG/06YpqL5FKUkfpBURVd2bVnSQI46ve0fPsITMYsxB7tH8VrThhb+uYZl4RgjRYLYvcIqlw4HprahvHDyF+JbF19M+PaLYPPXq5r2nd7ojN9+H2H3AO5UxG3gN7RtyH8Qc9sTrKw8P/0HY9C3N3i/7wjYreznmEtnnlqs8mNZjRVbttmm4dPU9nZJMFWkFSoPuSXv0BgeOd+BtwFaW1jrPt0pIL/rlEAq5c2kSaVcCxxqOQewyOdY4rQGusjgnqvq2eHrIjFiw/8SmceNll9/XQCLUsl0Ex2KOA+/Skso2QAnmqMcO6rl8+C+l3mcyotg/xrxW+BRQuxYu2xhOFfrrtOS5WD+I4mzVzIfice0kTxbb3RezaqfAUK8oDVJRxuuSPh3vwNuBrYcF9OxXo7Lmdu0X/6KKMpNGmmH07pBxCmbf9WpsYm0bJTHcZDEXuNZlBtM+8eT+rV0tlFebkBmX/CTo4tycrxYLyQAlYNb6fy1Vt4mYujCpRjX+DbOt7A/R3l/hFcC52O+wmJOUuHnbB+JUCSyd4IK0lRjofSblmV5RWZ2V04r2T/o43oF3AttY+SMb8cHZbpaK9ri6igOkgRLmoJBwWj6NdM9kGBMsPwA6X+KytMQSA4+/vvWW9T2uHsRDJi2rEhL+BvEZYL+WV5w/4wRYuv5fSwD9O5aY/kSyNIp9hszK+jDZviQWogd4F+Z1lSTPpBnsR7f/c4wyWPzKyRVU39KUcp/oXZGW0kq079CMcLwDhwPbjSmgdTjYzgq04WVXDUEwlSFR7fMeUcInEUeBt2PEMbCVGGCJ4TsS84a24oHyAEQ2Dx3c29Ka97yqigVRIuKKXxKlPh3xQWBGSyveAD9RT1K5lg2e/syHY0oxUzAfwv57oZe0f64tgD9gzrS5slTzGgFP79N6o+JI9CxPKFeJqjPC3lnEsQ4ciZg1LKDxoMxPRTUfnEyPHpxo/S+/YhACYJOWw/aIo5BOBPaYaFnNwVWLa4C5gpuTEgmCB9/cWgEBvPzKQQDSUpiO/HfAGUivaHnFG5IZ/yvBX3jgbX3rrHbP/ta282NqU03fCr2CjFNkvxfU5pgUAxrEXC37zLTCrZV+UmXw5GvbK6ie5UlfWgmfzUoca2niPmkCpV4QDfngeGb00EQu3evyvOMkZXoFhwGnIR3EpJizseE2AmcDP0lLrEYw/62tF9BePxgEQa1PUZT4AOB0pL8BWl/5szBcgzgmrXjR/Leum7SN+Frd/r7cXl8apIfAoZgzZA5u+25yHvO+EHOxrK9FQ9mjhHzh/tiB7fFw6V2a7JBWdJODXtJoGcr8RGmINw5uHz288W/D3pflHad/utQ36H0tTgaOQExv6wxhXUDno5YuBC5OK+EpbO5/R+v78PBziFITV7S7xccRH0XMmgyrpNH1iBOysubf96z7H3N+suNdNUBEsbeX+TDmkzK7t7KxY3AX5hzwFdEQK0VuLn/4kNYKasqidIeszA0O3qOh306glMdKVQ5Z87zSmJ4N+14yiGWCISnr+RbHII4Fnj85bj2sMPwQce6et+hPfz7IRnDvu1q7fN73kjVYAQFpSdtYvA9xEvDySXoOKXClxWfSMg8//DBUz9jwGWy0RTvdNkhQxLLdxA5/8V7Yp8q8l8nZ7Kthfikz1+jXpdg1DA8d2joxTX8ynZWWuQHx0kbLUOZHyoM+ZMULy4+N9p1Xf3MAgLTMdKF3W5wCvHqS/OJipF9bnIn5VVb2kCX+fGTr7U/rPYcewaFGpyEOBpcn4TkALLN0HmJuVvLypCTuO/y5z2HcLdv1dzUMlIbcazhMZrbwG8iXwm1EAM9gLpf5arWPP05d5QzD/Lc1f7qx1aPprKzEjYjGp3apHyoP+k3L9ig//uzPdvpDjefdlZAEShEcaHEa0mFMwvy/3nHutTgX+H5W1nIb/vT+1gtovwsHkGDxdpm2WxH2tjgZcWT71+fDOAVutPh3Ev0y6yX94xjPYcISf8ENQyAT1TRL9sdkTsDs1n7zqwCewP6O4JtTlml+dboJmbj3Xc0bobZ+OJllFRRSxvzKgP960SvKTz77s53vrEW73Jm82OIEB01SzjgDLLK4BDEv6dWDITbuEXe9p7Uiet28fjLqwYaVsIvFxxDHgXZtacVj4gctvoq4JCtpsQ13fWjs59BQ79/9uhpg3vjZRDd+PnqV4HSsI5isaEbzAOYCmW+V4nQFbt40ZNv58SzDTcCLGy0jZNxXHvChT+9beeo55d9f+6uZT/qcmQuyl0c158acZyfmbCViELjGYq5Sbk57SC1x50daPwq97rx+MGQVpoMOrwcbvprc66n9iGWGyxAXDO5YvrdnaYwt7jx648+iIce2h/46N0GHa4cs+w+K+YTsn2LOEOxP+yezewD/hX2Qpf9THuL+V35/kD+9r3hnCLELH1CijDTEjLgfGzLttGonXlGbFsUzn0zjKcuzSkgIbehHRtxmcTboKpdYk5Xgjo82lrpjIrxhbj8o986QOTCknGZ8mETvJAmoClxrMVeZbsoqxH2Latx2zPjHhUIeon85LJ9Cveyn1cEs6AelWvZbmeOVcWx7nAc3oAQ6ErNLFnFi/zb6w0HnDnHjp4pN88pVyllEVOTdoMxpqTayY0M+Ckm1PnqW7h6lU7YOQzOfTEPPaldkyy15Jekx4EIHX5yVtADgtmNbL6CD56zJvRL6TW26XhYlnGhxFLDdJA1BBm5HnGO4yiVWOWrsWTTF1fr+d/Sy55WDGBZMXVT6fHWb5GpZp2If3l6PcgO81tK5lX4+suDlTGgDdCSiGiWViPJn3hjKSKJk5BEpSmC9eVw0ODP01aYonr44q854Oi2Vqy7n32iKolYhrrA4Z5vHSnct3T1xlMHvTmitiA75z9VkCKUiK3mHpE9HKeVE4KXr7qrta+xHERdafDMte4Esbv1E4121aTEL9707n0btdXnVyrhNKcfLXIl9muB1rd3MzZNEOIikB6oz9Pqkly+Uhvzx11yypv+2D09ruOTSkEtpRijyOysjjWpOR/osqj07FbAByqu3V2loehTPeDobnLrU5Sh2KW9DIw1xYrjB4kwy/dI9ri5/QcLvPtn6d9whX1wDiXDZfeC3hYxTEW9gcrwzAK8wXG75vJefNfVPd396wCERN59c7Fk0Pfjn7vfkVtu9vzs46KArSkO+UfBhZT6BAgv2sbBE0gvVGaI2BRwJzLsd/MM1M6Iri5Qd1VxCxX50mSSMNiLFaBTLgtKSKit2ibLBrVzb6qks6VvhijIHxu3nZwz3I+re2VrqCH57cuMvlvHy5i+sJhPUKlEoxdl+UcopSO8CWl/5yNSMr0PMFVyflqj9+fRBfltQQMO0LIruj0f18epvDYBYvHqW5mz1hH8m+5PA+3GTshYJ4l4xNH2dgELK8PnWfUr5cEj5GVBttIoopoSYQOcdATuO4lFGpHijWU1D3Kfe5S8Iad8zHprxdBZ6+l3BbMwIssTiUsQF8TTNj4YMacpNf99aJ+m3fG4NllFqKOkFlWp6HOJjwM6Tl/qLuyzORVyRlVkBcOMZzdVzS8NRhy1A+180AHBviLPTCeFKMk6TeXMeQzNxhkegoemB2hQ9W0DrfZEDkF4E3NvoPZRqRFBsagckIXlO64B1xoaNF6GoOkN9cZ/iaUuz6rTFaak0RB5fsuHVVcPPEWcp02/TCkm531z/j60dCN72D1VcjiHNSEva2kF/FzJOQt67pRWPTT31l76R9OixkJlSUuO6f2x+iry2xHX/vm4FOeCr/THmuijhdsERWCcL77Pxef+Ga6B1AoKQAdkobzqzgzLv9b+fP3jvF59ozBQexZQcCEWMDZg4WCMLKRl1ajca5f7tQmloqmrTF2eDU57JKiFxBNjSnYizBT9OI61yBNd/tvUzqbd/ZjUoJgv0gN4UMk4FDgFPTuwLWmVxJfK5UwZ9x5rpkcux+eU/te5ZtDVBwi0nTCX60d289skXrXTExaWqr5P5OPZxoFkjXSN7vRFoeAoHIfVzR6DnEoXUe3zxcTdsFIpqWWSp8IhkRlkjDW/CTgxlJXpW7RSyoemqTV+YLehZ7YsRF2U9foJMXPd/Wy+gd85ehQWLtsm0/Yqwd0g5CfF34Jn1Zra8DRvi2OgGxFyZ/0krqg5OEdf9n9Y/i7ZnGkmP2IubgYPO7AfpcQ34nynzK9mfr59PuhYLkp4N10DKQKONQCMQEl545LHSFQ1O0ENMFEUOhfZzLEIycgEhKVRyiHvV+8yu0c/2/Hn6+eW72RoK/OJfW9tx3nX6aowJqUjK3nXWMh1tcYxgt/wbk+Jceo+l8wXfT8tehsT/fK59ftWTlrLnxtNza8nB/7kmE/wq1HhI9pdk3mcIawXUN9IaaPxWK6VMXbF70rDTTRQ7clBBYwMuJSNXH9WGLYKNl29cW7WTfe2/tLbjvP2klVQCKDFpmZmZfIQyTgLtO3mJqP004tuGr2d9PEQCxOLaf29vcMKk5776zT9M45B/6wf5sajGqWkZqjPCB9augQzEhTZDQ1pu3EE9SggOqNCGrHF5aGQh5+ZvKGjRSq/+j9Z2nCNPWAkZJJF6gEOUcgriTYKeSbLG9QM/sTgnJL416VUWhuDq/5ycVH6TLiSA6/8pH53e8rnVSwZmhn/KSrwkpN5vHGugjaIUVwYavz6KHVmFN2RdHqUNUYGXxHq0rCe/5/iVeZh3bwhRLXtVSP1JxJGCma2qcyOkwM2W5gI/c5mBrCx++uU25j4ZgY4Q0jC/+Px09p838EjPQPaFLOI7qHhmmJCS9C3d+PdGI4oJqJjPm1Jcqo5cwBgbshOhCa+cDXnf0StxgFCDpJcXlgezYxAf9dpo3UnhAaSvGn/X5bAYzE++0iYB1fJ7FiOfKtJRQgKYttwo8/8kPfq5A+8ttnA1IaG2419WN/zLRwnBQo2vkYxSsvLgyMm4otilovfIKBbBRnj/h1fkt5onn9wuK/HekHKCxV6s3QVu+4poMeJSw7xkuh8Ig6A048rz2hDzl5+xDLlL0y7A0+S53Deg44T0q89O5Y1fXlMtVfleVuJdFDrHR4TUg2+/637mNVhCqDlEw+lTG2yDMjuqjXyiS1Qr2ikFFEqZt5ajPrgCMshKTAXeGlI+ZXEguDRJAhpAXG04Wwm/S/ucRmvEFfNaLyANGYvhc6pfCHwC2MviaGDJs7/fcUIC+PWnp3HY/11zW5rxGMEN50oACIkHnpmyQ5ERSahYTFJInfb0jzK1G8WaN0EKCenD71sBQBwoB/OGkHGS81Pypo4r/WXzSYFbEGdbXO0S/VkZfjhvZlsq19DafcetDe8BTpJ4peHPjPIwOlJIAJU12eJ4Gve4QNIRAKWsPvqRlzd8fZQ45DOaxjt8SMnKAyMXENUciq851JCQPnrkM1gwOK1Hvf21V5YSn4D0HmjyCY4TwPAA4muGS7MKizD84KL2pG3oWZ6RBROX6SHlTcBpwCFAuf4LjfqcO1ZIWUm1aMhPOWJ8rmijoMwri7QjxCgXUoNtsAkpaWXVyPaAEBNUZI8KwBMfkT52+DMogaTCbn2rqscgjhbadRINCYssvis0b2BrHuhZA9Tge5e2XkQzHktwJFZvLZVXe+9o0J/KPTTYoHIDaGQ1dayQrv7ydP729FVLs0yNzyzyO19dpB0hGRZSo20QIXU6dXk84sdR7EIvinol47baHfuOZwBIAz02R4SUvwf2zR/WpESp9lv8FHFOlKa3xD3ltG8FfOd7rRfQdvfEOEBpVUb/ttEuUxdlR2eB45B3G+0aM3IoQccKCSCK6Z+IO9AG1H0Z5GKm4ShByli76myEkJJMXZSOtiFLEzrwuAo47rClda8EzQoJn82TT7ruT9T2dVBiuLnuZPvztEx/WgptERDUz9gdNNUZmh6X9O5SNTvZUp54ZXQCOGyCQrIam/2vQ2mxXhri4i6rIXU64zkZ7XKiuCGn1WczrpdFlAXSMruFzGeB3pV7M06aX9w8wffSCkswfPvyrdtS+4uuG8IR9PeGcoizA8uDnOpAPY/gRrvKqKbLzhZSzVNUsIWjxQFN4Pr6oytkbEjeMfBH/nmEz/LAvmLlMw6r3YmHLCcVO4SUs4DD87+2WUTyAsO3ERfFveGhUpIRxXDRf7deRHtelQtou/sTntyr9L/6VqYnZoEPoOYYVjpbSDFTNLzCawQ7Cwkjb+CMvw3rVd9QvgRCSrIPfx6l/GEBFdqUHVNI79/ToBWVkPrT9XDvNuOVhisR55cHszuGZoSsMpTw9Wtabxx85XcHUQRhIGVgq2jW4heVPlSq8ol1CT+bsy7sdCH1FvLNMVlIGHmVP942JMM9vNF2CKVOYPoo5m9KxY0NY0+Ad9hmGUmqg5Qn5G/nMDQE/MriHJnrswrVeErgwmuaH6E6Evt/vR9XTXWGpmaR3l6qZqdaeh0QCtmvRqCzhZS4UiQwFTuL4ue6c0yoDTVXCtjsAFDqWJwwcvnF4pGGGVNIRj0h5Rjw1m2yzGVIt1ucD77KpbACwbxftEdAB31lDY7EqukhqlT92vKgT3HgHcDUVt1/RwspJC41bLUDMFkUFxuRSrWsxwWPCVA6+vQyqrnQZm+dMdeBStld8MbG03lNiPkWFwKXZj1+Slke1HjeDa1fBx36hdU4Er3LYMWOvHja8uzjWeAjiBGjrxsgY5SXVscK6fR9lrI6VlTsd3cWCo9I9DhQyLqlzKOKOYqbku9vzBEppOwDzGqdiAzwdO5YqgvjmX6g1C9CLXDub9szCr39H1ejATO4lbYdmMH7S0M+EdG4S8vIjLrZ1rFCUoaipHD70pAUFlLFUbEOKI8+Kq4L7CvC6MaGf3jFEpKEPWlZQkb3I660ODekvj3pUVpZJebe0h4vo3eftBJHYrBMr6xDS1WfRuBgQ6kFr41stN3EjhWSI5WimqcWXEGkIWGoSAFRTCUrMr0E5NHFHOKiE0dgjBHJoJB6x+aPRvl+EOLfbP3YZQ9mJTH31vYI6AMfXUEWxPw3RNr11myfnn6fnAWOaEYM2xiMlPQN6GAhhdTlKGZKUSEpbTw5JEAUZxVlhX3hxhiRWiskpUTK6GvBIvsai39Ie3SPMjjzjvYc6/TRI5/BQUQroX9bnv/i69OPOeJYi3acp5TU/3kOHSwkoqjm3oLdLMEFhVSjrFLhTjjqqFg8Z4NgDGNDSLGaFK80jMWPESenJT0ZxebLd7dHRB9/63I8YAZnaHrWy7vLVZ/iwKvbUnnOkBn5pdi5QkqyUhSHXjds8QewceEN2XKhTeF6Q0Yv3wWzCI0twJCGTGSDzRuRdKvF7LTMk44z/uuBHZpU7uic/PrlZCUz0KdyiDmwUvV6bj3tw3BPWhp5mt7BQiJEMRUXOXLLuKivXhRTyoVUqB1jlV/cRWisMAplDjH9zVkj+RmLz6cVP7w6FefPb62Izth7CQQx5cmE5S+MXta70ic6cJQ1GceDssSBywZnjpwxt2OFFKVExK4UmtoZN8FptZR7fzfcBuQxR6Siv4HHEtIXH9yef37e4jX5/xUW039L/lUIgfMfbm1f/uxLlhDWQP9Mtl8zK/pgeYgTrWLR0g1hQKx24EvA77527cjm/I4VUogVwKWCGU6zUFBIpdilrKgHukffcc0TRLY2jCKkDDRBRP3k3tpDX2yhiD4/azFZJKol9WX2YZUqpzn4QNp9nlL+RO3A7VnEHGVcObi1Rl0mdK6QUguICh6nkoWk6IhElE8Pi2zIjvz3f5m6hDj2xo512RhmI54N+RZAYbE+CNzx/xa2Zjr3pWmLcIDH9p2iWX8a3Kfc71MIHGG5rRkfh195Fo874kIHvtG/rRaEWJz/69FN+x0sJCQXO5RYJg1xMYtVlBA5a/yEU2GUjXz5kqGStomTwm/ajSXGixIX2kurczdiWRPK2YA5YRGWidaYgZnaZZdbB45x4DiL509GGmTDageucMQ5L32q/Ie7X5a4d6X4z3vH3h/rXCHlcUANJ080IDsLceE1UqCQCX50Ie3YVyOLix30DHhjsbthra9fIRP7/MHeuKmJKOdoYd56MS0p6/BylVMtbyxKtVWkDr4xi3QWma6tbqXq/bsm/Pv924/r4g4WkkMewVkAk4a0mN0uih0KWQ5hVCHhoBBnpYLZtMYztUvz7xWK11g0LW7Ooc1f0cL6Gj6LTHg91mlKeZtS901SMv75wAWGSwe3Zoky+MKC8QlomI4VUlSjBxWJjzVYKVmxXhqSgsdeAowipChxQDQj0+qYhGQ4OUrDpscUsebTK4o7oJ7NIoYwAXY34UTgwzI7FGtfwywHvgs+P5vKfVShssZ8ZmjizuKdK6TYvRblQgF1dkLB131Ye6JesWNdRiw7TpW/LAobG8a8x6JbAPU6Cm1sD1OTCfAq4OuG/SiSxLYB6lP+IeCXwJlYNyDi0C9me1bDd9mxQpLpUVbY5FlISGfyFFla+He2R2lDsAJZU36DsYXUHKeGZvgEIpgCfBaxX3slRD65xXcB5wBXIK0EmO0dCxfdsULC9FCwfRYJ0PD7OJApo2AMBWOON0KUCtkAxnOtCorA5FsRTcDwCsGhbZ/G2QuAi4ELLR6TgczMpriIoJOFBGUgajRhVH0yVmhESokE7im4RsqNASN0eBsJSq3vU40HD9afY9OEJNgLaE/urdy1aw3wY+BsObvDCpncnFFofTpZSBWK/nh5+ELDJlujQGHHyNEd9ZRPl9rwGziwVg8NoLqQmjNFnEmLh6P6OigFfgucBfzcaBCFpgtomE4WUokC8/L6L1VISIgI6GnU1FC/bixjgCj+G2zU/E3h9Y1UvIy1FDimZzwYmfnAV4FLjRYLM8Nr+Di7t6zWzhVSbvou+uPVKCQkR6ARzmebAF7v3+uRb0ZiRFTIJijleQTGGi1cH9kbqGS9S5rj6yYqTSlnPYYfscwy4LvABRb3yRBkzshaMwqtT+cKCUdAUT+0YkIyAagUnIhsMGLM0cLh/ywjDgR2bf2yWwVfSMbNcxpt6ohUn8ZVgV8Ac4EbgXjtOqgt2cc6WkjU5/UFkDKPuh06rgIC9bNxCrisGvB/hYV5GRlCvIr8BLj3ILUjzU4ztNosITVrigi2BXcCZwM/tljVCkPCeNiMhWQ25oM2jiIColyoDGwgyTPGenfEMcCHEc8vclrM+o0cx00WTGs2Oc5vo2IDPA5cBFxs8YQMIYMzmmTOniidLCRR0Dksv7aAY4OaYQyQwduDTwFOAPYcvqumdM78qNMxp68ucJT0ekz+iJQbQFcBPwTOlbO7rODJGoXWp2OFVPxtLcBZVGQmkW9kNpwfrX5dGfg8Yoci+zljkDFGchUAue7827CclDsFNIVG1muG3AL7G/J10C+Bqltozp4oHSsk2RUKOWIZIEuLneoiKGpVIxjt1MKpUQys3Mh3isc8uVlrG9dnouN9IgZzD3Ae8H2k5dgdI6BhOlZIQF8TysgKBhM1ZUe/pesLsRI3P+BuBJplJNjomy1/cRnMQuASYJ6DHlJmOlFE0NlC6i3sdV3Q87teeXFnuxZi85hgSRtqattjkN0P/BQ4W/atllJlnSmgYTpXSCrqmpMnTnQR32erQr7f05nkC5ffgwsdOD1OWpp8ZDiiGbiFfB10NdBvqaMFNEznCqnwxp0B0lAgh77x84Ft2+7uP268Gvh50wIlxqZ1D8FGeXKVrwGXQO72AWa2d2pZtc2kc4XkuitJsQSkyQ5qbNZT90DYE1qalL1x8vu7HnHL7Da4wDSR9dZIhjxK9TLgAgfuyRMDdPY0biQ6V0gU9ckS4Li3wZBHmbLFm1AztmBagRcDZzkPE9iEWDt6DmH+B5gr9BvjWNnk7wc1SicLqaBHAQBJnFuvJ8QcLcL4ZcAbm9CGppKvJagC/2G4IRpHKtrCJpsm8RUtInfZ8l3kbj1XIFa5AzZUi9K5QirqmiODid+X7Tehy+bkGW5KgmMQzyvUhiZTX5APAF8GLhCkp3vjiToaD0RqOsJcDlyEeHQ4wGR2006mnDw6VkhGhU9csybmsDpHC+n1KlU14++Aozul/w2PKLKfBL4EfAOoTuAtXjTBSrOwxZ/yfOj1ZCObCR0rJDVnI3Rcbg1ztGh4BJtS1YyPAJ9DzCxaf1GG3wHCVcy1wJcDvjlDnshUqDnOsc0xf+cpAsUZm5GIoIOFVI9HoqAD+JgXf4WF+TZjLqI9gU9bfADU2wnvb+EhzO+ArwM/RazKPPF9lebcS9GYJjY78axPBwupcOYbgMr3w+2MtE6ao4X10CBvg3kfcArSyyZbQLmDsxPBrcA84GpLy2XDZjYd2pzYfIWU07MX922QtGqO6qOQmSr8FuAk4K8slSdbRGDL3EYeZ3MlYkm+ntj09lW2NDpWSEUTVddzvlV+wyEAzAkL8z/aU2TeCBwPvAVpyvDXJxPDPYJvAt+1eKqeiaEroE2EjhTSV3gaF45FE8iVAUp1EdGH/VesFRDTJ18+gH0f8C2h7yMehc3PorUl0JFCMgrYpWJaMuS52HoQbwA+jngbqK0HV41IHpIzH/g2cFmm8HDoroE2aTpSSOTro4JOqwL7xeSOkO8EZjbJDNw4uSXhYeA7wHeSUPpLKUsIzrpTuE2czhRSwcSM68rR/sD+64ptP+vuwY+TO2d+O3N2X1BwKUs2JQF1wDy4c+loIU12M4qw1hsBnsL+AXCx8J+NskDn5BqYAG3KELdp0plCynfRO8AcPXGGw6RlFgM/Ai4E7iIPMtwUBdRlHHSmkOoZThs9iWKyyI9D9TLgKnIB3Y4Ud2qegS7No3OFpA5t24gYzArl4dFfA98CqgH0ZAmf6iwn8i4toDM7a55PrhnxSO1gNXAtMA9zE6IK5Jupk5T1s0v76Uwhte3coEYxwADmOmCe4XrBQN2bgtlsGnkGujSPjuysVqemwTKYIfKMn18DrrW0RvniiE0sd0KXJtKRQho+arFTQqQBsGPgZnIBXWOxQoZgc0Ybjw/p0pl0pJDI9dO84z8K4RT4PbkV7irEstwju+tQ2mUdXSGNQH0vKMPcRS6gHxktytPodv3hujyXjhSSmnr6wQTJkxX+mTwvwg8sLZCN5O4aqMuodKSQvPYk8PZoqZ7iCvADwLeAyywe1fpBdd01UJcx6EghUT8JvF1DkuAR8CXAdyjrL8TuroG6TIjOFJKVAIOtdREymAXAZaCLS8H3JZlMzd2N1C4TpjOFBAPAopaIKJ/CLSY/PvFC4z8KZUkD2Xm6dBmmI4UkGDR+Yu3/FcT1f8usAH4CzMP+PUHJ2rDu7hqoSwE6UkgYI+5tRtJq5wLqR1wLXADcCAwhETJx+maQLrfL5NORQjqDWcxh4e+BVRQ7VqUm8xvggnqm0oHhD7rTuC7NpCOFVOdPwO3AmyZ+qTPg95ivgq6yvGL4MJGugLq0go4VktAq469hDkBMGc81tjPlArwIcTloEXTTW3VpPR0rJCvDDj8RnId9KtJzDh5bu5EqDwB3CL4HXGWxQOQfdr0RurSDjhXS7Gwn5mjRIPAF4HHsjwG7A31AClot/BhwM+bn5If4roCuQ2lrcNET4jdrOlZIALM9izlatMbSubK/D7wY2BEYIDePL3QULVeW1ocnMTvrTuFaxLiOyNlS6WghQV1MXgRiCfCsk5WF0hQZzqDrD9dl8uh4IUH9aMSuSArg+onUHRMmudnRIcFzXVpM9zXUYrpC6tKlCXSF1KVLE+gKqUuXJtAV0pZB0oQyun1lDDYJq12XghQ9/DCnK6Qx6D6cLYAmmeyaMapttnSFtAWgtftIjWKgntO8y4h0hbQlYFZhNz4wmQxY2rwGbX50hbRl8BRiqMD1/ZCfuN5lZLpC2jJ4GFhc4PongIea1JbNkq6Qtgj8BOYPND67uwlY1MQGbXZ0hbQFIFQFrgDiiV/tVeSpy7phFGPQFdIWgPMw4mvIR5YJXGgw/w38Fnc9x8eiK6QtgNnZTlgsA/4Ne+H4JngGuBf4D0sDs7tpy8akK6QthKkZyL4e+IzsxWNt09aPMHgQON09ujtyd1a3MbpC2kI4kVlYZKDvAB/D3IRd28AAYYM9IPunwIeSUvwLDWWc7p0nq9mbDN2J7xbGHC3CMjI7A+8EDgVmkQ9EjwM/A35meEZ005iNl/8PFmyuaENfjNoAAAAASUVORK5CYII=" alt="WPF">
+  <button id="nav-abrir" type="button" aria-controls="nav-rail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
   <button class="nav-icon-btn active" id="nav-projetos" data-tooltip="Projetos" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M7 12.5h10"/><path d="M7 15.5h6"/></svg>
   </button>
@@ -5413,6 +5699,7 @@
       <text x="12" y="18.6" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" stroke="none" font-family="Inter, system-ui, sans-serif">27</text>
     </svg>
   </button>
+  <div id="nav-p27-sub"></div>
   <button class="nav-icon-btn" id="nav-members2" data-tooltip="CRM" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="8" r="4"/>
@@ -5731,7 +6018,8 @@
 <!-- 2027 (27/11, Karina): cópia da Projetos (prefixo p27-), começa vazia, dados na
      seção projetos_2027. Só na WPF, só no login da Karina. Bloco JS "2027". -->
 <div id="p27-view" class="content-view hidden">
-  <div id="p27-wrap">
+  <div id="q27"></div>
+  <div id="p27-wrap" hidden>
     <div class="p27-topo">
       <div class="p27-topo-esq">
         <div class="p27-logo" aria-label="WPF"></div>
@@ -14270,6 +14558,206 @@ applyRolePermissions();
 
 
 
+// 2027 (23/12, Karina): telas dos projetos. A base é a visualização que o Leo definiu no plano dele
+// (Objetivos e ações, Quadro, Linha do tempo, Por mês, detalhe ao lado); por cima, Visão geral e Operação.
+// Todo projeto usa a mesma estrutura. Só desenha: quem lê e grava é a "api" que chega de fora.
+function telas2027(raiz, api) {
+  const e = s => String(s ?? "").replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
+  const MS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const MN = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+  const ST = { detalhar: "Falta detalhar", naoiniciado: "A fazer", andamento: "Em andamento", bloqueado: "Bloqueada", finalizado: "Pronta", cancelado: "Cancelada" };
+  const VIS = [["lista", "Objetivos e ações"], ["quadro", "Quadro"], ["tempo", "Linha do tempo"], ["mes", "Por mês"]];
+  const IA = "Agente de IA", DIA = 864e5;
+  const dt = s => new Date(s + "T12:00"), iso = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+  const mais = (s, n) => iso(new Date(+dt(s) + n * DIA)), dm = d => d ? d.slice(8, 10) + "/" + d.slice(5, 7) : "";
+  let P = [], AC = {}, ET = {}, TM = {}, H = "", SEG = "";
+  let tela = "geral", vis = "lista", quem = "", busca = "", ab = new Set(), abre = new Set(), mAb = null, oP = "", oQ = "", detId = "", arma = "";
+  raiz.classList.add("q27");
+  raiz.innerHTML = `<div class="miolo"></div><dialog aria-label="Detalhe"></dialog>`;
+  const miolo = raiz.querySelector(".miolo"), dlg = raiz.querySelector("dialog"), menu = api.menu();
+
+  function ler() {
+    H = iso(new Date()); SEG = mais(H, -((dt(H).getDay() + 6) % 7));
+    P = api.projetos(); AC = {}; ET = {}; TM = {};
+    P.forEach(p => p.temas.forEach(t => { t.pj = p; TM[t.id] = t; t.et.forEach(x => { x.t = t; ET[x.id] = x; x.a.forEach(a => { a.et = x; a.f = a.s === "finalizado"; AC[a.id] = a; }); }); }));
+  }
+  const viva = a => a.s !== "cancelado", at = t => t.et.flatMap(x => x.a).filter(viva), ap = p => p.temas.flatMap(at);
+  const fe = l => l.filter(a => a.f).length, late = a => !a.f && viva(a) && !!a.d && a.d < H, and = a => a.s === "andamento" && !late(a);
+  const pc = l => { const v = l.length ? fe(l) / l.length * 100 : 0; return v > 0 && v < 1 ? 1 : Math.floor(v); };
+  // Cores de status, sempre as mesmas: verde pronta, amarelo em andamento, vermelho atrasada, cinza a fazer.
+  const partes = l => [["ok", fe(l)], ["an", l.filter(and).length], ["at", l.filter(late).length]].map(([c, n]) => n ? `<i class="${c}" style="width:${n / l.length * 100}%"></i>` : "").join("");
+  const bar = l => `<span class="bar">${partes(l)}</span>`;
+  const est = l => l.length && fe(l) === l.length ? ["finalizado", "Pronta"] : l.some(late) ? ["atrasado", "Atrasada"] : l.some(a => a.f || a.s === "andamento") ? ["andamento", "Em andamento"] : ["naoiniciado", "A fazer"];
+  const pil = l => { const [c, n] = est(l); return `<span class="pil s-${c}">${n}</span>`; };
+  const curto = n => n === IA ? n : String(n || "").split(" ")[0];
+  const ini = n => n === IA ? "IA" : String(n).split(/\s+/).map(x => x[0]).slice(0, 2).join("").toUpperCase();
+  const av = n => `<span class="av${n === IA ? " ia" : ""}" title="${e(n)}">${e(ini(n))}</span>`;
+  const gente = l => { const g = [...new Set(l.flatMap(a => a.p))]; return `<span class="avs">${g.map(av).join("")}</span>`; };
+  const quando = a => dm(a.d) || (a.f ? "" : a.q || "sem data");
+  const sem = (l, k) => { const a = mais(SEG, k * 7), b = mais(a, 6); return l.filter(x => x.f && x.fe >= a && x.fe <= b); };
+  // Dependência escrita como no plano ("1.A e 1.B", "a troca definida em 1.A2"), sempre dentro do mesmo projeto.
+  const RX = /([0-9A-Z]+\.[A-F])(\d?)/g;
+  const deps = x => [...String(x.dep).matchAll(RX)].map(m => [x.t.pj.temas.flatMap(t => t.et).find(y => y.num === m[1]), m[2]]).filter(m => m[0]);
+  const falta = x => deps(x).filter(([y, n]) => y.a.some(a => viva(a) && !a.f && (!n || a.num.startsWith(y.num + n)))).map(m => m[0]);
+  const depNome = x => String(x.dep).replace(RX, (m, k) => { const y = x.t.pj.temas.flatMap(t => t.et).find(z => z.num === k); return y ? y.n : m; });
+  const atual = t => t.et.find(x => x.a.some(a => viva(a) && !a.f)), prox = l => l.filter(a => !a.f && viva(a) && a.d >= H).sort((x, y) => x.d.localeCompare(y.d))[0];
+  const datas = x => x.a.map(a => a.d).filter(Boolean).sort();
+  const jan = x => { if (x.j) return x.j.split(",")[0].replace(/^(\d\d\/\d\d) a /, "$1 – "); const d = datas(x); return d.length ? dm(d[0]) + " – " + dm(d[d.length - 1]) : ""; };
+  const lims = x => { const m = [...String(x.j).matchAll(/(\d\d)\/(\d\d)/g)].map(y => `2027-${y[2]}-${y[1]}`); if (m.length) return [m[0], m[1] || "", /a partir|depois/.test(x.j)]; const d = datas(x); return [d[0] || H, d[d.length - 1] || H, false]; };
+  const res = l => { const x = l.filter(late).length; return `${fe(l)} de ${l.length} prontas${x ? ` · <span class="late">${x} ${x > 1 ? "atrasadas" : "atrasada"}</span>` : ""}`; };
+  const limpo = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const passa = a => viva(a) && (!quem || a.p.includes(quem)) && (!busca || limpo([a.num, a.n, a.c, a.g, a.et.n].join(" ")).includes(limpo(busca)));
+  const seta = `<svg class="sx" viewBox="0 0 10 10" fill="currentColor"><path d="M2 0l7 5-7 5z"/></svg>`;
+  const ck = a => `<button type="button" class="ck" role="checkbox" aria-checked="${a.f}" aria-label="Marcar como pronta: ${e(a.n)}" data-ck="${e(a.id)}"><svg viewBox="0 0 10 10" fill="none" stroke="#fff" stroke-width="2"><path d="M1.5 5.2l2.4 2.4 4.6-5"/></svg></button>`;
+  const sel = (a, real) => { const z = !real && late(a); return `<select class="st s-${z ? "atrasado" : a.s}" data-st="${e(a.id)}" aria-label="Status">${z ? `<option value="" selected hidden>Atrasada</option>` : ""}${Object.entries(ST).map(([k, v]) => `<option value="${k}"${!z && k === a.s ? " selected" : ""}>${v}</option>`).join("")}</select>`; };
+  const ex = p => p.ex ? `<span class="ex">exemplo</span>` : "";
+
+  // ── Visão geral: todo projeto pelos mesmos pontos ──
+  const barras = p => { const l = ap(p), v = [-5, -4, -3, -2, -1, 0].map(k => sem(l, k).length), m = Math.max(1, ...v); return `<div class="sm" role="group" aria-label="Ações prontas por semana">${v.map((n, i) => { const d = dm(mais(SEG, (i - 5) * 7)); return `<button type="button" data-sem="${i - 5}" data-sp="${e(p.id)}" title="Semana de ${d}: ${n} ${n === 1 ? "pronta" : "prontas"}"><b>${n || ""}</b><i style="height:${n ? Math.max(6, n / m * 38) : 2}px"${n ? "" : ` class="z"`}></i><span>${d}</span></button>`; }).join("")}</div>`; };
+  function geral() {
+    const ou = api.outros();
+    return `<div class="topo"><div><h1>Visão geral</h1><p class="sub">Semana de ${dm(SEG)} a ${dm(mais(SEG, 6))}</p></div></div>` + P.map(p => {
+      const l = ap(p), s = sem(l, 0).length, a = sem(l, -1).length, x0 = l.filter(late).length;
+      return `<section class="card pj"><header><div class="tt"><h2><button type="button" data-p="${e(p.id)}">${e(p.nome)}</button>${ex(p)}</h2><span class="big">${pc(l)}%</span></div><dl class="kp"><div><dt>Prontas</dt><dd>${fe(l)}<small> de ${l.length}</small></dd></div><div><dt>Andou na semana</dt><dd>${s ? "+" + s : 0}<small> antes ${a ? "+" + a : 0}</small></dd></div><div><dt>Falta</dt><dd>${l.length - fe(l)}</dd></div><div><dt>Atrasadas</dt><dd${x0 ? ` class="late"` : ""}>${x0}</dd></div></dl>${barras(p)}</header>
+      <div class="tb"><div class="tr0 cab"><span>Objetivo</span><span>Andamento</span><span>Semana</span><span>Atrasadas</span><span>Resultado</span><span>Etapa atual</span></div>${p.temas.map(t => { const k = at(t), w = sem(k, 0).length, x = k.filter(late).length, c = atual(t), n = c && prox(c.a), r = t.res; return `<button type="button" class="tr0" data-vai="${e(t.id)}"><span class="nm">${e(t.n)}</span><span class="an">${bar(k)}<em>${fe(k)}/${k.length}</em></span><span class="nu" data-z="${w}" data-l="na semana">${w ? "+" + w : "0"}</span><span class="nu${x ? " late" : ""}" data-z="${x}" data-l="${x === 1 ? "atrasada" : "atrasadas"}">${x}</span><span class="rs">${r ? `<b>${r.v} de ${r.de}</b> ${e(r.t[0].toLowerCase() + r.t.slice(1))}` : `<span class="mu">sem resultado definido</span>`}</span><span class="ea">${c ? e(c.n) + (n ? `<small>próximo prazo ${dm(n.d)}</small>` : "") : "Concluído"}</span></button>`; }).join("")}</div></section>`;
+    }).join("") + (ou.length ? `<button type="button" class="lk mais" data-outros>${ou.length} projetos sem plano detalhado</button>` : "");
+  }
+
+  // ── Operação: o que está aberto, em ordem de urgência ──
+  const lop = (a, mot) => `<div class="ln op${a.f ? " f" : ""}">${ck(a)}<span class="cn"><button type="button" class="no" data-det="${e(a.id)}">${e(a.n)}</button><small>${e(mot || a.et.t.pj.nome + " · " + a.et.t.n)}</small></span>${sel(a)}${gente([a])}<span class="dt${late(a) ? " late" : ""}">${e(quando(a))}</span></div>`;
+  function operacao() {
+    const td = P.filter(p => !oP || p.id === oP).flatMap(ap).filter(a => !oQ || a.p.includes(oQ)), abr = td.filter(a => !a.f), fs = mais(SEG, 6), fp = mais(SEG, 13), fm = mais(H, 31), g = { at: [], sm: [], px: [], ms: [], es: [], ev: [], dp: [] };
+    for (const a of abr.slice().sort((x, y) => (x.d || "9").localeCompare(y.d || "9"))) { if (late(a)) g.at.push(a); else if (falta(a.et).length) g.es.push(a); else if (!a.d) g.ev.push(a); else if (a.d <= fs) g.sm.push(a); else if (a.d <= fp) g.px.push(a); else if (a.d <= fm) g.ms.push(a); else g.dp.push(a); }
+    const blo = (k, n, l, o = {}) => { if (!l.length && !o.fixo) return ""; const x = abre.has(k), max = o.fecha ? (x ? l.length : 0) : x ? l.length : 8; return `<section class="gr"><header><h3${o.r && l.length ? ` class="late"` : ""}>${n} <small>${l.length}</small></h3>${o.fecha || l.length > 8 ? `<button type="button" class="lk" data-ab="${k}">${x ? "Mostrar menos" : o.fecha ? "Ver" : "Ver todas"}</button>` : ""}</header>${max || !l.length ? `<div class="card">${l.slice(0, max).map(a => lop(a, o.m && o.m(a))).join("") || `<p class="vz">Nada aqui.</p>`}</div>` : ""}</section>`; };
+    const fz = td.filter(a => a.f && a.fe >= SEG), gt = [...new Set(P.flatMap(ap).flatMap(a => a.p))].sort();
+    return `<div class="topo"><div><h1>Operação</h1><p class="sub">${abr.length - g.es.length - g.ev.length} para fazer · ${g.es.length} esperando outra etapa · ${fz.length} ${fz.length === 1 ? "pronta" : "prontas"} nesta semana</p></div><div class="ctl"><select data-fo="p" aria-label="Projeto"><option value="">Todos os projetos</option>${P.map(p => `<option value="${e(p.id)}"${p.id === oP ? " selected" : ""}>${e(p.nome)}</option>`).join("")}</select><select data-fo="q" aria-label="Responsável"><option value="">Todo mundo</option>${gt.map(q => `<option value="${e(q)}"${q === oQ ? " selected" : ""}>${e(curto(q))}</option>`).join("")}</select></div></div>` +
+      blo("at", "Atrasadas", g.at, { r: 1, fixo: 1 }) + blo("sm", "Esta semana", g.sm, { fixo: 1 }) + blo("px", "Semana que vem", g.px, { fixo: 1 }) + blo("ms", "Próximos 30 dias", g.ms) + blo("dp", "Mais para frente", g.dp, { fecha: 1 }) + blo("es", "Ainda não precisa: espera outra etapa", g.es, { fecha: 1, m: a => "espera " + falta(a.et).map(x => x.n).join(" e ") }) + blo("ev", "Só quando acontecer, ou de rotina", g.ev, { fecha: 1 }) + blo("fz", "Prontas nesta semana", fz, { fecha: 1 });
+  }
+
+  // ── Projeto: as quatro visões do plano ──
+  const acao = (a, ult) => `<div class="g5 ac${a.f ? " f" : ""}"><span class="n1">${ck(a)}<button type="button" class="no" data-det="${e(a.id)}">${e(a.n)}</button></span><span class="pe">${a.p.map(n => av(n) + `<em>${e(curto(n))}</em>`).join("")}</span><span class="dt${late(a) ? " late" : ""}">${e(quando(a))}</span><span class="pq">${e(ult ?? a.c)}</span>${sel(a)}</div>`;
+  function lista(p) {
+    const fil = !!(quem || busca);
+    const c = p.temas.map(t => {
+      const l = at(t).filter(passa); if (fil && !l.length) return "";
+      const k = at(t), o = fil || ab.has(t.id);
+      return `<section class="card ob"><div class="oh"><button type="button" class="tg" data-ab2="${e(t.id)}" aria-expanded="${o}">${seta}<span><b>${e(t.nome)}</b><small>${e(t.meta)}</small></span></button><span class="op1">${bar(k)}<em>${fe(k)}/${k.length}</em></span><button type="button" class="lk" data-det="${e(t.id)}">Detalhe</button></div>` + (o ? `<div class="g5 cab"><span>Etapa e ação</span><span>Responsável</span><span>Prazo</span><span>Pronto quando</span><span>Situação</span></div>` + t.et.map(x => {
+        const v = x.a.filter(passa); if (fil && !v.length) return "";
+        const xo = fil || ab.has(x.id), w = x.a.filter(viva); let g = null;
+        return `<div class="g5 et"><button type="button" class="n1 tg" data-ab2="${e(x.id)}" aria-expanded="${xo}">${seta}<span class="num">${e(x.num)}</span><b>${e(x.n)}</b></button>${gente(w)}<span class="dt">${e(jan(x))}</span><button type="button" class="pq no" data-det="${e(x.id)}">${e(x.e)}</button><span class="pil qt s-${est(w)[0]}" title="${est(w)[1]}">${fe(w)} de ${w.length}</span></div>` + (xo ? v.map(a => { const h = a.g && a.g !== g ? `<p class="pa">${e(a.g)}</p>` : ""; g = a.g; return h + acao(a); }).join("") : "");
+      }).join("") : "") + `</section>`;
+    }).join("");
+    return c || `<p class="vz">Nenhuma ação com esse filtro.</p>`;
+  }
+  function quadro(p) {
+    return `<div class="scx"><div class="qd" style="--n:${p.temas.length}">` + p.temas.map(t => `<section><h3>${e(t.nome)}</h3>` + t.et.map(x => { const v = x.a.filter(passa), w = x.a.filter(viva); return v.length ? `<button type="button" class="card" data-det="${e(x.id)}"><b>${e(x.n)}</b><span>${e(x.e)}</span>${bar(w)}<span class="ro"><span>${e(jan(x))}</span><span>${fe(w)}/${w.length}</span></span>${pil(w)}</button>` : ""; }).join("") + `</section>`).join("") + `</div></div>`;
+  }
+  function tempo(p) {
+    const xs = p.temas.flatMap(t => t.et).filter(x => x.a.length); if (!xs.length) return `<p class="vz">Ainda sem etapas.</p>`;
+    const mm = d => +d.slice(0, 4) * 12 + +d.slice(5, 7) - 1, a = Math.min(...xs.map(x => mm(lims(x)[0]))), z = xs.some(x => lims(x)[2]) ? 2027 * 12 + 11 : Math.max(...xs.map(x => mm(lims(x)[1] || lims(x)[0]))), N = z - a + 1, pos = d => (mm(d) - a + (+d.slice(8, 10) - 1) / 31) / N * 100;
+    const hj = mm(H) >= a && mm(H) <= z ? `<u style="left:${pos(H)}%" title="Hoje"></u>` : "";
+    return `<div class="card tl"><div class="r m"><span></span><span class="tk">${Array.from({ length: N }, (_, i) => `<i style="left:${i / N * 100}%">${MS[(a + i) % 12]}</i>`).join("")}</span></div>` + p.temas.map(t => { const es = t.et.filter(x => x.a.some(passa)); return es.length ? `<div class="r t"><span>${e(t.nome)}</span><span class="tk"></span></div>` + es.map(x => { const [i, f, s] = lims(x), w = x.a.filter(viva); return `<button type="button" class="r" data-det="${e(x.id)}"><span>${e(x.n)}</span><span class="tk" title="${e(jan(x))}">${s ? `<span class="c" style="left:${pos(f || i)}%"></span>` : ""}${f ? `<span class="b" style="left:${pos(i)}%;width:${Math.max(1.2, pos(f) - pos(i) + .3)}%">${partes(w)}</span>` : ""}${hj}</span></button>`; }).join("") : ""; }).join("") + `</div><p class="leg"><i class="ok"></i>Pronta<i class="an"></i>Em andamento<i class="at"></i>Atrasada<i></i>A fazer<i class="tr"></i>Continua o ano todo</p>`;
+  }
+  function mes(p) {
+    const l = ap(p).filter(passa), gs = [...new Set(l.map(a => a.d.slice(0, 7)).filter(Boolean))].sort().map(k => [k, MN[+k.slice(5) - 1] + (k.startsWith("2027") ? "" : " de " + k.slice(0, 4)), l.filter(a => a.d.startsWith(k)).sort((x, y) => x.d.localeCompare(y.d))]);
+    const sd = l.filter(a => !a.d && !a.f); if (sd.length) gs.push(["sd", "Com prazo a cada caso ou todo mês", sd]);
+    if (!gs.length) return `<p class="vz">Nenhuma ação com esse filtro.</p>`;
+    if (!mAb) { const k = gs.find(g => g[2].some(a => !a.f)) || gs[0]; mAb = new Set([k[0]]); }
+    return gs.map(([k, n, v]) => { const o = !!busca || mAb.has(k), q = [...new Set(v.flatMap(a => a.p))].map(x => [x, v.filter(a => a.p.includes(x)).length]).sort((a, b) => b[1] - a[1]); return `<section class="card ob"><div class="oh"><button type="button" class="tg" data-mes="${k}" aria-expanded="${o}">${seta}<span><b>${n}</b><small>${res(v)}</small></span></button><span class="cg">${q.map(([x, c]) => av(x) + `<em>${c}</em>`).join("")}</span></div>${o ? v.map(a => acao(a, a.et.n)).join("") : ""}</section>`; }).join("");
+  }
+  function projeto(p) {
+    const l = ap(p), cs = Object.entries(l.reduce((o, a) => (a.p.forEach(n => { o[n] = (o[n] || 0) + 1; }), o), {})).sort((a, b) => b[1] - a[1]);
+    const tudo = p.temas.flatMap(t => t.et).some(x => ab.has(x.id));
+    return `<div class="topo"><div><h1>${e(p.nome)}${ex(p)}</h1><p class="sub">${res(l)}</p></div><div class="seg" role="group" aria-label="Visões">${VIS.map(([k, n]) => `<button type="button" data-vis="${k}" aria-pressed="${vis === k}">${n}</button>`).join("")}</div></div>
+    <div class="fl"><div class="gt" role="group" aria-label="Filtrar por responsável">${cs.map(([n, c]) => `<button type="button" data-quem="${e(n)}" aria-pressed="${quem === n}">${av(n)}${e(curto(n))} <em>${c}</em></button>`).join("")}</div><span class="fd">${vis === "lista" ? `<button type="button" class="lk" data-tudo>${tudo ? "Fechar etapas" : "Abrir etapas"}</button>` : ""}<input type="search" class="bs" placeholder="Buscar ação" aria-label="Buscar ação" value="${e(busca)}"></span></div>` + { lista, quadro, tempo, mes }[vis](p);
+  }
+
+  // ── Detalhe ao lado ──
+  const dl = l => `<dl>${l.filter(x => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+  const result = r => `<h4>Resultado</h4><div class="fg"><div class="p"><b>${r.v}<small> de ${r.de}</small></b><span>${e(r.t)}</span></div>${(r.ex || []).map(x => `<div><b>${e(x[0])}</b><span>${e(x[1])}</span></div>`).join("")}</div>${r.lin && r.lin.length ? r.lin.map(c => `<div class="pl"><b>${e(c.n)}</b><span class="${c.al ? "late" : ""}">${e(c.s)}</span>${c.d ? `<small>${e(c.d)}</small>` : ""}</div>`).join("") : ""}<p class="ft">${r.f ? "Fonte: " + e(r.f) + ". " : ""}${e(r.nota || "")}</p>`;
+  function detalhe(id) {
+    const a = AC[id], x = ET[id], t = TM[id]; let h = "";
+    detId = id;
+    if (a) h = `<h2>${e(a.n)}</h2>` + dl([["Status", sel(a, true)], ["Responsável", `<span class="pes">${[...new Set(api.pessoas().concat(a.p))].map(n => `<button type="button" data-pe="${e(n)}" aria-pressed="${a.p.includes(n)}">${av(n)}${e(curto(n))}</button>`).join("")}</span>`], ["Prazo", `<input type="date" data-ed="d" value="${e(a.d)}">${!a.d && a.q ? ` <small>${e(a.q)}</small>` : ""}${late(a) ? ` <span class="late">atrasada</span>` : ""}`], ["Pronto quando", `<textarea data-ed="c" rows="2">${e(a.c)}</textarea>`], ["Nome", `<textarea data-ed="n" rows="2">${e(a.n)}</textarea>`], ["Objetivo", `<button type="button" class="lk" data-det="${e(a.et.t.id)}">${e(a.et.t.nome)}</button>`], ["Etapa", `<button type="button" class="lk" data-det="${e(a.et.id)}">${e(a.et.num + " " + a.et.n)}</button>`], ["Parte", e(a.g)], ["Repete", e(a.et.r)], ["Depende de", e(depNome(a.et))], ["Número", e(a.num)]]) + `<button type="button" class="ax" data-ax>Excluir ação</button>`;
+    else if (x) { const w = x.a.filter(viva); h = `<h2>${e(x.n)}</h2>` + dl([["Entrega", e(x.e)], ["Quando", e(x.j || jan(x))], ["Progresso", `${fe(w)} de ${w.length} prontas`], ["Repete", e(x.r)], ["Depende de", e(depNome(x))], ["Objetivo", `<button type="button" class="lk" data-det="${e(x.t.id)}">${e(x.t.nome)}</button>`]]) + `<h4>${w.length} ações</h4>${w.map(a => `<div class="ln mi${a.f ? " f" : ""}">${ck(a)}<button type="button" class="no" data-det="${e(a.id)}">${e(a.n)}</button>${gente([a])}</div>`).join("")}<form class="nv"><input name="n" placeholder="Nova ação nesta etapa" aria-label="Nova ação"><button class="fe">Criar</button></form>`; }
+    else if (t) h = `<h2>${e(t.nome)}</h2>` + dl([["Meta", e(t.meta)], ["Quando", e(t.quando)], ["Progresso", `${fe(at(t))} de ${at(t).length} prontas`]]) + (t.res ? result(t.res) : "") + (t.ctx.length ? `<h4>De onde cada país parte</h4>${t.ctx.map(c => `<p><b>${e(c.nome)}.</b> ${e(c.situacao)}<small>Por onde entra: ${e(c.entrada)}</small></p>`).join("")}` : "") + `<h4>${t.et.length} etapas</h4>${t.et.map(y => { const w = y.a.filter(viva); return `<button type="button" class="ln mi2" data-det="${e(y.id)}"><span>${e(y.n)}</span><em>${fe(w)}/${w.length}</em></button>`; }).join("")}`;
+    else { fechar(); return; }
+    abrir(h);
+  }
+  function abrir(h) { dlg.innerHTML = `<button type="button" class="fe" data-x>Fechar</button>` + h; if (!dlg.open) dlg.showModal(); }
+  function fechar() { detId = ""; arma = ""; if (dlg.open) dlg.close(); }
+  dlg.addEventListener("close", () => { detId = ""; arma = ""; });
+
+  function pintar() {
+    ler();
+    const y = window.scrollY, bs = raiz.querySelector(".bs"), foco = bs && document.activeElement === bs ? bs.selectionStart : null;
+    if (tela !== "geral" && tela !== "op" && tela !== "outros" && !P.some(p => p.id === tela)) tela = "geral";
+    const ou = api.outros().length, it = (k, n, x) => `<button type="button" data-g="${e(k)}" ${tela === k ? `aria-current="page"` : ""}><span>${e(n)}</span>${x ? `<small>${x}</small>` : ""}</button>`;
+    if (menu) menu.innerHTML = it("geral", "Visão geral") + it("op", "Operação") + `<p>Projetos</p>` + P.map(p => it(p.id, p.nome, pc(ap(p)) + "%")).join("") + (ou ? it("outros", "Sem plano", ou) : "");
+    // No celular a barra de baixo não tem espaço pros projetos: a troca é por esta lista no topo.
+    const op = (k, n) => `<option value="${e(k)}"${tela === k ? " selected" : ""}>${e(n)}</option>`, troca = `<select class="troca" data-tela aria-label="Ir para">${op("geral", "Visão geral")}${op("op", "Operação")}<optgroup label="Projetos">${P.map(p => op(p.id, p.nome)).join("")}${ou ? op("outros", "Sem plano") : ""}</optgroup></select>`;
+    miolo.innerHTML = troca + (tela === "geral" ? geral() : tela === "op" ? operacao() : tela === "outros" ? `<div class="topo"><div><h1>Projetos sem plano</h1><p class="sub">Ainda sem objetivos, etapas e ações detalhadas.</p></div></div>` : projeto(P.find(p => p.id === tela)));
+    api.outrosVisivel(tela === "outros");
+    window.scrollTo(0, y);
+    if (foco !== null) { const n = raiz.querySelector(".bs"); if (n) { n.focus(); n.setSelectionRange(foco, foco); } }
+  }
+  const mudar = (id, patch) => { api.editar(id, patch); pintar(); if (detId && dlg.open) detalhe(detId); };
+  const ir = k => { tela = k; quem = ""; busca = ""; mAb = null; if (P.some(p => p.id === k) && !P.find(p => p.id === k).temas.some(t => ab.has(t.id))) P.find(p => p.id === k).temas.forEach(t => ab.add(t.id)); pintar(); window.scrollTo(0, 0); };
+  const tg = (s, k) => { if (s.has(k)) s.delete(k); else s.add(k); };
+
+  if (menu) menu.addEventListener("click", ev => { const b = ev.target.closest("[data-g]"); if (b) ir(b.dataset.g); });
+  raiz.addEventListener("click", ev => {
+    if (ev.target === dlg) { fechar(); return; }
+    const b = ev.target.closest("button"); if (!b || !raiz.contains(b)) return;
+    const s = b.dataset;
+    if ("x" in s) return fechar();
+    if ("ax" in s) { if (arma !== detId) { arma = detId; b.textContent = "Clique de novo para excluir"; return; } const id = detId; fechar(); api.excluir(id); return pintar(); }
+    if (s.pe) { const a = AC[detId]; if (a) mudar(detId, { p: a.p.includes(s.pe) ? a.p.filter(n => n !== s.pe) : a.p.concat(s.pe) }); return; }
+    if (s.ck) { const a = AC[s.ck]; mudar(s.ck, { s: a.f ? "naoiniciado" : "finalizado" }); const n = raiz.querySelector(`[data-ck="${CSS.escape(s.ck)}"]`); if (n) n.focus({ preventScroll: true }); return; }
+    if (s.det) return detalhe(s.det);
+    if (s.sem) { const p = P.find(p => p.id === s.sp), l = sem(ap(p), +s.sem); return abrir(`<h2>${e(p.nome)}, semana de ${dm(mais(SEG, s.sem * 7))}</h2>` + (l.length ? l.map(a => `<p>${e(a.n)}<small>${dm(a.fe)} · ${e(a.p.map(curto).join(", "))} · ${e(a.et.t.n)}</small></p>`).join("") : `<p>Nada ficou pronto nessa semana.</p>`)); }
+    if (s.vai) { const t = TM[s.vai]; vis = "lista"; t.pj.temas.forEach(o => ab.delete(o.id)); ab.add(t.id); ir(t.pj.id); return detalhe(t.id); }
+    if (s.g) return ir(s.g);
+    if ("outros" in s) return ir("outros");
+    if (s.p) return ir(s.p);
+    if (s.ab) tg(abre, s.ab); else if (s.ab2) tg(ab, s.ab2); else if (s.mes) tg(mAb, s.mes);
+    else if (s.vis) { vis = s.vis; mAb = null; } else if (s.quem) { quem = quem === s.quem ? "" : s.quem; mAb = null; }
+    else if ("tudo" in s) { const p = P.find(p => p.id === tela), xs = p.temas.flatMap(t => t.et), f = xs.some(x => ab.has(x.id)); p.temas.forEach(t => ab.add(t.id)); xs.forEach(x => f ? ab.delete(x.id) : ab.add(x.id)); }
+    else return;
+    pintar();
+  });
+  raiz.addEventListener("change", ev => {
+    const s = ev.target.dataset, v = ev.target.value;
+    if (s.st) { if (v) mudar(s.st, { s: v }); }
+    else if ("tela" in s) ir(v);
+    else if (s.fo) { if (s.fo === "p") oP = v; else oQ = v; pintar(); }
+    else if (s.ed && detId) { if (s.ed === "n" && !v.trim()) return; mudar(detId, { [s.ed]: v.trim() }); }
+  });
+  let tb = null;
+  raiz.addEventListener("input", ev => { if (!ev.target.classList.contains("bs")) return; busca = ev.target.value; clearTimeout(tb); tb = setTimeout(pintar, 200); });
+  raiz.addEventListener("submit", ev => { ev.preventDefault(); const n = ev.target.elements.n.value.trim(); if (!n || !ET[detId]) return; const id = api.criar(detId, n); pintar(); detalhe(id || detId); });
+  return { pintar };
+}
+// MENU ÚNICO (23/12, Karina): o menu de ícones abre e mostra os nomes; em 2027 ele traz os projetos dentro.
+// Entrar em 2027 abre; sair volta ao jeito que a pessoa deixou. No celular a barra de baixo continua igual.
+(function () {
+  const rail = document.getElementById("nav-rail"), n27 = document.getElementById("nav-p27"), bt = document.getElementById("nav-abrir");
+  if (!rail || !n27 || !bt) return;
+  let fixo = false, estava = false;
+  try { fixo = localStorage.getItem("wpf_menu_aberto") === "1"; } catch (e) {}
+  const por = v => {
+    if (rail.classList.contains("aberto") !== v) { rail.classList.toggle("aberto", v); setTimeout(() => window.dispatchEvent(new Event("resize")), 0); }
+    bt.setAttribute("aria-expanded", v); bt.setAttribute("aria-label", v ? "Recolher menu" : "Abrir menu"); bt.title = v ? "Recolher menu" : "Abrir menu";
+  };
+  bt.addEventListener("click", () => {
+    const v = !rail.classList.contains("aberto"); por(v);
+    if (!n27.classList.contains("active")) { fixo = v; try { localStorage.setItem("wpf_menu_aberto", v ? "1" : "0"); } catch (e) {} }
+  });
+  n27.addEventListener("click", () => { if (estava) por(!rail.classList.contains("aberto")); });
+  const ver = () => { const a = n27.classList.contains("active"); if (a !== estava) { estava = a; por(a || fixo); } };
+  new MutationObserver(ver).observe(n27, { attributes: true, attributeFilter: ["class"] });
+  por(fixo); ver();
+})();
 // ══════════════════════════════════════════════════════════════════════════
 // 2027 (27/11, Karina): CÓPIA do bloco PROJETOS abaixo, com prefixo p27-, seção
 // "projetos_2027", sem link direto/painel do dia (WhatsApp) e sem aviso ao CRM.
@@ -14480,6 +14968,11 @@ applyRolePermissions();
       // "Ação atual / próxima" (uma coluna) virou duas; o texto antigo fica em Ação atual.
       proximaAcao: String(e.proximaAcao || ""), // Ação atual saiu (Karina, 09/10)
       bloqueios: bloq,
+      // 23/12 (Karina): estrutura do plano do Leo — vale pra todo projeto.
+      numero: String(e.numero || ""), quando: String(e.quando || ""), repete: String(e.repete || ""), depende: String(e.depende || ""),
+      plano: String(e.plano || ""), projeto: String(e.projeto || ""),
+      contexto: (Array.isArray(e.contexto) ? e.contexto : []).filter(c => c && c.nome).map(c => ({ nome: String(c.nome), situacao: String(c.situacao || ""), entrada: String(c.entrada || "") })),
+      resultado: e.resultado && e.resultado.t ? { t: String(e.resultado.t), v: Number(e.resultado.v) || 0, de: Number(e.resultado.de) || 0, f: String(e.resultado.f || "") } : null,
       dependeDe: String(e.dependeDe || ""), // tarefa da qual esta depende (09/10)
       // Checklist e Histórico (08/10): em todas as linhas.
       checklist: (Array.isArray(e.checklist) ? e.checklist : []).filter(c => c && typeof c === "object")
@@ -15095,6 +15588,88 @@ applyRolePermissions();
     avisoPj(`${ids.length} linha${ids.length === 1 ? "" : "s"} dentro de “${nomeOu(achar(destId))}”. Ctrl+Z desfaz.`);
   }
 
+  // ══ 23/12 (Karina): telas dos projetos de 2027 ══
+  // A base é o plano do Leo: linhas com "plano" formam um projeto (Objetivo › Etapa › Parte › Ação).
+  // As linhas sem "plano" continuam na tabela de sempre, na tela "Sem plano".
+  const AGENTE27 = "Agente de IA"; // responsável do plano (não é login)
+  const DIA27 = 864e5, dm27 = d => d.slice(8, 10) + "/" + d.slice(5, 7);
+  function semProjecao(l) { const h = hojeLocal(); return (Array.isArray(l) ? l : []).filter(i => i && i.data && i.data <= h && !/^\s*\[(proje|cancelad)/i.test(i.texto || "")).sort((a, b) => (a.data + (a.criadoEm || "")).localeCompare(b.data + (b.criadoEm || ""))); }
+  function linhasDoPais27(pais) { // país dentro de "50 Federações Membros", na Projetos
+    let l = []; try { l = (projetosBridge && projetosBridge.get()) || []; } catch (e) {}
+    const raiz = l.find(x => /^50 Federa/i.test(x.nome || "")); if (!raiz) return null;
+    let achou = null; (function w(x) { (x.subtasks || []).forEach(y => { if (achou) return; if (String(y.nome).includes("@" + pais)) achou = y; else w(y); }); })(raiz);
+    return achou;
+  }
+  function situacaoPais27(pais, d) {
+    const reais = semProjecao(d && d.interacoes), ult = reais[reais.length - 1], no = linhasDoPais27(pais), h = hojeLocal();
+    const folhas = []; if (no) (function w(x) { (x.subtasks || []).forEach(y => (y.subtasks || []).length ? w(y) : folhas.push(y)); })(no);
+    const tent = folhas.filter(f => f.status === "finalizado" && f.finalizadoEm && /tentativa/i.test(f.nome)).sort((a, b) => a.finalizadoEm.localeCompare(b.finalizadoEm)).pop();
+    const abertos = l => l.filter(f => !["finalizado", "cancelado", "bloqueado"].includes(f.status) && f.endDate).sort((a, b) => a.endDate.localeCompare(b.endDate))[0];
+    const prox = abertos(folhas) || abertos((no && no.subtasks) || []);
+    const contato = [ult && ult.data, tent && tent.finalizadoEm].filter(Boolean).sort().pop() || "";
+    return { ult, contato, prox, venceu: !!(prox && prox.endDate < h) };
+  }
+  const NOMES27 = { "United States of America": "EUA", "United Kingdom": "Inglaterra", Morocco: "Marrocos", Hungary: "Hungria", Slovakia: "Eslováquia", Kyrgyzstan: "Quirguistão", Lithuania: "Lituânia", Netherlands: "Holanda", Vietnam: "Vietnã", Serbia: "Sérvia", Slovenia: "Eslovênia", Austria: "Áustria", Croatia: "Croácia", Denmark: "Dinamarca", Finland: "Finlândia", Greece: "Grécia", Latvia: "Letônia" };
+  // Resultados de Federações: contados na hora, do CRM, da Projetos e do Social Calendar.
+  function resultados27(num, obj) {
+    let quadro = null, eventos = [];
+    try { quadro = window.membros2Bridge.getDados().statusPorQuadro.federacoes || null; } catch (e) {}
+    try { eventos = socialBridge._eventos().filter(v => v.status !== "descartado"); } catch (e) {}
+    const feita = n => { let r = false; (function w(x) { (x.subtasks || []).forEach(y => { if (y.numero === n && y.status === "finalizado") r = true; w(y); }); })(obj); return r; };
+    if (num === "R") return { t: "Países com leitura do radar", v: feita("R.B1.5") ? 3 : 0, de: 3, f: "este plano" };
+    if (!quadro || !Object.keys(quadro).length) return null;
+    const nomes = Object.keys(quadro), membros = nomes.filter(p => quadro[p].status === "Membro");
+    if (num === "1") {
+      const pp = ["United States of America", "United Kingdom", "Morocco"];
+      return { t: "Países-chave como membros", v: pp.filter(p => membros.includes(p)).length, de: 3, f: "CRM e Projetos", lin: pp.map(p => { const s = situacaoPais27(p, quadro[p]); return { n: NOMES27[p], al: s.venceu, s: (quadro[p] ? quadro[p].status : "fora do CRM") + (s.prox ? ` · ${s.prox.nome.trim()}, ${s.venceu ? "venceu em " : ""}${dm27(s.prox.endDate)}` : ""), d: s.contato ? "último contato em " + dm27(s.contato) : "sem contato registrado no CRM" }; }) };
+    }
+    if (num === "2") {
+      const resp = /(^|\n)\s*(nova mensagem|resposta d)|respondeu|reuni[aã]o .{0,40}(realizada|online)|carta de observer member enviada/i, deles = /^\s*(nova mensagem|resposta d)|^\S+( \S+){0,2} respondeu/i, corte = new Date(Date.now() - 90 * DIA27).toISOString().slice(0, 10);
+      const abertos = nomes.filter(p => quadro[p].status && quadro[p].status !== "Membro");
+      const lin = abertos.map(p => { const r = semProjecao(quadro[p].interacoes).filter(i => i.data >= corte); if (!r.some(i => resp.test(i.texto || ""))) return null; const u = r[r.length - 1], reu = /reuni[aã]o de (\d\d\/\d\d)/i.exec(u.texto || ""), nos = deles.test(u.texto || "") && !reu; return { n: NOMES27[p] || p, dt: u.data, al: nos, s: reu ? "Reunião em " + reu[1] : nos ? "Com a WPF: eles escreveram por último" : "Com eles", d: "última conversa em " + dm27(u.data) }; }).filter(Boolean).sort((a, b) => (b.al - a.al) || a.dt.localeCompare(b.dt));
+      return { t: "Países em aberto que já responderam", v: lin.length, de: abertos.length, f: "CRM, últimos 90 dias", lin };
+    }
+    if (num === "3") { const c = new Set(eventos.map(v => v.membro).filter(m => membros.includes(m))).size; return { t: "Federações membros", v: membros.length, de: 50, f: "CRM e Social Calendar", ex: [[c, "com evento no calendário"], [membros.length - c, "sem evento registrado"]], nota: "Sem evento registrado não quer dizer parado." }; }
+    if (num === "4") return { t: "Ações da WPF em eventos", v: feita("4.E") ? 1 : 0, de: 2, f: "este plano e Social Calendar", ex: [[eventos.filter(v => (v.fim || v.inicio || "") >= "2027" && membros.includes(v.membro)).length, "eventos de membros em 2027 no calendário"]], nota: "Alcance, imprensa e custo ainda não existem na Dash." };
+    return null;
+  }
+  const semNumero = t => String(t).replace(/^\s*\d+\.\s*/, "").replace(/\s*\(.*\)\s*$/, "");
+  function projetos27() {
+    const g = new Map();
+    entregas.filter(o => o.plano).forEach(o => { if (!g.has(o.plano)) g.set(o.plano, []); g.get(o.plano).push(o); });
+    return [...g].map(([id, os]) => ({ id, nome: os[0].projeto || id, ex: id === "exemplo", temas: os.map(o => ({
+      id: o.id, num: o.numero, nome: o.nome, n: semNumero(o.nome), meta: o.criterio, quando: o.quando, ctx: o.contexto,
+      res: id === "federacoes" ? resultados27(o.numero, o) : o.resultado,
+      et: (o.subtasks || []).map(x => { const a = []; (function w(l, parte) { (l || []).forEach(y => temFilhas(y) ? w(y.subtasks, y.nome) : a.push({ id: y.id, num: y.numero, n: y.nome, p: y.assignees.slice(), d: y.endDate || "", q: y.quando, c: y.criterio, g: parte, s: y.status, fe: y.finalizadoEm || "" })); })(x.subtasks, ""); return { id: x.id, num: x.numero, n: x.nome, e: x.criterio, j: x.quando, r: x.repete, dep: x.depende, a }; })
+    })) }));
+  }
+  const api27 = {
+    menu: () => document.getElementById("nav-p27-sub"),
+    projetos: projetos27,
+    outros: () => entregas.filter(o => !o.plano).map(o => o.nome),
+    outrosVisivel: v => { const w = document.getElementById("p27-wrap"); if (w) w.hidden = !v; if (v) ajustarSubs(); },
+    pessoas: () => [AGENTE27].concat((typeof usersList !== "undefined" && usersList ? usersList : []).map(u => u.username).filter(Boolean)),
+    editar: (id, p) => {
+      const x = achar(id); if (!x) return;
+      const campo = { p: "assignees", s: "status", d: "endDate", c: "criterio", n: "nome" };
+      Object.keys(p).forEach(k => { const c = campo[k]; if (!c) return; const antes = x[c]; x[c] = p[k]; registrarCampo(x, c, antes, x[c]);
+        if (c === "status") { const f = x.finalizadoEm; x.finalizadoEm = x.status === "finalizado" ? (f || hojeLocal()) : ""; if (f !== x.finalizadoEm) registrarCampo(x, "finalizadoEm", f, x.finalizadoEm); } });
+      calcularMaes(); salvar();
+    },
+    criar: (etapaId, nome) => {
+      const loc = localizar(etapaId); if (!loc) return "";
+      const id = "p27-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const x = normalizar({ id, nome, status: "naoiniciado" }, loc.nivel + 1);
+      loc.linha.subtasks.push(x); registrar(x, "Criou a ação"); calcularMaes(); salvar(); return id;
+    },
+    excluir: id => { const loc = localizar(id); if (!loc) return; const i = loc.lista.indexOf(loc.linha); if (i < 0) return; if (loc.pai) registrar(loc.pai, "Excluiu a ação: " + loc.linha.nome); loc.lista.splice(i, 1); calcularMaes(); salvar(); }
+  };
+  let ui27 = null;
+  function pintar27() {
+    const r = document.getElementById("q27"); if (!r || !temDados) return;
+    if (!ui27) ui27 = telas2027(r, api27);
+    ui27.pintar();
+  }
   function render() {
     fecharPop();
     fecharMencao();
@@ -15103,8 +15678,8 @@ applyRolePermissions();
     if (calcularMaes()) salvar();
     mapearObjetivos();
     sincronizarFrente();
-    const lista = filtradas();
-    renderPessoas(filtradas(true)); // conta sem o próprio filtro de pessoa
+    const lista = filtradas().filter(x => !x.plano); // 23/12: a tabela mostra só o que ainda não tem plano
+    renderPessoas(filtradas(true).filter(x => !x.plano)); // conta sem o próprio filtro de pessoa
     renderObjetivos(porFrente());
     cabecalho();
     const corpo = document.getElementById("p27-corpo");
@@ -15125,7 +15700,8 @@ applyRolePermissions();
     corpo.querySelectorAll("textarea.p27-txt").forEach(ajustarAltura);
     sincronizarRolagemTopo();
     const c = document.getElementById("p27-contagem");
-    if (c) c.textContent = entregas.length ? `${lista.length} de ${entregas.length} entrega${entregas.length === 1 ? "" : "s"}` : "";
+    if (c) c.textContent = `${lista.length} ${lista.length === 1 ? "projeto" : "projetos"} sem plano`;
+    pintar27();
   }
 
   // ── Botão + do nome: Checklist ou Formulário (09/10) ──
