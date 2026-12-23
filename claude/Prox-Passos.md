@@ -19,9 +19,9 @@ reconstruir o raciocínio.
   - *Contexto:* as telas novas foram testadas em cópia local, sem gravar na nuvem. Na primeira edição dela, ver se `updated_at` de `projetos_2027` avança e se os campos `plano`/`numero` continuam lá.
   - *Onde:* aba 2027, Supabase `wpf_dashboard_data`
   - *Aberto em:* 23/12/2026
-- [ ] **2027: próximo projeto com plano**
-  - *Contexto:* a Karina vai passar um projeto novo, para montar no mesmo nível do de Federações.
-  - *Onde:* aba 2027
+- [ ] **Comitê Feminino: tarefas repetidas entre Projetos e 2027**
+  - *Contexto:* o Book of Rules e os cargos abertos também existem na aba Projetos ("Desenvolver o Women's Committee"), com prazos diferentes. Nada foi mexido lá; a Karina decide qual fica.
+  - *Onde:* abas Projetos e 2027
   - *Aberto em:* 23/12/2026
 - [ ] **Hungria: enviar a resposta ao Tatár e acompanhar a reunião de 15/01**
   - *Contexto:* ele respondeu em 19/12 (quer saber atividades e apoio da WPF para levar à assembleia trimestral). Rascunho pronto no painel. A 3ª tentativa do Dash (25/12) deixa de fazer sentido porque ele respondeu: decidir se cancela a tarefa.

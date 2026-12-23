@@ -5416,6 +5416,8 @@
 .q27 :where(.miolo,dialog) dt{color:var(--mut);font-size:12.5px;font-weight:400}
 .q27 .kp dt{white-space:nowrap}
 .q27 .kp dd{font-size:21px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q27 .kp .t2 dd{font-size:16px;font-weight:600;color:var(--ink2);line-height:1.9}
+.q27 .tr0 .tf{color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums}
 .q27 .kp dd small{font-size:12.5px;font-weight:400;color:var(--mut);letter-spacing:0}
 .q27 .sm{display:flex;gap:6px;align-items:flex-end}
 .q27 .sm button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:34px;height:76px;gap:3px}
@@ -5423,9 +5425,9 @@
 .q27 .sm i{width:18px;background:var(--ok);border-radius:3px 3px 0 0}
 .q27 .sm i.z{background:#D3D0D8;border-radius:0}
 .q27 .sm span{font-size:10.5px;color:var(--mut)}
-.q27 .tr0{display:grid;grid-template-columns:minmax(0,1.25fr) 140px 58px 72px minmax(0,1.3fr) minmax(0,1.1fr);gap:16px;align-items:center;width:100%;padding:12px 0;border-top:1px solid var(--line2);font-size:13.5px}
+.q27 .tr0{display:grid;grid-template-columns:minmax(0,1.2fr) 150px minmax(0,1.25fr) 56px 68px minmax(0,1.05fr);gap:16px;align-items:center;width:100%;padding:12px 0;border-top:1px solid var(--line2);font-size:13.5px}
 .q27 .tr0.cab{border-top:0;padding:0 0 8px;font-size:12px;color:var(--mut)}
-.q27 .tr0.cab span:nth-child(3),.q27 .tr0.cab span:nth-child(4),.q27 .tr0 .nu{text-align:right}
+.q27 .tr0.cab span:nth-child(4),.q27 .tr0.cab span:nth-child(5),.q27 .tr0 .nu{text-align:right}
 .q27 .tr0 .nm{font-weight:600}
 .q27 :where(.miolo,dialog) button.tr0:hover .nm{color:var(--ac)}
 .q27 .tr0 .an{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:center}
@@ -5542,7 +5544,7 @@
 @media(max-width:1240px){
 .q27 .pj header{grid-template-columns:auto 1fr}
 .q27 .sm{display:none}
-.q27 .kp{gap:22px;padding-left:24px}
+.q27 .kp{gap:20px;padding-left:22px}
 }
 @media(max-width:760px){
 .q27 .troca{display:block;width:100%;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px;font-weight:600;margin-bottom:18px}
@@ -14604,6 +14606,12 @@ function telas2027(raiz, api) {
   const datas = x => x.a.map(a => a.d).filter(Boolean).sort();
   const jan = x => { if (x.j) return x.j.split(",")[0].replace(/^(\d\d\/\d\d) a /, "$1 – "); const d = datas(x); return d.length ? dm(d[0]) + " – " + dm(d[d.length - 1]) : ""; };
   const lims = x => { const m = [...String(x.j).matchAll(/(\d\d)\/(\d\d)/g)].map(y => `2027-${y[2]}-${y[1]}`); if (m.length) return [m[0], m[1] || "", /a partir|depois/.test(x.j)]; const d = datas(x); return [d[0] || H, d[d.length - 1] || H, false]; };
+  // Porcentagem = resultado (grupos, países, cargos fechados), nunca quantidade de tarefas (Karina, 23/12).
+  const rp = r => r && r.de && !r.semPct ? Math.floor(r.v / r.de * 100) : null;
+  const pr = p => { const t = p.temas.find(t => t.res && t.res.principal) || p.temas.find(t => rp(t.res) !== null); return t ? t.res : null; };
+  const rmin = r => e(r.t[0].toLowerCase() + r.t.slice(1));
+  const rbar = r => `<span class="bar"><i class="ok" style="width:${rp(r) || 0}%${rp(r) ? "" : ";min-width:0"}"></i></span>`;
+  const atr = l => { const x = l.filter(late).length; return x ? ` · <span class="late">${x} ${x > 1 ? "atrasadas" : "atrasada"}</span>` : ""; };
   const res = l => { const x = l.filter(late).length; return `${fe(l)} de ${l.length} prontas${x ? ` · <span class="late">${x} ${x > 1 ? "atrasadas" : "atrasada"}</span>` : ""}`; };
   const limpo = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const passa = a => viva(a) && (!quem || a.p.includes(quem)) && (!busca || limpo([a.num, a.n, a.c, a.g, a.et.n].join(" ")).includes(limpo(busca)));
@@ -14617,9 +14625,9 @@ function telas2027(raiz, api) {
   function geral() {
     const ou = api.outros();
     return `<div class="topo"><div><h1>Visão geral</h1><p class="sub">Semana de ${dm(SEG)} a ${dm(mais(SEG, 6))}</p></div></div>` + P.map(p => {
-      const l = ap(p), s = sem(l, 0).length, a = sem(l, -1).length, x0 = l.filter(late).length;
-      return `<section class="card pj"><header><div class="tt"><h2><button type="button" data-p="${e(p.id)}">${e(p.nome)}</button>${ex(p)}</h2><span class="big">${pc(l)}%</span></div><dl class="kp"><div><dt>Prontas</dt><dd>${fe(l)}<small> de ${l.length}</small></dd></div><div><dt>Andou na semana</dt><dd>${s ? "+" + s : 0}<small> antes ${a ? "+" + a : 0}</small></dd></div><div><dt>Falta</dt><dd>${l.length - fe(l)}</dd></div><div><dt>Atrasadas</dt><dd${x0 ? ` class="late"` : ""}>${x0}</dd></div></dl>${barras(p)}</header>
-      <div class="tb"><div class="tr0 cab"><span>Objetivo</span><span>Andamento</span><span>Semana</span><span>Atrasadas</span><span>Resultado</span><span>Etapa atual</span></div>${p.temas.map(t => { const k = at(t), w = sem(k, 0).length, x = k.filter(late).length, c = atual(t), n = c && prox(c.a), r = t.res; return `<button type="button" class="tr0" data-vai="${e(t.id)}"><span class="nm">${e(t.n)}</span><span class="an">${bar(k)}<em>${fe(k)}/${k.length}</em></span><span class="nu" data-z="${w}" data-l="na semana">${w ? "+" + w : "0"}</span><span class="nu${x ? " late" : ""}" data-z="${x}" data-l="${x === 1 ? "atrasada" : "atrasadas"}">${x}</span><span class="rs">${r ? `<b>${r.v} de ${r.de}</b> ${e(r.t[0].toLowerCase() + r.t.slice(1))}` : `<span class="mu">sem resultado definido</span>`}</span><span class="ea">${c ? e(c.n) + (n ? `<small>próximo prazo ${dm(n.d)}</small>` : "") : "Concluído"}</span></button>`; }).join("")}</div></section>`;
+      const l = ap(p), s = sem(l, 0).length, a = sem(l, -1).length, x0 = l.filter(late).length, r0 = pr(p);
+      return `<section class="card pj"><header><div class="tt"><h2><button type="button" data-p="${e(p.id)}">${e(p.nome)}</button>${ex(p)}</h2><span class="big">${rp(r0) ?? 0}%</span></div><dl class="kp">${r0 ? `<div><dt>${e(r0.t)}</dt><dd>${r0.v}<small> de ${r0.de}</small></dd></div><div><dt>Falta</dt><dd>${r0.de - r0.v}</dd></div>` : ""}<div class="t2"><dt>Tarefas prontas</dt><dd>${fe(l)}<small> de ${l.length}</small></dd></div><div class="t2"><dt>Tarefas na semana</dt><dd>${s ? "+" + s : 0}<small> antes ${a ? "+" + a : 0}</small></dd></div><div><dt>Atrasadas</dt><dd${x0 ? ` class="late"` : ""}>${x0}</dd></div></dl>${barras(p)}</header>
+      <div class="tb"><div class="tr0 cab"><span>Objetivo</span><span>Meta concluída</span><span>Meta</span><span>Tarefas</span><span>Atrasadas</span><span>Etapa atual</span></div>${p.temas.map(t => { const k = at(t), x = k.filter(late).length, c = atual(t), n = c && prox(c.a), r = t.res; return `<button type="button" class="tr0" data-vai="${e(t.id)}"><span class="nm">${e(t.n)}</span><span class="an">${rp(r) === null ? `<span class="mu">sem %</span>` : rbar(r) + `<em>${rp(r)}%</em>`}</span><span class="rs">${r ? `<b>${r.v} de ${r.de}</b> ${rmin(r)}${r.semPct ? `<small>${e(r.semPct)}</small>` : ""}` : `<span class="mu">sem resultado definido</span>`}</span><span class="nu tf" data-z="1" data-l="tarefas prontas">${fe(k)}/${k.length}</span><span class="nu${x ? " late" : ""}" data-z="${x}" data-l="${x === 1 ? "atrasada" : "atrasadas"}">${x}</span><span class="ea">${c ? e(c.n) + (n ? `<small>próximo prazo ${dm(n.d)}</small>` : "") : "Concluído"}</span></button>`; }).join("")}</div></section>`;
     }).join("") + (ou.length ? `<button type="button" class="lk mais" data-outros>${ou.length} projetos sem plano detalhado</button>` : "");
   }
 
@@ -14641,7 +14649,7 @@ function telas2027(raiz, api) {
     const c = p.temas.map(t => {
       const l = at(t).filter(passa); if (fil && !l.length) return "";
       const k = at(t), o = fil || ab.has(t.id);
-      return `<section class="card ob"><div class="oh"><button type="button" class="tg" data-ab2="${e(t.id)}" aria-expanded="${o}">${seta}<span><b>${e(t.nome)}</b><small>${e(t.meta)}</small></span></button><span class="op1">${bar(k)}<em>${fe(k)}/${k.length}</em></span><button type="button" class="lk" data-det="${e(t.id)}">Detalhe</button></div>` + (o ? `<div class="g5 cab"><span>Etapa e ação</span><span>Responsável</span><span>Prazo</span><span>Pronto quando</span><span>Situação</span></div>` + t.et.map(x => {
+      return `<section class="card ob"><div class="oh"><button type="button" class="tg" data-ab2="${e(t.id)}" aria-expanded="${o}">${seta}<span><b>${e(t.nome)}</b><small>${e(t.meta)}</small></span></button>${rp(t.res) === null ? "" : `<span class="op1">${rbar(t.res)}<em>${t.res.v} de ${t.res.de}</em></span>`}<button type="button" class="lk" data-det="${e(t.id)}">Detalhe</button></div>` + (o ? `<div class="g5 cab"><span>Etapa e ação</span><span>Responsável</span><span>Prazo</span><span>Pronto quando</span><span>Situação</span></div>` + t.et.map(x => {
         const v = x.a.filter(passa); if (fil && !v.length) return "";
         const xo = fil || ab.has(x.id), w = x.a.filter(viva); let g = null;
         return `<div class="g5 et"><button type="button" class="n1 tg" data-ab2="${e(x.id)}" aria-expanded="${xo}">${seta}<span class="num">${e(x.num)}</span><b>${e(x.n)}</b></button>${gente(w)}<span class="dt">${e(jan(x))}</span><button type="button" class="pq no" data-det="${e(x.id)}">${e(x.e)}</button><span class="pil qt s-${est(w)[0]}" title="${est(w)[1]}">${fe(w)} de ${w.length}</span></div>` + (xo ? v.map(a => { const h = a.g && a.g !== g ? `<p class="pa">${e(a.g)}</p>` : ""; g = a.g; return h + acao(a); }).join("") : "");
@@ -14668,7 +14676,7 @@ function telas2027(raiz, api) {
   function projeto(p) {
     const l = ap(p), cs = Object.entries(l.reduce((o, a) => (a.p.forEach(n => { o[n] = (o[n] || 0) + 1; }), o), {})).sort((a, b) => b[1] - a[1]);
     const tudo = p.temas.flatMap(t => t.et).some(x => ab.has(x.id));
-    return `<div class="topo"><div><h1>${e(p.nome)}${ex(p)}</h1><p class="sub">${res(l)}</p></div><div class="seg" role="group" aria-label="Visões">${VIS.map(([k, n]) => `<button type="button" data-vis="${k}" aria-pressed="${vis === k}">${n}</button>`).join("")}</div></div>
+    return `<div class="topo"><div><h1>${e(p.nome)}${ex(p)}</h1><p class="sub">${pr(p) ? `${rp(pr(p))}% · ${pr(p).v} de ${pr(p).de} ${rmin(pr(p))} · ` : ""}${fe(l)} de ${l.length} tarefas prontas${atr(l)}</p></div><div class="seg" role="group" aria-label="Visões">${VIS.map(([k, n]) => `<button type="button" data-vis="${k}" aria-pressed="${vis === k}">${n}</button>`).join("")}</div></div>
     <div class="fl"><div class="gt" role="group" aria-label="Filtrar por responsável">${cs.map(([n, c]) => `<button type="button" data-quem="${e(n)}" aria-pressed="${quem === n}">${av(n)}${e(curto(n))} <em>${c}</em></button>`).join("")}</div><span class="fd">${vis === "lista" ? `<button type="button" class="lk" data-tudo>${tudo ? "Fechar etapas" : "Abrir etapas"}</button>` : ""}<input type="search" class="bs" placeholder="Buscar ação" aria-label="Buscar ação" value="${e(busca)}"></span></div>` + { lista, quadro, tempo, mes }[vis](p);
   }
 
@@ -14680,7 +14688,7 @@ function telas2027(raiz, api) {
     detId = id;
     if (a) h = `<h2>${e(a.n)}</h2>` + dl([["Status", sel(a, true)], ["Responsável", `<span class="pes">${[...new Set(api.pessoas().concat(a.p))].map(n => `<button type="button" data-pe="${e(n)}" aria-pressed="${a.p.includes(n)}">${av(n)}${e(curto(n))}</button>`).join("")}</span>`], ["Prazo", `<input type="date" data-ed="d" value="${e(a.d)}">${!a.d && a.q ? ` <small>${e(a.q)}</small>` : ""}${late(a) ? ` <span class="late">atrasada</span>` : ""}`], ["Pronto quando", `<textarea data-ed="c" rows="2">${e(a.c)}</textarea>`], ["Nome", `<textarea data-ed="n" rows="2">${e(a.n)}</textarea>`], ["Objetivo", `<button type="button" class="lk" data-det="${e(a.et.t.id)}">${e(a.et.t.nome)}</button>`], ["Etapa", `<button type="button" class="lk" data-det="${e(a.et.id)}">${e(a.et.num + " " + a.et.n)}</button>`], ["Parte", e(a.g)], ["Repete", e(a.et.r)], ["Depende de", e(depNome(a.et))], ["Número", e(a.num)]]) + `<button type="button" class="ax" data-ax>Excluir ação</button>`;
     else if (x) { const w = x.a.filter(viva); h = `<h2>${e(x.n)}</h2>` + dl([["Entrega", e(x.e)], ["Quando", e(x.j || jan(x))], ["Progresso", `${fe(w)} de ${w.length} prontas`], ["Repete", e(x.r)], ["Depende de", e(depNome(x))], ["Objetivo", `<button type="button" class="lk" data-det="${e(x.t.id)}">${e(x.t.nome)}</button>`]]) + `<h4>${w.length} ações</h4>${w.map(a => `<div class="ln mi${a.f ? " f" : ""}">${ck(a)}<button type="button" class="no" data-det="${e(a.id)}">${e(a.n)}</button>${gente([a])}</div>`).join("")}<form class="nv"><input name="n" placeholder="Nova ação nesta etapa" aria-label="Nova ação"><button class="fe">Criar</button></form>`; }
-    else if (t) h = `<h2>${e(t.nome)}</h2>` + dl([["Meta", e(t.meta)], ["Quando", e(t.quando)], ["Progresso", `${fe(at(t))} de ${at(t).length} prontas`]]) + (t.res ? result(t.res) : "") + (t.ctx.length ? `<h4>De onde cada país parte</h4>${t.ctx.map(c => `<p><b>${e(c.nome)}.</b> ${e(c.situacao)}<small>Por onde entra: ${e(c.entrada)}</small></p>`).join("")}` : "") + `<h4>${t.et.length} etapas</h4>${t.et.map(y => { const w = y.a.filter(viva); return `<button type="button" class="ln mi2" data-det="${e(y.id)}"><span>${e(y.n)}</span><em>${fe(w)}/${w.length}</em></button>`; }).join("")}`;
+    else if (t) h = `<h2>${e(t.nome)}</h2>` + dl([["Meta", e(t.meta)], ["Quando", e(t.quando)], ["Progresso", `${fe(at(t))} de ${at(t).length} prontas`]]) + (t.res ? result(t.res) : "") + (t.ctx.length ? `<h4>${t.pj.id === "federacoes" ? "De onde cada país parte" : "De onde partimos"}</h4>${t.ctx.map(c => `<p><b>${e(c.nome)}.</b> ${e(c.situacao)}<small>Por onde entra: ${e(c.entrada)}</small></p>`).join("")}` : "") + `<h4>${t.et.length} etapas</h4>${t.et.map(y => { const w = y.a.filter(viva); return `<button type="button" class="ln mi2" data-det="${e(y.id)}"><span>${e(y.n)}</span><em>${fe(w)}/${w.length}</em></button>`; }).join("")}`;
     else { fechar(); return; }
     abrir(h);
   }
@@ -14693,7 +14701,7 @@ function telas2027(raiz, api) {
     const y = window.scrollY, bs = raiz.querySelector(".bs"), foco = bs && document.activeElement === bs ? bs.selectionStart : null;
     if (tela !== "geral" && tela !== "op" && tela !== "outros" && !P.some(p => p.id === tela)) tela = "geral";
     const ou = api.outros().length, it = (k, n, x) => `<button type="button" data-g="${e(k)}" ${tela === k ? `aria-current="page"` : ""}><span>${e(n)}</span>${x ? `<small>${x}</small>` : ""}</button>`;
-    if (menu) menu.innerHTML = it("geral", "Visão geral") + it("op", "Operação") + `<p>Projetos</p>` + P.map(p => it(p.id, p.nome, pc(ap(p)) + "%")).join("") + (ou ? it("outros", "Sem plano", ou) : "");
+    if (menu) menu.innerHTML = it("geral", "Visão geral") + it("op", "Operação") + `<p>Projetos</p>` + P.map(p => it(p.id, p.nome, (rp(pr(p)) ?? 0) + "%")).join("") + (ou ? it("outros", "Sem plano", ou) : "");
     // No celular a barra de baixo não tem espaço pros projetos: a troca é por esta lista no topo.
     const op = (k, n) => `<option value="${e(k)}"${tela === k ? " selected" : ""}>${e(n)}</option>`, troca = `<select class="troca" data-tela aria-label="Ir para">${op("geral", "Visão geral")}${op("op", "Operação")}<optgroup label="Projetos">${P.map(p => op(p.id, p.nome)).join("")}${ou ? op("outros", "Sem plano") : ""}</optgroup></select>`;
     miolo.innerHTML = troca + (tela === "geral" ? geral() : tela === "op" ? operacao() : tela === "outros" ? `<div class="topo"><div><h1>Projetos sem plano</h1><p class="sub">Ainda sem objetivos, etapas e ações detalhadas.</p></div></div>` : projeto(P.find(p => p.id === tela)));
@@ -14972,7 +14980,7 @@ function telas2027(raiz, api) {
       numero: String(e.numero || ""), quando: String(e.quando || ""), repete: String(e.repete || ""), depende: String(e.depende || ""),
       plano: String(e.plano || ""), projeto: String(e.projeto || ""),
       contexto: (Array.isArray(e.contexto) ? e.contexto : []).filter(c => c && c.nome).map(c => ({ nome: String(c.nome), situacao: String(c.situacao || ""), entrada: String(c.entrada || "") })),
-      resultado: e.resultado && e.resultado.t ? { t: String(e.resultado.t), v: Number(e.resultado.v) || 0, de: Number(e.resultado.de) || 0, f: String(e.resultado.f || "") } : null,
+      resultado: e.resultado && e.resultado.t ? { t: String(e.resultado.t), v: Number(e.resultado.v) || 0, de: Number(e.resultado.de) || 0, f: String(e.resultado.f || ""), conta: String(e.resultado.conta || ""), principal: !!e.resultado.principal } : null,
       dependeDe: String(e.dependeDe || ""), // tarefa da qual esta depende (09/10)
       // Checklist e Histórico (08/10): em todas as linhas.
       checklist: (Array.isArray(e.checklist) ? e.checklist : []).filter(c => c && typeof c === "object")
@@ -15621,17 +15629,23 @@ function telas2027(raiz, api) {
     const nomes = Object.keys(quadro), membros = nomes.filter(p => quadro[p].status === "Membro");
     if (num === "1") {
       const pp = ["United States of America", "United Kingdom", "Morocco"];
-      return { t: "Países-chave como membros", v: pp.filter(p => membros.includes(p)).length, de: 3, f: "CRM e Projetos", lin: pp.map(p => { const s = situacaoPais27(p, quadro[p]); return { n: NOMES27[p], al: s.venceu, s: (quadro[p] ? quadro[p].status : "fora do CRM") + (s.prox ? ` · ${s.prox.nome.trim()}, ${s.venceu ? "venceu em " : ""}${dm27(s.prox.endDate)}` : ""), d: s.contato ? "último contato em " + dm27(s.contato) : "sem contato registrado no CRM" }; }) };
+      return { t: "Países-chave como membros", principal: true, v: pp.filter(p => membros.includes(p)).length, de: 3, f: "CRM e Projetos", lin: pp.map(p => { const s = situacaoPais27(p, quadro[p]); return { n: NOMES27[p], al: s.venceu, s: (quadro[p] ? quadro[p].status : "fora do CRM") + (s.prox ? ` · ${s.prox.nome.trim()}, ${s.venceu ? "venceu em " : ""}${dm27(s.prox.endDate)}` : ""), d: s.contato ? "último contato em " + dm27(s.contato) : "sem contato registrado no CRM" }; }) };
     }
     if (num === "2") {
       const resp = /(^|\n)\s*(nova mensagem|resposta d)|respondeu|reuni[aã]o .{0,40}(realizada|online)|carta de observer member enviada/i, deles = /^\s*(nova mensagem|resposta d)|^\S+( \S+){0,2} respondeu/i, corte = new Date(Date.now() - 90 * DIA27).toISOString().slice(0, 10);
       const abertos = nomes.filter(p => quadro[p].status && quadro[p].status !== "Membro");
       const lin = abertos.map(p => { const r = semProjecao(quadro[p].interacoes).filter(i => i.data >= corte); if (!r.some(i => resp.test(i.texto || ""))) return null; const u = r[r.length - 1], reu = /reuni[aã]o de (\d\d\/\d\d)/i.exec(u.texto || ""), nos = deles.test(u.texto || "") && !reu; return { n: NOMES27[p] || p, dt: u.data, al: nos, s: reu ? "Reunião em " + reu[1] : nos ? "Com a WPF: eles escreveram por último" : "Com eles", d: "última conversa em " + dm27(u.data) }; }).filter(Boolean).sort((a, b) => (b.al - a.al) || a.dt.localeCompare(b.dt));
-      return { t: "Países em aberto que já responderam", v: lin.length, de: abertos.length, f: "CRM, últimos 90 dias", lin };
+      return { t: "Países em aberto que já responderam", semPct: "a meta conta a partir de 17/05", v: lin.length, de: abertos.length, f: "CRM, últimos 90 dias", lin };
     }
     if (num === "3") { const c = new Set(eventos.map(v => v.membro).filter(m => membros.includes(m))).size; return { t: "Federações membros", v: membros.length, de: 50, f: "CRM e Social Calendar", ex: [[c, "com evento no calendário"], [membros.length - c, "sem evento registrado"]], nota: "Sem evento registrado não quer dizer parado." }; }
     if (num === "4") return { t: "Ações da WPF em eventos", v: feita("4.E") ? 1 : 0, de: 2, f: "este plano e Social Calendar", ex: [[eventos.filter(v => (v.fim || v.inicio || "") >= "2027" && membros.includes(v.membro)).length, "eventos de membros em 2027 no calendário"]], nota: "Alcance, imprensa e custo ainda não existem na Dash." };
     return null;
+  }
+  // Resultado dos outros projetos: conta as ações prontas da parte indicada em resultado.conta (ex.: "2.F").
+  function contar27(o) {
+    const r = o.resultado; if (!r || !r.conta) return r;
+    let v = 0; (function w(l) { (l || []).forEach(y => { if (temFilhas(y)) w(y.subtasks); else if (y.numero.startsWith(r.conta) && y.status === "finalizado") v++; }); })(o.subtasks);
+    return Object.assign({}, r, { v });
   }
   const semNumero = t => String(t).replace(/^\s*\d+\.\s*/, "").replace(/\s*\(.*\)\s*$/, "");
   function projetos27() {
@@ -15639,7 +15653,7 @@ function telas2027(raiz, api) {
     entregas.filter(o => o.plano).forEach(o => { if (!g.has(o.plano)) g.set(o.plano, []); g.get(o.plano).push(o); });
     return [...g].map(([id, os]) => ({ id, nome: os[0].projeto || id, ex: id === "exemplo", temas: os.map(o => ({
       id: o.id, num: o.numero, nome: o.nome, n: semNumero(o.nome), meta: o.criterio, quando: o.quando, ctx: o.contexto,
-      res: id === "federacoes" ? resultados27(o.numero, o) : o.resultado,
+      res: id === "federacoes" ? resultados27(o.numero, o) : contar27(o),
       et: (o.subtasks || []).map(x => { const a = []; (function w(l, parte) { (l || []).forEach(y => temFilhas(y) ? w(y.subtasks, y.nome) : a.push({ id: y.id, num: y.numero, n: y.nome, p: y.assignees.slice(), d: y.endDate || "", q: y.quando, c: y.criterio, g: parte, s: y.status, fe: y.finalizadoEm || "" })); })(x.subtasks, ""); return { id: x.id, num: x.numero, n: x.nome, e: x.criterio, j: x.quando, r: x.repete, dep: x.depende, a }; })
     })) }));
   }

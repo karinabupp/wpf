@@ -12,6 +12,18 @@ toda sessão em que algo for alterado.
 
 ---
 
+## 23/12/2026 — 2027: projeto Comitê Feminino e porcentagem pela meta
+
+Pedido e OK da Karina (viu a prévia v6 e mandou publicar). Código (`index.html`) e dados (seção `projetos_2027`).
+
+- **Porcentagem = meta, não tarefas:** o número grande de cada projeto, o do menu e a barra de cada objetivo mostram o resultado (federações ou territórios fechados). Tarefas prontas, tarefas na semana e atrasadas ficam em segundo plano. Federações usa países-chave (0 de 3); a meta de 50 não está no plano do Leonardo e segue só na linha "Engajar os membros". "Organizar a entrada das outras" fica sem % porque a meta conta a partir de 17/05.
+- **Projeto novo "Comitê Feminino":** 4 objetivos, 17 etapas, 122 tarefas. Book of Rules (29/01), grupos femininos em 11 territórios (30/09), 3 cargos do board (05/03) e 12 federações com representante (30/06). Contatos só depois do Book of Rules. Grupos citados são pistas; a meta é por território.
+- **Como a meta conta:** `resultado.conta` diz a parte cujas ações prontas somam (ex.: "2.F"); `resultado.principal` marca a meta que vira o número grande.
+- **Dados:** a linha "Estruturação Comitê" e as três de dentro viraram os 4 objetivos (mesmos ids e histórico); o resto não mudou. Backup: `bkp_2026_12_23_antes_comite`. Script: `sql/2026-12-23_comite_feminino_2027.sql`.
+- **Onde:** `rp()`, `pr()` e `rbar()` em `telas2027()`; `contar27()` e `resultados27()` no bloco 2027; `normalizar` (resultado.conta, resultado.principal).
+- **Por quê:** a porcentagem de tarefas não dizia se a meta estava perto.
+- **Testes** (cópia local, computador e celular): sem erros.
+
 ## 23/12/2026 — 2027: telas dos projetos (Plano de Federações), menu único e cores de status
 
 Pedido e OK da Karina (viu a prévia v2 e mandou publicar). Código (`index.html`) e dados (seção `projetos_2027`).
